@@ -1,6 +1,6 @@
 # Phase 3 — Review and concern reconciliation
 
-Status: review and automated verification complete; awaiting user manual validation and explicit Phase 3 approval. Stop before Phase 4/final closeout.
+Status: review, automated verification and user-reported manual validation complete. Manual results received at 2026-12-12 23:51:41 IST (18:21:41 UTC); Phase 3 is completed and explicitly approved at 2026-12-12 23:52:30 IST (18:22:30 UTC). Stop before Phase 4/final closeout.
 
 ## Checkpoint and authorization
 
@@ -90,6 +90,6 @@ No production Kotlin, build, manifest, resource, database, worker-policy, baseli
 
 ## Manual acceptance and next boundary
 
-Complete [manual-validation.md](manual-validation.md): a focused app smoke check and confirmation of the carried concern ledger. All results start Pending. Widgets remain deferred; do not request them at this intermediate gate.
+The user reported “phase 3 manual validation complete” at 2026-12-12 23:51:41 IST (18:21:41 UTC). P3-M01–P3-M03 are recorded as passed in [manual-validation.md](manual-validation.md), without additional per-item observations. Widgets remain deferred; do not request them at this intermediate gate. Manual completion does not authorize the next phase without explicit phase approval.
 
-Stop for explicit Phase 3 approval. Do not start Phase 4/final closeout or write an overall completion report. The migration is not declared fully complete by this review, and no new commit/push is authorized.
+Phase 3 is done/accepted at 2026-12-12 23:52:30 IST (18:22:30 UTC), following the user's clarification that completion also meant approval. Wait for separate authorization to start Phase 4. Do not start Phase 4/final closeout or write an overall completion report. The migration is not declared fully complete by this review, and no new commit/push is authorized.
