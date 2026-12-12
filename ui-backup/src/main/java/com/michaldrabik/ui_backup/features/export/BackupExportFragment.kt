@@ -36,6 +36,11 @@ import kotlin.time.Duration.Companion.seconds
 
 class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragment_backup_export) {
 
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
+
   @Inject
   lateinit var writeBackupJsonToFileUseCase: WriteBackupJsonToFileUseCase
 

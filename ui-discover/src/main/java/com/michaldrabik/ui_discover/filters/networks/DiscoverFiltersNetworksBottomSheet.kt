@@ -28,6 +28,11 @@ import javax.inject.Inject
 
 internal class DiscoverFiltersNetworksBottomSheet : BaseBottomSheetFragment(R.layout.view_discover_filters_networks) {
 
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
+
   private val viewModel by viewModels<DiscoverFiltersNetworksViewModel>()
   private val binding by viewBinding(ViewDiscoverFiltersNetworksBinding::bind)
 

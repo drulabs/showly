@@ -31,6 +31,11 @@ import kotlin.coroutines.cancellation.CancellationException
 
 class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragment_backup_import) {
 
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
+
   @Inject
   lateinit var readBackupJsonFromFileUseCase: ReadBackupJsonFromFileUseCase
 

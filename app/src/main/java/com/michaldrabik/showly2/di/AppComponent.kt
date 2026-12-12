@@ -30,6 +30,8 @@ import javax.inject.Singleton
     com.michaldrabik.ui_discover_movies.di.DiscoverMoviesModule::class,
     com.michaldrabik.ui_discover.di.DiscoverModule::class,
     com.michaldrabik.showly2.di.AppAndroidModule::class,
+    com.michaldrabik.ui_discover.di.UiDiscoverAndroidModule::class,
+    com.michaldrabik.ui_backup.di.UiBackupAndroidModule::class,
     com.michaldrabik.ui_lists.di.UiListsAndroidModule::class,
     com.michaldrabik.ui_my_movies.di.UiMyMoviesAndroidModule::class,
     com.michaldrabik.ui_my_shows.di.UiMyShowsAndroidModule::class,

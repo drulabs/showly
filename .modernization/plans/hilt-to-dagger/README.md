@@ -41,6 +41,12 @@ Started at user authorization from committed/pushed ref `61bf75a21651be78c743eda
 
 Final checks passed from ref `476d218b22d323ae78e181da2aadfc9c6a53d863`. Phase 4 manual validation and explicit approval completed at **2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**; the migration is **completed and accepted**. Widgets remain deferred until after migration closure. No next experiment is authorized.
 
+## Post-Phase-4 defects
+
+- [Network-filter and backup Fragment member-injection correction, verification and manual checklist](post-migration/network-filter-members-injection.md)
+
+This correction identifies four missed Android injection targets; the historical 29-target audit was incomplete. Current registration count after the correction is 33. Manual acceptance of the correction is pending.
+
 ## Record structure and retention
 
 Use a `phase-N/` folder for each phase when it starts. Keep migration-wide planning/evaluation here. Verbose Gradle logs and temporary UI dumps were removed at the user's request; their essential commands, outcomes and limitations are preserved in the reports. Keep small, useful test evidence rather than duplicating full dependency trees and compiler warnings. The migration skill is unchanged.

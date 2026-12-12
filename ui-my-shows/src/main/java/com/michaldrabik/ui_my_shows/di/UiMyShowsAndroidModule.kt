@@ -12,6 +12,16 @@ object UiMyShowsAndroidModule {
 
   @Provides
   @IntoMap
+  @ClassKey(com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkBottomSheet::class)
+  internal fun provideNetworkFilters(
+    injector: MembersInjector<com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkBottomSheet>,
+  ): AndroidMembersInjector =
+    AndroidMembersInjector { target ->
+      injector.injectMembers(target as com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkBottomSheet)
+    }
+
+  @Provides
+  @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.hidden.HiddenFragment::class)
   internal fun provide0(
     injector: MembersInjector<com.michaldrabik.ui_my_shows.hidden.HiddenFragment>,

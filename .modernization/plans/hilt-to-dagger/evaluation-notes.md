@@ -2,6 +2,12 @@
 
 The original hilt-to-dagger-migration skill is unchanged at starting commit 26a32b54ca75600fb242ac98e0c1b0a754d093e5. These are observations for later refinement, not edits to the skill. Final observed outcome: the technical migration recipes worked within this repository's tested scope; workflow checkpoints and batch granularity required additional user instructions. The user completed manual validation, reported the app working without hiccups and approved Phase 4 at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC). This single-repository run does not establish general reliability.
 
+## Post-Phase-4 correction: multiline member injection
+
+After returning to the Phase 4 commit, the user reported an uninitialized networkIconProvider in DiscoverFiltersNetworksBottomSheet. Comparison with develop confirmed that Hilt AndroidEntryPoint had been removed without an explicit attach-time injection call or Android injector registration. A search for standalone @Inject annotations found the same omission in CollectionFiltersNetworkBottomSheet, BackupExportFragment and BackupImportFragment (five fields across four targets). The earlier 29-target review was incomplete: it missed multiline field declarations, so repeating the same inventory did not constitute an independent completeness check. The corrected registration count is 33 targets.
+
+A FragmentManager attachment regression test reproduced the exact reported exception before the fix. The corrective change adds lifecycle injection and feature-local registrations while preserving scopes, visibility, providers and startup behavior. See [the defect/verification report](post-migration/network-filter-members-injection.md). This is execution/audit failure in this skill evaluation; no skill edit was made. Future refinement should distinguish constructor/member injection semantically, handle multiline declarations and test framework attachment rather than relying only on manually invoking injectAndroid for known targets. Historical phase reports remain historical and are not retroactively rewritten as complete coverage.
+
 ## Additional execution instruction supplied by the user
 
 Manual behavior validation is mandatory at every phase boundary. The agent must complete automated verification, generate a phase report, supply a manual checklist, and stop. Only the user's explicit approval permits the next phase. Automated passes and editor-diff acceptance do not grant phase acceptance.
