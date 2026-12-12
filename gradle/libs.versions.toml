@@ -1,5 +1,12 @@
 [versions]
 
+# Shared app and SDK configuration
+showlyVersionCode = "927"
+showlyVersionName = "3.62.0"
+sdkMin = "24"
+sdkCompile = "37"
+sdkTarget = "37"
+
 agp = "9.5.3"
 androidLifecycle = "2.11.1"
 androidNavigation = "2.10.2"
@@ -39,9 +46,6 @@ work-runtime-ktx = "2.12.0"
 
 [libraries]
 
-gradle = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
-gradle-kotlin-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
-
 android-core = { group = "androidx.core", name = "core-ktx", version.ref = "core-ktx" }
 android-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 android-gridlayout = { group = "androidx.gridlayout", name = "gridlayout", version.ref = "gridlayout" }
@@ -71,7 +75,6 @@ retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = 
 retrofit-moshi = { group = "com.squareup.retrofit2", name = "converter-moshi", version.ref = "retrofit" }
 moshi = { group = "com.squareup.moshi", name = "moshi-kotlin", version.ref = "moshi" }
 
-hilt-plugin = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "hilt" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
 
@@ -103,4 +106,9 @@ android-lifecycle = ["android-lifecycle-common", "android-lifecycle-runtime", "a
 testing = ["junit", "mockk", "truth", "coroutinesTest", "android-test-core"]
 
 [plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "devtools" }

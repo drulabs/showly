@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="textOk">ОК</string>
   <string name="textYes">Да</string>
   <string name="textNo">Нет</string>
@@ -68,19 +68,19 @@
     <item quantity="many">Выходит через %d дней</item>
     <item quantity="other">Выходит через %d дней</item>
   </plurals>
-  <plurals name="textHoursToAir">
+  <plurals name="textHoursToAir" tools:ignore="ImpliedQuantity">
     <item quantity="one">Выходит через 1 час</item>
     <item quantity="few">Выходит через %d часа</item>
     <item quantity="many">Выходит через %d часов</item>
     <item quantity="other">Выходит через %d часов</item>
   </plurals>
-  <plurals name="textMinutesToAir">
+  <plurals name="textMinutesToAir" tools:ignore="ImpliedQuantity">
     <item quantity="one">Уже вышло</item>
     <item quantity="few">Выходит через %d минут</item>
     <item quantity="many">Выходит через %d минут</item>
     <item quantity="other">Выходит через %d минут</item>
   </plurals>
-  <plurals name="textTraktQuickSyncComplete">
+  <plurals name="textTraktQuickSyncComplete" tools:ignore="ImpliedQuantity">
     <item quantity="one">1 элемент успешно синхронизирован.</item>
     <item quantity="few">%d элементов успешно синхронизировано.</item>
     <item quantity="many">%d элементов успешно синхронизировано.</item>

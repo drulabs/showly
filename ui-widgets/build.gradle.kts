@@ -1,0 +1,57 @@
+plugins {
+  alias(libs.plugins.android.library)
+  alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.devtools.ksp)
+  alias(libs.plugins.hilt)
+}
+
+android {
+  compileOptions {
+    isCoreLibraryDesugaringEnabled = true
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+  }
+
+  compileSdk = libs.versions.sdkCompile.get().toInt()
+
+  defaultConfig {
+    minSdk = libs.versions.sdkMin.get().toInt()
+
+    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  }
+
+  buildTypes {
+    getByName("release") {
+      isMinifyEnabled = false
+    }
+  }
+
+  namespace = "com.michaldrabik.ui_widgets"
+  lint {
+    targetSdk = 36
+  }
+  testOptions {
+    targetSdk = 36
+  }
+}
+
+dependencies {
+  implementation(project(":common"))
+  implementation(project(":ui-base"))
+  implementation(project(":repository"))
+  implementation(project(":ui-model"))
+  implementation(project(":ui-episodes"))
+  implementation(project(":ui-progress"))
+  implementation(project(":ui-progress-movies"))
+
+  implementation(libs.hilt.android)
+  ksp(libs.hilt.compiler)
+
+  coreLibraryDesugaring(libs.android.desugar)
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+  }
+}

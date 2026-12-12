@@ -6,7 +6,7 @@ The app is running locally. The starting architecture uses Hilt and legacy XML l
 
 ## Prerequisites
 
-- [ ] Migrate Gradle build scripts and shared configuration from Groovy to Kotlin DSL (`.gradle.kts`).
+- [x] Migrate Gradle build scripts and shared configuration from Groovy to Kotlin DSL (`.gradle.kts`). Approved 2026-12-12 12:53:51 IST; see the [status report](plans/prerequisites/prerequisites-status-report.md).
 - [ ] Verify whether Compose is already enabled; enable it where needed for the UI migration.
 - [ ] Verify Gradle sync, build, and app launch after the prerequisite changes.
 - [ ] Record a reproducible starting commit and toolchain versions for the experiments.
