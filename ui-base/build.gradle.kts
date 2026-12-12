@@ -1,6 +1,7 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.kotlin.parcelize)
   alias(libs.plugins.hilt)
@@ -16,6 +17,7 @@ android {
 
   buildFeatures {
     viewBinding = true
+    compose = true
   }
 
   compileSdk = libs.versions.sdkCompile.get().toInt()
@@ -42,6 +44,13 @@ android {
 }
 
 dependencies {
+  implementation(platform(libs.compose.bom))
+  implementation(libs.compose.runtime)
+  implementation(libs.compose.ui)
+  implementation(libs.compose.foundation)
+  debugImplementation(libs.compose.ui.tooling.preview)
+  debugImplementation(libs.compose.ui.tooling)
+
   implementation(project(":common"))
   implementation(project(":data-remote"))
   implementation(project(":data-local"))

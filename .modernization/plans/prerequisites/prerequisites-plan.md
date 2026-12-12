@@ -1,12 +1,12 @@
 # Prerequisites implementation plan
 
-Complete the four prerequisite items in the [experiment checklist](../../README.md#prerequisites) on the current branch to establish the shared baseline for all experiments. Do not create a dedicated prerequisite branch. Dedicated experiment branches come after this baseline is validated. This document is a plan; implementation and validation are still pending.
+Complete the four prerequisite items in the [experiment checklist](../../README.md#prerequisites) on the current branch to establish the shared baseline for all experiments. Do not create a dedicated prerequisite branch. Dedicated experiment branches come after this baseline is validated. Steps 1–5 have been implemented and approved. Step 6's handoff is ready for review; recording the final user-created baseline commit remains pending. See the [status report](prerequisites-status-report.md) for evidence and documented validation limits.
 
 ## Scope
 
 Convert the existing build to Kotlin DSL, enable Compose for future UI work, validate the app, and record reproducible reference commits. Preserve Hilt, XML screens, module boundaries, dependencies, signing behavior, and app behavior. DI migrations, screen migrations, module consolidation, and benchmarking remain separate experiments. Benchmarking is Experiment 5.
 
-## Current repository observations
+## Starting repository observations (before implementation)
 
 - `settings.gradle` includes 31 modules. There are 32 `build.gradle` files including the root, plus `settings.gradle` and `versions.gradle`: 34 Groovy scripts to address.
 - `versions.gradle` exposes a dynamic `ext.versions` map for app version and SDK values; modules load it with `apply from`.
@@ -74,23 +74,27 @@ Approved by user: 2026-12-12 12:53:51 IST. Direct BuildConfig inspection remains
 - [x] Launch the app and repeat the starting-state smoke-test route.
 - [ ] Inspect generated `data-remote` BuildConfig fields locally for correct types/quoting without publishing their values.
 - [x] Review release configuration parity; run a release build only when the required local keystore is available, otherwise document that validation limit.
-- [ ] Record the validated Kotlin DSL commit separately from Compose enablement.
+- [x] Record the validated Kotlin DSL commit separately from Compose enablement. User-created checkpoint: `4b8820a253278a1ace216900770e8c9f94dc440f` (not pushed).
 
 ## 5. Enable Compose for future migration
 
-- [ ] Reconfirm that Compose has not been introduced on the branch in the meantime.
-- [ ] Check official Android/Kotlin setup documentation for compatibility with the pinned toolchain when implementing; record the chosen Compose BOM, compiler plugin, and integration dependency versions.
-- [ ] Add Compose aliases to `libs.versions.toml`, including the Kotlin Compose compiler plugin matched to the project's Kotlin version and the required runtime/UI/foundation/tooling artifacts.
-- [ ] Declare the compiler plugin at the root with `apply false`; apply it only in Compose-enabled Android modules.
-- [ ] Enable `buildFeatures.compose` in `ui-base` for shared UI foundations and in `app` for hosting/validation. Future screen migrations should enable it in each owning feature module when needed, rather than enabling every data/test/UI module now.
-- [ ] Add the Compose BOM and minimal dependencies to those modules, with preview tooling in the appropriate debug configuration. Add Activity Compose integration only if the validation host needs it; defer optional navigation or design-system dependencies until required.
-- [ ] Keep View Binding and XML rendering enabled for coexistence. Do not alter production navigation or migrate an existing screen.
-- [ ] Compile a minimal composable and verify a preview or temporary/debug-only host can render it. Keep validation UI out of the normal production flow; record what was verified.
-- [ ] Confirm Compose dependencies/compiler configuration resolve in each enabled module; do not assume a dependency in `ui-base` automatically configures consuming modules.
+Approved by user: 2026-12-12 19:13:53 IST. Preview rendering and unchanged app behavior confirmed.
+
+- [x] Reconfirm that Compose has not been introduced on the branch in the meantime.
+- [x] Check official Android/Kotlin setup documentation for compatibility with the pinned toolchain when implementing; record the chosen Compose BOM, compiler plugin, and integration dependency versions.
+- [x] Add Compose aliases to `libs.versions.toml`, including the Kotlin Compose compiler plugin matched to the project's Kotlin version and the required runtime/UI/foundation/tooling artifacts.
+- [x] Declare the compiler plugin at the root with `apply false`; apply it only in Compose-enabled Android modules.
+- [x] Enable `buildFeatures.compose` in `ui-base` for shared UI foundations and in `app` for hosting/validation. Future screen migrations should enable it in each owning feature module when needed, rather than enabling every data/test/UI module now.
+- [x] Add the Compose BOM and minimal dependencies to those modules, with preview tooling in the appropriate debug configuration. Add Activity Compose integration only if the validation host needs it; defer optional navigation or design-system dependencies until required.
+- [x] Keep View Binding and XML rendering enabled for coexistence. Do not alter production navigation or migrate an existing screen.
+- [x] Compile a minimal composable and verify a preview or temporary/debug-only host can render it. Keep validation UI out of the normal production flow; record what was verified.
+- [x] Confirm Compose dependencies/compiler configuration resolve in each enabled module; do not assume a dependency in `ui-base` automatically configures consuming modules.
 
 Deliverable: the app is ready to host Compose alongside Views, while existing screens retain their behavior.
 
 ## 6. Final verification and handoff
+
+Handoff prepared 2026-12-12 19:13:53 IST. Existing post-Compose sync/build/test/lint results and the user's preview/runtime confirmation are recorded in the status report. No code changed during this handoff. Final review/approval and the user-created baseline commit are pending. Git remains read-only for the agent.
 
 - [ ] Sync, build debug, and run existing unit tests again after Compose enablement.
 - [ ] Launch the app and repeat the same smoke-test route. Device/emulator details are omitted at the user's request.

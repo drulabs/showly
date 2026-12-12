@@ -2,7 +2,7 @@
 
 ## Workflow
 
-Execute the six numbered steps in [the plan](prerequisites-plan.md) on the current branch. After each step, present verification instructions and wait for user approval before checking off its items and recording the approval timestamp. Times use Asia/Kolkata (IST, UTC+05:30). This report accumulates decisions and evidence for the final handoff.
+Execute the six numbered steps in [the plan](prerequisites-plan.md) on the current branch. After each step, present verification instructions and wait for user approval before checking off its items and recording the approval timestamp. Times use Asia/Kolkata (IST, UTC+05:30). This report accumulates decisions and evidence for the final handoff. Git commands must be read-only; the user handles all staging, commits, and pushes.
 
 ## Progress
 
@@ -11,9 +11,9 @@ Execute the six numbered steps in [the plan](prerequisites-plan.md) on the curre
 | 1. Preserve and verify starting point | Complete; user approved | 2026-12-12 07:32:36 |
 | 2. Replace shared dynamic values | Complete; user approved | 2026-12-12 07:42:50 |
 | 3. Convert Gradle scripts | Complete; user approved | 2026-12-12 07:57:18 |
-| 4. Validate Kotlin DSL migration | Approved with documented inspection/signing limitations; checkpoint pending | 2026-12-12 12:53:51 |
-| 5. Enable Compose | Not started | Pending |
-| 6. Final verification and handoff | Not started | Pending |
+| 4. Validate Kotlin DSL migration | Complete with documented limitations; user-created checkpoint recorded | 2026-12-12 12:53:51 |
+| 5. Enable Compose | Complete; user verified previews and unchanged app behavior | 2026-12-12 19:13:53 |
+| 6. Final verification and handoff | Report ready for review; final user-created baseline commit pending | Pending |
 
 ## Step 1 evidence
 
@@ -105,7 +105,7 @@ User confirmed everything is working and supplied IDE details. Step 1 approved a
 - `git diff --exit-code HEAD -- ':(glob)**/src/**'`: **passed**. All tracked source/resources remain identical to the starting commit. `git diff --check`: **passed**.
 - Direct inspection of generated `data-remote` BuildConfig was unavailable: the IDE tool excludes generated build files via gitignore/aiexclude filtering. No alternate read was attempted. Successful compilation and user runtime verification provide indirect evidence, but direct field/type/value inspection remains unverified. No secrets were printed.
 - Release configuration reviewed against the original: same keystore path/property keys, signing configuration, release minification, ProGuard rules, icons, and app/version configuration. `app/keystore` is absent, so no signed release build was attempted. Release artifact/signing validation remains unverified.
-- The validated Kotlin DSL checkpoint commit has not yet been created. Create it after Step 4 review and before Compose changes, as the plan requests a separate reference.
+- Validated Kotlin DSL checkpoint: user-created commit `4b8820a253278a1ace216900770e8c9f94dc440f`, `(build): establish Kotlin DSL baseline`. Verified locally before Compose work; user reports it has not been pushed.
 
 ### Lint result
 
@@ -166,8 +166,71 @@ The Android Studio shell tool did not return from two Git staging attempts. No a
 
 Compose build changes have not started, preserving the validated pre-Compose state for the required checkpoint. Official Android documentation was reviewed: use `org.jetbrains.kotlin.plugin.compose` with the project's Kotlin version (2.4.21), enable `buildFeatures.compose`, and manage runtime libraries through the Compose BOM. Android Studio version lookup returned stable BOM 2026.12.00. Planned scope is app/ui-base with runtime, UI, foundation, and debug-only preview/tooling; defer Material/navigation and Activity integration until needed. Planned validation uses debug-only previews so production screens remain unchanged.
 
-Next action: create the validated Kotlin DSL checkpoint once Git staging is responsive (or have the user create it), record its SHA, then execute Step 5. Step 5 has not been marked complete or approved.
+Resolved: the user created checkpoint `4b8820a253278a1ace216900770e8c9f94dc440f` (`(build): establish Kotlin DSL baseline`) locally, without pushing. A read-only status check confirmed a clean working tree before Compose changes.
 
-## Final handoff
+Git policy for all subsequent work: use read-only commands only (`status`, `diff`, `log`, etc.). The user handles all staging, commits, and pushes. Do not attempt `git add`, `git commit`, or `git push` again.
 
-Pending completion of the remaining steps. Final baseline SHA, Compose versions, migration decisions, validation outcomes, limitations, and approval timestamps will be recorded here.
+Step 5 subsequently completed; user approval and evidence are recorded below.
+
+## Step 5: Compose setup
+
+- Starting checkpoint: `4b8820a253278a1ace216900770e8c9f94dc440f`; read-only Git status confirmed a clean working tree.
+- Added `org.jetbrains.kotlin.plugin.compose` using the existing Kotlin version `2.4.21`. Root declaration uses `apply false`; only `app` and `ui-base` apply it and enable `buildFeatures.compose`.
+- Compose BOM: `2026.09.00`. Initially tried latest stable `2026.12.00`, but AAR metadata rejected its Compose 1.13.1 libraries because they require compile SDK 37.1+. Chose the setup guide's `2026.09.00` instead to preserve compile SDK 37 and avoid a toolchain migration. Sync and debug build/unit-test validation passed with this selection. Runtime, UI, and foundation dependencies are declared directly in both enabled modules. Preview/tooling dependencies use `debugImplementation`.
+- Kept View Binding and all existing XML screens/navigation. Deferred Material, Compose navigation, Compose UI tests, and Activity/ViewModel integration dependencies until a migration requires them.
+- Added debug-only `ComposeReadinessPreview.kt` files in `ui-base` and `app`. The app preview calls the debug-only shared composable from ui-base to verify cross-module compilation/rendering. Nothing is wired into the app's normal UI.
+- Android Studio Gradle sync: **passed**.
+- `:app:assembleDebug testDebugUnitTest`: **passed** with BOM 2026.09.00. Existing unit test task set succeeded; no tests added or changed.
+- `:app:lintDebug :ui-base:lintDebug`: **passed** for both modules modified for Compose.
+- Preview rendering: **passed** in both modules via Android Studio. Semantics contain `Showly` and `Compose is ready`; the app successfully calls the ui-base composable.
+- Made the smoke previews' background explicitly white after the app preview inherited a dark background. Re-rendered the app preview and confirmed readable black text on white. This is a preview-only setting, not an app theme change.
+- `git diff --check`: **passed**. Read-only status confirms changes are limited to Compose build setup, two debug preview files, and prerequisite documentation; no staging, commits, or pushes attempted.
+- Manual verification requested: open the app debug preview and confirm the two text lines render; run the app and confirm existing screens/navigation still behave as before. Approve Step 5 before final handoff.
+- User confirmed Compose previews render and the app has no behavioral inconsistencies. Step 5 approved and timestamped 2026-12-12 19:13:53 IST; its checklist is checked.
+- Setup reference: [official Compose compiler/dependencies documentation](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler), fetched through Android Studio documentation tools. Compiler follows Kotlin version independently of the library BOM.
+
+## Final handoff — ready for review
+
+Prepared 2026-12-12 19:13:53 IST. Prerequisite implementation is ready; final baseline commit recording and Step 6 approval remain pending.
+
+### Delivered
+
+- Root/settings and all 31 modules use Kotlin DSL. Shared app/SDK values are in the existing version catalog; the Groovy compatibility bridge is removed.
+- Compose is enabled only in app/ui-base with compiler plugin 2.4.21, BOM 2026.09.00, runtime/UI/foundation dependencies, and debug-only preview/tooling.
+- Two debug previews verify compilation/rendering and cross-module composable consumption. XML screens, View Binding, Hilt, and existing production navigation remain in use.
+- User's lint fixes/suppressions and release resource-shrinking setting are preserved. Warning cleanup, DI migration, screen migration, module consolidation, and benchmarking are outside these prerequisites.
+
+### Validation evidence carried forward
+
+No app/build code changed during this handoff, so successful checks were not repeated without a new cause.
+
+| Check | Result |
+| --- | --- |
+| Android Studio sync with final BOM | Passed |
+| Post-Compose debug build and existing unit-test task set | Passed |
+| All-module lint after user's lint changes, before Compose setup | Passed |
+| Post-Compose lint for app/ui-base (the two affected modules) | Passed |
+| Preview rendering in app/ui-base | Passed |
+| User preview and app behavior verification | Approved 2026-12-12 19:13:53 IST |
+| Configuration-cache reuse during Kotlin DSL validation | Passed; not separately rechecked after Compose setup |
+| Final read-only diff/working-tree review | Changes limited to Compose build setup, debug previews, and documentation |
+| Whitespace validation (`git diff --check`) | Passed |
+
+### Reproducible references and environment
+
+- Branch: `develop` (reconfirm when creating future experiment branches).
+- Original reference: `66f4540ba94c8f4182e4a518a65603d707c1b47b`.
+- User-created Kotlin DSL/lint checkpoint: `4b8820a253278a1ace216900770e8c9f94dc440f`.
+- Final Compose-ready baseline: **pending user commit**. Do not use the earlier checkpoint as if it already includes Compose setup.
+- Android Studio Rabbit 2, 2026.2.2 Patch 3; Gradle 9.6.0; AGP 9.5.3; Kotlin/Compose compiler 2.4.21; KSP 2.3.6; Hilt 2.60.1; Compose BOM 2026.09.00.
+- SDK min/compile/target: 24/37/37. App version: 3.62.0 (927). Java/Kotlin compilation targets: 21. Gradle launcher and daemon criteria/IDE runtime details are recorded in Step 1.
+- Existing AGP legacy flags and deprecation suppression remain; latest BOM 2026.12.00 was rejected because it requires SDK 37.1+. No SDK or compiler upgrade was introduced to adopt it.
+
+### Validation limits and remaining actions
+
+Direct generated BuildConfig inspection remains unverified because generated files are excluded by the IDE tool. Compilation and runtime checks passed. Signed release artifact validation remains deferred because the release keystore is absent. Existing lint/AGP/JVM warnings are not claimed to be resolved.
+
+1. User reviews this handoff and commits the Compose setup/previews/documentation on the current branch.
+2. Record that implementation commit SHA as the shared experiment baseline. Git staging/commit/push belongs exclusively to the user; no push is required for local verification.
+3. After user approval and baseline recording, check Step 6's verified items and the final prerequisite checkbox. Leave direct inspection explicitly unverified.
+4. Start independent experiment branches from the final baseline; start dependent migrations from their required predecessor, such as Metro from validated pure Dagger. Benchmarking remains Experiment 5.
