@@ -74,6 +74,23 @@ class AppGraphTest {
   }
 
   @Test
+  fun workerConfigurationIsAvailableBeforeApplicationOnCreate() {
+    // This fixture is attached to a Context, but onCreate has deliberately not been called.
+    // It is separate from the running application's production graph.
+    val earlyApp = android.app.Instrumentation.newApplication(
+      App::class.java,
+      InstrumentationRegistry.getInstrumentation().targetContext,
+    ) as App
+    try {
+      val factory = earlyApp.workManagerConfiguration.workerFactory
+      val builder = TestListenableWorkerBuilder<ShowsMoviesSyncWorker>(earlyApp).setWorkerFactory(factory)
+      assertNotSame(builder.build(), builder.build())
+    } finally {
+      earlyApp.appScope.cancel()
+    }
+  }
+
+  @Test
   fun unknownWorkerDelegatesToDefaultConstruction() {
     val worker = TestListenableWorkerBuilder<FallbackWorker>(app)
       .setWorkerFactory(app.appComponent.workerFactory())
