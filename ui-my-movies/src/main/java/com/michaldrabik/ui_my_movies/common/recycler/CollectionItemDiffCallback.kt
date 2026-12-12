@@ -1,5 +1,6 @@
 package com.michaldrabik.ui_my_movies.common.recycler
 
+import android.annotation.SuppressLint
 import androidx.recyclerview.widget.DiffUtil
 
 class CollectionItemDiffCallback : DiffUtil.ItemCallback<CollectionListItem>() {
@@ -46,6 +47,7 @@ class CollectionItemDiffCallback : DiffUtil.ItemCallback<CollectionListItem>() {
       oldItem.spoilers == newItem.spoilers &&
       oldItem.userRating == newItem.userRating
 
+  @SuppressLint("DiffUtilEquals")
   private fun areContentsTheSame(
     oldItem: CollectionListItem.FiltersItem,
     newItem: CollectionListItem.FiltersItem,

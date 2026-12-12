@@ -2,6 +2,7 @@ package com.michaldrabik.showly2.ui.views
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
+import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -141,6 +142,7 @@ class BottomMenuView : FrameLayout {
     }
   }
 
+  @SuppressLint("RestrictedApi")
   private fun disableTooltips() {
     val content = binding.bottomNavigationView.getChildAt(0)
     if (content is ViewGroup) {

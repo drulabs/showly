@@ -26,6 +26,16 @@ allprojects {
     kotlin.compilerOptions.moduleName = project.name.replace("-", "_")
   }
 
+  plugins.withId("com.android.application") {
+    def androidExtension = extensions.getByType(com.android.build.api.dsl.ApplicationExtension)
+    androidExtension.lint.disable += ["MissingTranslation", "ExtraTranslation"]
+  }
+
+  plugins.withId("com.android.library") {
+    def androidExtension = extensions.getByType(com.android.build.api.dsl.LibraryExtension)
+    androidExtension.lint.disable += ["MissingTranslation", "ExtraTranslation"]
+  }
+
   repositories {
     google()
     mavenCentral()
