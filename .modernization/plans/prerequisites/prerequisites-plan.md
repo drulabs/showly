@@ -1,6 +1,6 @@
 # Prerequisites implementation plan
 
-Complete the four prerequisite items in the [experiment checklist](../../README.md#prerequisites) on the current branch to establish the shared baseline for all experiments. Do not create a dedicated prerequisite branch. Dedicated experiment branches come after this baseline is validated. Steps 1–5 have been implemented and approved. Step 6's handoff is ready for review; recording the final user-created baseline commit remains pending. See the [status report](prerequisites-status-report.md) for evidence and documented validation limits.
+Complete the four prerequisite items in the [experiment checklist](../../README.md#prerequisites) on the current branch to establish the shared baseline for all experiments. Do not create a dedicated prerequisite branch. Dedicated experiment branches come after this baseline is validated. Prerequisites are implemented and approved, with documented validation limits. Final experiment baseline: `9900dd862cb04cfbe2bf85cfd74c66f805261604` on `develop`, committed and pushed by the user. See the [status report](prerequisites-status-report.md) for evidence and documented validation limits.
 
 ## Scope
 
@@ -94,15 +94,15 @@ Deliverable: the app is ready to host Compose alongside Views, while existing sc
 
 ## 6. Final verification and handoff
 
-Handoff prepared 2026-12-12 19:13:53 IST. Existing post-Compose sync/build/test/lint results and the user's preview/runtime confirmation are recorded in the status report. No code changed during this handoff. Final review/approval and the user-created baseline commit are pending. Git remains read-only for the agent.
+Approved and closed 2026-12-12 19:16:50 IST after the user confirmed commit and push. Final baseline: `9900dd862cb04cfbe2bf85cfd74c66f805261604` on `develop`. Existing post-Compose validation and user runtime/preview approval are recorded in the status report. Git remains read-only for the agent.
 
-- [ ] Sync, build debug, and run existing unit tests again after Compose enablement.
-- [ ] Launch the app and repeat the same smoke-test route. Device/emulator details are omitted at the user's request.
-- [ ] Record the current branch and validated baseline commit SHA, toolchain, SDK levels, dependency additions, validation results, and any remaining limitations in this directory.
-- [ ] Preserve the pre-prerequisite reference for traceability and the validated Hilt + XML baseline for subsequent dedicated experiment branches and Experiment 5.
-- [ ] Use the validated baseline as the starting point for independent experiments; start dependent migrations from their required predecessor (for example, Metro from validated pure Dagger).
-- [ ] Confirm the diff contains only build migration, Compose readiness, and related documentation/validation changes.
-- [ ] Check the four prerequisite boxes in `.modernization/README.md` only when their corresponding work is verified; leave blocked or unverified items open with an explanation.
+- [x] Sync, build debug, and run existing unit tests again after Compose enablement.
+- [x] Launch the app and repeat the same smoke-test route. Device/emulator details are omitted at the user's request.
+- [x] Record the current branch and validated baseline commit SHA, toolchain, SDK levels, dependency additions, validation results, and any remaining limitations in this directory.
+- [x] Preserve the pre-prerequisite reference for traceability and the validated Hilt + XML baseline for subsequent dedicated experiment branches and Experiment 5.
+- [x] Document baseline usage: start independent experiments from the final baseline and dependent migrations from their required predecessor (for example, Metro from validated pure Dagger).
+- [x] Confirm the final changes cover build migration, Compose readiness, documentation, and the user's approved lint cleanup/suppressions and resource-shrinking setting.
+- [x] Check the four prerequisite boxes in `.modernization/README.md` only when their corresponding work is verified; leave blocked or unverified items open with an explanation.
 
 ## Suggested commit boundaries
 

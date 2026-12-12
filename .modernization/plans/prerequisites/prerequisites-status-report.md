@@ -13,7 +13,7 @@ Execute the six numbered steps in [the plan](prerequisites-plan.md) on the curre
 | 3. Convert Gradle scripts | Complete; user approved | 2026-12-12 07:57:18 |
 | 4. Validate Kotlin DSL migration | Complete with documented limitations; user-created checkpoint recorded | 2026-12-12 12:53:51 |
 | 5. Enable Compose | Complete; user verified previews and unchanged app behavior | 2026-12-12 19:13:53 |
-| 6. Final verification and handoff | Report ready for review; final user-created baseline commit pending | Pending |
+| 6. Final verification and handoff | Complete; user committed/pushed baseline; references and checklist closed | 2026-12-12 19:16:50 |
 
 ## Step 1 evidence
 
@@ -189,9 +189,9 @@ Step 5 subsequently completed; user approval and evidence are recorded below.
 - User confirmed Compose previews render and the app has no behavioral inconsistencies. Step 5 approved and timestamped 2026-12-12 19:13:53 IST; its checklist is checked.
 - Setup reference: [official Compose compiler/dependencies documentation](https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler), fetched through Android Studio documentation tools. Compiler follows Kotlin version independently of the library BOM.
 
-## Final handoff — ready for review
+## Final handoff — complete
 
-Prepared 2026-12-12 19:13:53 IST. Prerequisite implementation is ready; final baseline commit recording and Step 6 approval remain pending.
+Prepared 2026-12-12 19:13:53 IST; approved and closed 2026-12-12 19:16:50 IST following the user's confirmation of commit and push. Final local commit and clean working tree were verified read-only before this documentation update.
 
 ### Delivered
 
@@ -221,7 +221,7 @@ No app/build code changed during this handoff, so successful checks were not rep
 - Branch: `develop` (reconfirm when creating future experiment branches).
 - Original reference: `66f4540ba94c8f4182e4a518a65603d707c1b47b`.
 - User-created Kotlin DSL/lint checkpoint: `4b8820a253278a1ace216900770e8c9f94dc440f`.
-- Final Compose-ready baseline: **pending user commit**. Do not use the earlier checkpoint as if it already includes Compose setup.
+- Final Compose-ready baseline: `9900dd862cb04cfbe2bf85cfd74c66f805261604`, `(build): enable Compose and finalise prerequisite setup`, on `develop`. User reports committed and pushed; local SHA and clean working tree verified. This is the shared reference for independent experiments.
 - Android Studio Rabbit 2, 2026.2.2 Patch 3; Gradle 9.6.0; AGP 9.5.3; Kotlin/Compose compiler 2.4.21; KSP 2.3.6; Hilt 2.60.1; Compose BOM 2026.09.00.
 - SDK min/compile/target: 24/37/37. App version: 3.62.0 (927). Java/Kotlin compilation targets: 21. Gradle launcher and daemon criteria/IDE runtime details are recorded in Step 1.
 - Existing AGP legacy flags and deprecation suppression remain; latest BOM 2026.12.00 was rejected because it requires SDK 37.1+. No SDK or compiler upgrade was introduced to adopt it.
@@ -230,7 +230,8 @@ No app/build code changed during this handoff, so successful checks were not rep
 
 Direct generated BuildConfig inspection remains unverified because generated files are excluded by the IDE tool. Compilation and runtime checks passed. Signed release artifact validation remains deferred because the release keystore is absent. Existing lint/AGP/JVM warnings are not claimed to be resolved.
 
-1. User reviews this handoff and commits the Compose setup/previews/documentation on the current branch.
-2. Record that implementation commit SHA as the shared experiment baseline. Git staging/commit/push belongs exclusively to the user; no push is required for local verification.
-3. After user approval and baseline recording, check Step 6's verified items and the final prerequisite checkbox. Leave direct inspection explicitly unverified.
-4. Start independent experiment branches from the final baseline; start dependent migrations from their required predecessor, such as Metro from validated pure Dagger. Benchmarking remains Experiment 5.
+All four prerequisite items and Step 6's handoff checklist are now checked. Direct generated BuildConfig inspection remains unchecked in Step 4 as an explicit validation limit; release signing remains deferred.
+
+Start independent experiment branches from `9900dd862cb04cfbe2bf85cfd74c66f805261604`; start dependent migrations from their required predecessor, such as Metro from validated pure Dagger. Benchmarking remains Experiment 5.
+
+This final reference/checklist update changes documentation only and follows the baseline commit. It does not alter the validated implementation baseline. The agent has not staged, committed, or pushed it; the user can include these closure notes in a subsequent documentation commit.
