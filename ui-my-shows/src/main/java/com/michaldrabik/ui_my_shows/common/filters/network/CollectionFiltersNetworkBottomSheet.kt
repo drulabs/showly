@@ -26,10 +26,8 @@ import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersOrigin
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.CloseFilters
 import com.michaldrabik.ui_my_shows.databinding.ViewFiltersNetworksBinding
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 internal class CollectionFiltersNetworkBottomSheet : BaseBottomSheetFragment(R.layout.view_filters_networks) {
 
   companion object {

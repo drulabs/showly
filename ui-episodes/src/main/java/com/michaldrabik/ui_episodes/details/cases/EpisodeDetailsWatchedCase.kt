@@ -4,7 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.data_local.sources.EpisodesLocalDataSource
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.IdTrakt
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
 import javax.inject.Inject

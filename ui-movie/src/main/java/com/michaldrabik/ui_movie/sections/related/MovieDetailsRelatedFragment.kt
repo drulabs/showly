@@ -23,9 +23,7 @@ import com.michaldrabik.ui_movie.sections.related.recycler.RelatedListItem
 import com.michaldrabik.ui_movie.sections.related.recycler.RelatedMovieAdapter
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_ITEM_MENU
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsRelatedFragment :
   BaseFragment<MovieDetailsRelatedViewModel>(
     R.layout.fragment_movie_details_related,

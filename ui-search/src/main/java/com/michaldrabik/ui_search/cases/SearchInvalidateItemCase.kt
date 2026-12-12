@@ -4,7 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.movies.MoviesRepository
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_search.recycler.SearchListItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext

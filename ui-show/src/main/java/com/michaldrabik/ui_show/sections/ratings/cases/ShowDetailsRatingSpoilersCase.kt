@@ -8,7 +8,7 @@ import com.michaldrabik.ui_show.ShowDetailsUiState.FollowedState
 import com.michaldrabik.ui_show.cases.ShowDetailsHiddenCase
 import com.michaldrabik.ui_show.cases.ShowDetailsMyShowsCase
 import com.michaldrabik.ui_show.cases.ShowDetailsWatchlistCase
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import javax.inject.Inject

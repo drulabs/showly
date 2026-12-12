@@ -12,7 +12,7 @@ import com.michaldrabik.ui_model.ImageFamily.MOVIE
 import com.michaldrabik.ui_model.ImageFamily.SHOW
 import com.michaldrabik.ui_model.ImageStatus.AVAILABLE
 import com.michaldrabik.ui_model.ImageType
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

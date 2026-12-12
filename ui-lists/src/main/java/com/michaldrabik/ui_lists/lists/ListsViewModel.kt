@@ -21,7 +21,6 @@ import com.michaldrabik.ui_lists.lists.recycler.ListsItem
 import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,7 +30,6 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.michaldrabik.ui_base.events.Event as EventSync
 
-@HiltViewModel
 class ListsViewModel @Inject constructor(
   private val mainCase: MainListsCase,
   private val sortCase: SortOrderListsCase,

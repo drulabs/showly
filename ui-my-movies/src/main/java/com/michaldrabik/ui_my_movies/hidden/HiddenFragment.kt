@@ -46,14 +46,17 @@ import com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreBottomS
 import com.michaldrabik.ui_my_movies.main.FollowedMoviesFragment
 import com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class HiddenFragment :
   BaseFragment<HiddenViewModel>(R.layout.fragment_hidden_movies),
   OnScrollResetListener,
   OnSearchClickListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject lateinit var settings: SettingsViewModeRepository
 

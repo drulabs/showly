@@ -23,7 +23,6 @@ import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem
 import com.michaldrabik.ui_my_movies.hidden.cases.HiddenLoadMoviesCase
 import com.michaldrabik.ui_my_movies.hidden.cases.HiddenSortOrderCase
 import com.michaldrabik.ui_my_movies.main.FollowedMoviesUiState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,7 +33,6 @@ import timber.log.Timber
 import javax.inject.Inject
 import com.michaldrabik.ui_base.events.Event as EventSync
 
-@HiltViewModel
 class HiddenViewModel @Inject constructor(
   private val sortOrderCase: HiddenSortOrderCase,
   private val loadMoviesCase: HiddenLoadMoviesCase,

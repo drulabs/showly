@@ -25,9 +25,7 @@ import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersOrigin
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.CloseFilters
 import com.michaldrabik.ui_my_shows.databinding.ViewFiltersGenresBinding
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class CollectionFiltersGenreBottomSheet : BaseBottomSheetFragment(R.layout.view_filters_genres) {
 
   companion object {

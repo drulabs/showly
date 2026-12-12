@@ -9,7 +9,7 @@ import com.michaldrabik.ui_model.SeasonBundle
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.quicksetup.QuickSetupListItem
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import java.time.ZonedDateTime

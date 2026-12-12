@@ -20,7 +20,6 @@ import com.michaldrabik.ui_people.details.cases.PersonDetailsLoadCase
 import com.michaldrabik.ui_people.details.cases.PersonDetailsTranslationsCase
 import com.michaldrabik.ui_people.details.filters.PersonDetailsFilters
 import com.michaldrabik.ui_people.details.recycler.PersonDetailsItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +30,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@HiltViewModel
 class PersonDetailsViewModel @Inject constructor(
   private val loadDetailsCase: PersonDetailsLoadCase,
   private val loadCreditsCase: PersonDetailsCreditsCase,

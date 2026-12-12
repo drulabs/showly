@@ -23,9 +23,7 @@ import com.michaldrabik.ui_model.DiscoverFeed.ANTICIPATED
 import com.michaldrabik.ui_model.DiscoverFeed.POPULAR
 import com.michaldrabik.ui_model.DiscoverFeed.RECENT
 import com.michaldrabik.ui_model.DiscoverFeed.TRENDING
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class DiscoverMoviesFiltersFeedBottomSheet :
   BaseBottomSheetFragment(
     R.layout.view_discover_movies_filters_feed,

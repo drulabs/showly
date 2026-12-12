@@ -43,11 +43,9 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_progress_movies.R
 import com.michaldrabik.ui_progress_movies.databinding.FragmentProgressMainMoviesBinding
-import dagger.hilt.android.AndroidEntryPoint
 import java.time.ZoneOffset.UTC
 import java.time.ZonedDateTime
 
-@AndroidEntryPoint
 class ProgressMoviesMainFragment :
   BaseFragment<ProgressMoviesMainViewModel>(R.layout.fragment_progress_main_movies),
   OnShowsMoviesSyncedListener,

@@ -9,8 +9,6 @@ import com.michaldrabik.data_remote.trakt.interceptors.TraktRefreshTokenIntercep
 import com.michaldrabik.data_remote.trakt.interceptors.TraktRetryInterceptor
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import java.time.Duration
@@ -18,7 +16,6 @@ import javax.inject.Named
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class)
 object OkHttpModule {
 
   private val TIMEOUT_DURATION = Duration.ofSeconds(60)

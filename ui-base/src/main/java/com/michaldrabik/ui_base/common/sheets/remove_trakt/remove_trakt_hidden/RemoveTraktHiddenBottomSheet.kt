@@ -18,9 +18,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_REMOVE_TRAKT
 import com.michaldrabik.ui_navigation.java.NavigationArgs.RESULT
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class RemoveTraktHiddenBottomSheet :
   RemoveTraktBottomSheet<RemoveTraktHiddenViewModel>(
     R.layout.view_remove_trakt_hidden,

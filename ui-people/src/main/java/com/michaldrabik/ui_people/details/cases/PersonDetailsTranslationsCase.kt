@@ -3,7 +3,7 @@ package com.michaldrabik.ui_people.details.cases
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_people.details.recycler.PersonDetailsItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import timber.log.Timber
 import javax.inject.Inject
 

@@ -11,7 +11,6 @@ import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.sections.misc.cases.SettingsMiscCacheCase
 import com.michaldrabik.ui_settings.sections.misc.cases.SettingsMiscUserCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,7 +20,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-@HiltViewModel
 class SettingsMiscViewModel @Inject constructor(
   private val userCase: SettingsMiscUserCase,
   private val cacheCase: SettingsMiscCacheCase,

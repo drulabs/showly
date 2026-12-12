@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import androidx.core.app.NotificationCompat
-import androidx.hilt.work.HiltWorker
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -54,7 +53,6 @@ import javax.inject.Named
 import kotlin.time.Duration.Companion.days
 
 @SuppressLint("MissingPermission")
-@HiltWorker
 class TraktSyncWorker @AssistedInject constructor(
   @Assisted context: Context,
   @Assisted workerParams: WorkerParameters,
@@ -71,6 +69,11 @@ class TraktSyncWorker @AssistedInject constructor(
   @Named("syncPreferences") private val syncPreferences: SharedPreferences,
   @Named("miscPreferences") private val miscPreferences: SharedPreferences,
 ) : TraktNotificationWorker(context, workerParams) {
+
+  @dagger.assisted.AssistedFactory
+  interface Factory {
+    fun create(context: Context, workerParams: WorkerParameters): TraktSyncWorker
+  }
 
   companion object {
     const val TAG_ID = "TRAKT_SYNC_WORK_ID"

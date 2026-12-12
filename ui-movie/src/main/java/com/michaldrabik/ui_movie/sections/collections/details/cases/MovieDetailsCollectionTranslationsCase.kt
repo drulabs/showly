@@ -4,7 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_movie.sections.collections.details.recycler.MovieDetailsCollectionItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject

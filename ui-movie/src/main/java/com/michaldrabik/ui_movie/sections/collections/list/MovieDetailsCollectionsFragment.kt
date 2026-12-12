@@ -26,9 +26,7 @@ import com.michaldrabik.ui_movie.sections.collections.details.MovieDetailsCollec
 import com.michaldrabik.ui_movie.sections.collections.list.recycler.MovieCollectionAdapter
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COLLECTION_ID
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsCollectionsFragment :
   BaseFragment<MovieDetailsCollectionsViewModel>(
     R.layout.fragment_movie_details_collection,

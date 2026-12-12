@@ -48,12 +48,10 @@ import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.RemoveFromTrak
 import com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesEvent.RequestWidgetsUpdate
 import com.michaldrabik.ui_show.episodes.recycler.EpisodesAdapter
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 import java.util.Locale
 
-@AndroidEntryPoint
 class ShowDetailsEpisodesFragment :
   BaseFragment<ShowDetailsEpisodesViewModel>(
     R.layout.fragment_show_details_episodes,

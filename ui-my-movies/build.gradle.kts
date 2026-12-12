@@ -2,7 +2,6 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -46,8 +45,8 @@ dependencies {
   implementation(project(":ui-model"))
   implementation(project(":ui-navigation"))
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   implementation(libs.android.gridlayout)
 

@@ -15,9 +15,7 @@ import com.michaldrabik.ui_movie.MovieDetailsViewModel
 import com.michaldrabik.ui_movie.R
 import com.michaldrabik.ui_movie.databinding.FragmentMovieDetailsRatingsBinding
 import com.michaldrabik.ui_movie.helpers.MovieLink
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsRatingsFragment :
   BaseFragment<MovieDetailsRatingsViewModel>(
     R.layout.fragment_movie_details_ratings,

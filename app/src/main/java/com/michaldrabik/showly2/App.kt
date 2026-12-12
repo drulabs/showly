@@ -4,7 +4,6 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.os.Build
 import android.os.StrictMode
-import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.michaldrabik.repository.settings.SettingsRepository
@@ -16,7 +15,6 @@ import com.michaldrabik.ui_widgets.calendar.CalendarWidgetProvider
 import com.michaldrabik.ui_widgets.calendar_movies.CalendarMoviesWidgetProvider
 import com.michaldrabik.ui_widgets.progress.ProgressWidgetProvider
 import com.michaldrabik.ui_widgets.progress_movies.ProgressMoviesWidgetProvider
-import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -24,22 +22,38 @@ import timber.log.Timber
 import javax.inject.Inject
 import com.michaldrabik.ui_base.fcm.NotificationChannel as AppNotificationChannel
 
-@HiltAndroidApp
 class App :
   Application(),
   AppScopeProvider,
   Configuration.Provider,
-  WidgetsProvider {
+  WidgetsProvider,
+  com.michaldrabik.ui_base.di.AndroidGraphOwner {
+
+  internal val appComponent: com.michaldrabik.showly2.di.AppComponent by lazy {
+    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(this)
+  }
+
+  override val viewModelFactory by lazy {
+    com.michaldrabik.ui_base.di.GraphViewModelFactory { handle ->
+      appComponent.viewModelComponentFactory().create(handle).viewModels()
+    }
+  }
+
+  override fun injectAndroid(target: Any) {
+    val injector = checkNotNull(appComponent.androidInjectors()[target.javaClass]) {
+      "No Android injector for ${target.javaClass.name}"
+    }
+    injector.get().inject(target)
+  }
 
   override val appScope = MainScope()
 
-  @Inject lateinit var workerFactory: HiltWorkerFactory
   @Inject lateinit var settingsRepository: SettingsRepository
 
   override val workManagerConfiguration: Configuration
     get() = Configuration
       .Builder()
-      .setWorkerFactory(workerFactory)
+      .setWorkerFactory(appComponent.workerFactory())
       .build()
 
   override fun onCreate() {
@@ -96,6 +110,7 @@ class App :
     }
 
     super.onCreate()
+    appComponent.inject(this)
 
     if (ProcessPhoenix.isPhoenixProcess(this)) return
 

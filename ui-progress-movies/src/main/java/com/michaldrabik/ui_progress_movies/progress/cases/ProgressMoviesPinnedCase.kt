@@ -2,7 +2,7 @@ package com.michaldrabik.ui_progress_movies.progress.cases
 
 import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.ui_model.Movie
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

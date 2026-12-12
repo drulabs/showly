@@ -14,8 +14,8 @@ import com.michaldrabik.showly2.BuildConfig
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.utilities.extensions.withApiAtLeast
 import com.michaldrabik.ui_settings.helpers.AppLanguage
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ApplicationContext
+import com.michaldrabik.common.di.ViewModelScoped
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject

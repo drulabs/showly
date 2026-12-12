@@ -18,7 +18,7 @@ import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_model.UpcomingFilter
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem
 import com.michaldrabik.ui_my_shows.hidden.helpers.HiddenItemSorter
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

@@ -25,7 +25,6 @@ import com.michaldrabik.ui_progress_movies.progress.cases.ProgressMoviesItemsCas
 import com.michaldrabik.ui_progress_movies.progress.cases.ProgressMoviesPinnedCase
 import com.michaldrabik.ui_progress_movies.progress.cases.ProgressMoviesSortCase
 import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -36,7 +35,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@HiltViewModel
 class ProgressMoviesViewModel @Inject constructor(
   private val itemsCase: ProgressMoviesItemsCase,
   private val sortCase: ProgressMoviesSortCase,

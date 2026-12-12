@@ -2,7 +2,7 @@ package com.michaldrabik.ui_lists.details.cases
 
 import android.content.SharedPreferences
 import com.michaldrabik.ui_model.Tip
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 import javax.inject.Named
 

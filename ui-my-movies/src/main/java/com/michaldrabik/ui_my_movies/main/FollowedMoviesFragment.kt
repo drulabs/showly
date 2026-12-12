@@ -39,9 +39,7 @@ import com.michaldrabik.ui_my_movies.databinding.FragmentFollowedMoviesBinding
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ITEM
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class FollowedMoviesFragment :
   BaseFragment<FollowedMoviesViewModel>(R.layout.fragment_followed_movies),
   OnTabReselectedListener {

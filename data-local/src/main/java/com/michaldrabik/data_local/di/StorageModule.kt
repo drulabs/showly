@@ -8,14 +8,11 @@ import com.michaldrabik.data_local.database.migrations.Migrations
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import dagger.Module
 import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
+import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class)
 class StorageModule {
 
   @Provides

@@ -23,9 +23,7 @@ import com.michaldrabik.ui_discover_movies.databinding.ViewDiscoverMoviesFilters
 import com.michaldrabik.ui_discover_movies.filters.genres.DiscoverMoviesFiltersGenresUiEvent.ApplyFilters
 import com.michaldrabik.ui_discover_movies.filters.genres.DiscoverMoviesFiltersGenresUiEvent.CloseFilters
 import com.michaldrabik.ui_model.Genre
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class DiscoverMoviesFiltersGenresBottomSheet :
   BaseBottomSheetFragment(
     R.layout.view_discover_movies_filters_genres,

@@ -14,9 +14,7 @@ import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.SettingsFragment.Companion.REQUEST_SETTINGS
 import com.michaldrabik.ui_settings.databinding.SheetSpoilersMoviesBinding
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class SpoilersMoviesBottomSheet : BaseBottomSheetFragment(R.layout.sheet_spoilers_movies) {
 
   private val viewModel by viewModels<SpoilersMoviesViewModel>()

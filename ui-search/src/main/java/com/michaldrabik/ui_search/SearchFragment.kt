@@ -55,13 +55,16 @@ import com.michaldrabik.ui_search.recycler.suggestions.SuggestionAdapter
 import com.michaldrabik.ui_search.utilities.SearchLayoutManagerProvider
 import com.michaldrabik.ui_search.utilities.TextWatcherAdapter
 import com.michaldrabik.ui_search.views.RecentSearchView
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class SearchFragment :
   BaseFragment<SearchViewModel>(R.layout.fragment_search),
   TextWatcherAdapter {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   companion object {
     private const val ARG_HEADER_TRANSLATION = "ARG_HEADER_TRANSLATION"

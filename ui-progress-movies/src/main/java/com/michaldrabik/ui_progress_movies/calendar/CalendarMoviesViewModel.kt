@@ -13,7 +13,6 @@ import com.michaldrabik.ui_progress_movies.calendar.cases.items.CalendarMoviesFu
 import com.michaldrabik.ui_progress_movies.calendar.cases.items.CalendarMoviesRecentsCase
 import com.michaldrabik.ui_progress_movies.calendar.recycler.CalendarMovieListItem
 import com.michaldrabik.ui_progress_movies.main.ProgressMoviesMainUiState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -23,7 +22,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@HiltViewModel
 class CalendarMoviesViewModel @Inject constructor(
   private val recentsCase: CalendarMoviesRecentsCase,
   private val futureCase: CalendarMoviesFutureCase,

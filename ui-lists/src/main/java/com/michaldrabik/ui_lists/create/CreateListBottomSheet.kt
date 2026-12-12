@@ -22,10 +22,8 @@ import com.michaldrabik.ui_lists.databinding.ViewCreateListBinding
 import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_LIST
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_CREATE_LIST
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
-@AndroidEntryPoint
 class CreateListBottomSheet : BaseBottomSheetFragment(R.layout.view_create_list) {
 
   private val viewModel by viewModels<CreateListViewModel>()

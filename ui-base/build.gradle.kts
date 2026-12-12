@@ -4,7 +4,6 @@ plugins {
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.kotlin.parcelize)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -74,11 +73,9 @@ dependencies {
 
   api(libs.glide)
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
-  implementation(libs.hilt.work)
-  ksp(libs.hilt.work.compiler)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

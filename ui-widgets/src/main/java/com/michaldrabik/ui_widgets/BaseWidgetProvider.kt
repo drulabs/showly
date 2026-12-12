@@ -10,6 +10,11 @@ import javax.inject.Inject
 
 abstract class BaseWidgetProvider : AppWidgetProvider() {
 
+  override fun onReceive(context: Context, intent: android.content.Intent) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onReceive(context, intent)
+  }
+
   companion object {
     const val ACTION_CLICK = "ACTION_CLICK"
     const val EXTRA_MODE_CLICK = "EXTRA_MODE_CLICK"

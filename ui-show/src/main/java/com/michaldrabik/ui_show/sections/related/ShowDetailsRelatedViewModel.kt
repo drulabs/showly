@@ -14,7 +14,6 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.cases.ShowDetailsMyShowsCase
 import com.michaldrabik.ui_show.sections.related.cases.ShowDetailsRelatedCase
 import com.michaldrabik.ui_show.sections.related.recycler.RelatedListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -23,7 +22,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@HiltViewModel
 class ShowDetailsRelatedViewModel @Inject constructor(
   private val relatedCase: ShowDetailsRelatedCase,
   private val myShowsCase: ShowDetailsMyShowsCase,

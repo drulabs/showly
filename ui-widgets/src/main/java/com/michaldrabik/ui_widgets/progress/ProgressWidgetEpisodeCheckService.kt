@@ -8,7 +8,6 @@ import com.michaldrabik.ui_base.Logger
 import com.michaldrabik.ui_base.common.WidgetsProvider
 import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncManager
 import com.michaldrabik.ui_model.IdTrakt
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -16,10 +15,14 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class ProgressWidgetEpisodeCheckService :
   JobIntentService(),
   CoroutineScope {
+
+  override fun onCreate() {
+    (application as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onCreate()
+  }
 
   companion object {
     private const val JOB_ID = 1001

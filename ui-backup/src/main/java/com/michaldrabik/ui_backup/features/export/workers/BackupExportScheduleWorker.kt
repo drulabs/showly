@@ -6,7 +6,6 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.content.edit
 import androidx.core.net.toUri
-import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -30,7 +29,6 @@ import javax.inject.Named
 /**
  * Worker that creates a backup JSON file automatically on behalf of the user.
  */
-@HiltWorker
 class BackupExportScheduleWorker @AssistedInject constructor(
   @Assisted appContext: Context,
   @Assisted workerParams: WorkerParameters,
@@ -40,6 +38,11 @@ class BackupExportScheduleWorker @AssistedInject constructor(
   private val createBackupSchemeFromJsonUseCase: CreateBackupSchemeFromJsonUseCase,
   @Named("miscPreferences") private val miscPreferences: SharedPreferences,
 ) : CoroutineWorker(appContext, workerParams) {
+
+  @dagger.assisted.AssistedFactory
+  interface Factory {
+    fun create(context: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
+  }
 
   companion object {
     private const val TAG = "BACKUP_EXPORT_WORK"

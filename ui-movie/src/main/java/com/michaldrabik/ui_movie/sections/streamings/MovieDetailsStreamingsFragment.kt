@@ -14,9 +14,7 @@ import com.michaldrabik.ui_movie.MovieDetailsViewModel
 import com.michaldrabik.ui_movie.R
 import com.michaldrabik.ui_movie.databinding.FragmentMovieDetailsStreamingsBinding
 import com.michaldrabik.ui_streamings.recycler.StreamingAdapter
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsStreamingsFragment :
   BaseFragment<MovieDetailsStreamingsViewModel>(
     R.layout.fragment_movie_details_streamings,

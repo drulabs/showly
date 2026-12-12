@@ -13,7 +13,6 @@ import com.michaldrabik.ui_show.sections.nextepisode.cases.ShowDetailsNextEpisod
 import com.michaldrabik.ui_show.sections.nextepisode.cases.ShowDetailsTranslationCase
 import com.michaldrabik.ui_show.sections.nextepisode.cases.ShowDetailsWatchedCase
 import com.michaldrabik.ui_show.sections.nextepisode.helpers.NextEpisodeBundle
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
 class ShowDetailsNextEpisodeViewModel @Inject constructor(
   private val nextEpisodeCase: ShowDetailsNextEpisodeCase,
   private val translationCase: ShowDetailsTranslationCase,

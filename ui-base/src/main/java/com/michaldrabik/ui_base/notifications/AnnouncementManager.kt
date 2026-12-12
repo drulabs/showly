@@ -15,7 +15,7 @@ import com.michaldrabik.ui_base.notifications.schedulers.MovieAnnouncementSchedu
 import com.michaldrabik.ui_base.notifications.schedulers.MovieAnnouncementScheduler.Companion.ANNOUNCEMENT_MOVIE_WORK_TAG
 import com.michaldrabik.ui_base.notifications.schedulers.ShowAnnouncementScheduler
 import com.michaldrabik.ui_base.notifications.schedulers.ShowAnnouncementScheduler.Companion.ANNOUNCEMENT_WORK_TAG
-import dagger.hilt.android.qualifiers.ApplicationContext
+import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter

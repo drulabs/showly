@@ -31,9 +31,7 @@ import com.michaldrabik.ui_people.R
 import com.michaldrabik.ui_people.databinding.ViewPeopleListBinding
 import com.michaldrabik.ui_people.details.PersonDetailsBottomSheet
 import com.michaldrabik.ui_people.list.recycler.PeopleListAdapter
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class PeopleListBottomSheet : BaseBottomSheetFragment(R.layout.view_people_list) {
 
   companion object {
