@@ -1,6 +1,6 @@
-# First-attempt evaluation notes (through Phase 3 review)
+# First-attempt evaluation notes (through Phase 4 automated closeout)
 
-The original hilt-to-dagger-migration skill is unchanged at starting commit 26a32b54ca75600fb242ac98e0c1b0a754d093e5. These are observations for later refinement, not edits to the skill or a final effectiveness verdict.
+The original hilt-to-dagger-migration skill is unchanged at starting commit 26a32b54ca75600fb242ac98e0c1b0a754d093e5. These are observations for later refinement, not edits to the skill. Final observed outcome: the technical migration recipes worked within this repository's tested scope; workflow checkpoints and batch granularity required additional user instructions. The user completed manual validation, reported the app working without hiccups and approved Phase 4 at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC). This single-repository run does not establish general reliability.
 
 ## Additional execution instruction supplied by the user
 
@@ -22,6 +22,10 @@ For later skill refinement, consider requiring the phase-acceptance contract to 
 - Indexed search exclusions did not behave as expected; module-scoped searches were used and generated-output access limits were recorded.
 - Some shell-tool handoffs stalled. Wrapper waits were terminated, sessions checked and immediate-background/simple commands used; no success was claimed for those attempts.
 - Release signing remains limited by the pre-existing absent keystore; release compilation and R8 were checked separately without changing signing.
-- Explicit Dagger now requires feature-local ViewModel and Android injection registration. Its ongoing maintenance cost should be reviewed after manual acceptance.
+- Explicit Dagger now requires feature-local ViewModel and Android injection registration; this is an ongoing maintenance cost.
+- Phase 3 was manually validated and explicitly approved at 2026-12-12 23:52:30 IST. The user committed/pushed and authorized Phase 4 from ref 476d218b22d323ae78e181da2aadfc9c6a53d863.
+- Phase 4 final debug/test assembly, project unit tests, release R8 invocation and app lint passed. Eight device tests passed again; app/plugin and all 28 release processor dependency reports contained no Hilt artifacts. No production edit was needed by Phase 3/4.
+- Task execution/cache states and unmeasured coverage remain explicit. Raw megabyte dependency/build logs were removed at the user's request; exact commands/results/scopes and small device output were retained. This log-retention preference should be made explicit in future skill runs.
+- Preserve the widget deferral as a post-migration task, not an invented intermediate gate; do not claim widget UX coverage from injection-only tests.
 
 Preserve these first-attempt results separately from any future revised-skill run. No skill refinement, Metro migration, next migration phase, module consolidation or benchmark work was started during Phase 2 completion.

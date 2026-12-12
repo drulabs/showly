@@ -9,7 +9,7 @@
 - [Discovery and stable source inventory](phase-1/discovery.md)
 - [Original Hilt import locations](phase-1/baseline-hilt-imports.txt)
 
-Independent Phase 1 manual acceptance remains unresolved; preserve the checkpoint history.
+The independent Phase 1 manual checkpoint was missed before integration; preserve that historical gap. Later integrated validation and overall migration acceptance are recorded below.
 
 ## Phase 2 — Integration
 
@@ -28,7 +28,18 @@ Done/approved: **2026-12-12 21:29:03 IST** (2026-12-12 15:59:03 UTC). Widgets re
 - [Manual checklist and approval gate](phase-3/manual-validation.md)
 - [Eight-test device result](phase-3/device-tests.log)
 
-Started at user authorization from committed/pushed ref `61bf75a21651be78c743eda90bf7783c48c6ebf6`. Review and automated checks are complete; user-reported manual validation completed at 2026-12-12 23:51:41 IST (18:21:41 UTC). Phase 3 is done/approved at **2026-12-12 23:52:30 IST (18:22:30 UTC)**. Phase 4/final closeout has not started.
+Started at user authorization from committed/pushed ref `61bf75a21651be78c743eda90bf7783c48c6ebf6`. Review and automated checks are complete; user-reported manual validation completed at 2026-12-12 23:51:41 IST (18:21:41 UTC). Phase 3 is done/approved at **2026-12-12 23:52:30 IST (18:22:30 UTC)**. Phase 4 was subsequently authorized; see below.
+
+## Phase 4 — Final verification and closeout
+
+- [Phase plan and checkpoint](phase-4/plan.md)
+- [Phase report](phase-4/report.md)
+- [Final verification evidence](phase-4/verification.md)
+- [Overall migration report](phase-4/final-report.md)
+- [Final manual checklist and approval gate](phase-4/manual-validation.md)
+- [Fresh eight-test result](phase-4/device-tests.log)
+
+Final checks passed from ref `476d218b22d323ae78e181da2aadfc9c6a53d863`. Phase 4 manual validation and explicit approval completed at **2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**; the migration is **completed and accepted**. Widgets remain deferred until after migration closure. No next experiment is authorized.
 
 ## Record structure and retention
 
