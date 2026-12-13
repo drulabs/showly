@@ -1,7 +1,13 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.metro)
   alias(libs.plugins.devtools.ksp)
+}
+
+// Metadata for the Phase 2 native root; legacy declarations/processors remain until their own phases.
+metro {
+  interop { includeDagger() }
 }
 
 android {

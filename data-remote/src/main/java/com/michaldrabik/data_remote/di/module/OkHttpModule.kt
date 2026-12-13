@@ -65,7 +65,7 @@ object OkHttpModule {
   fun providesTmdbOkHttp(
     httpLoggingInterceptor: HttpLoggingInterceptor,
     tmdbInterceptor: TmdbInterceptor,
-  ) = createBaseOkHttpClient()
+  ): OkHttpClient = createBaseOkHttpClient()
     .addInterceptor(tmdbInterceptor)
     .addInterceptor(httpLoggingInterceptor)
     .build()
@@ -73,7 +73,7 @@ object OkHttpModule {
   @Provides
   @Singleton
   @Named("okHttpAws")
-  fun providesAwsOkHttp(httpLoggingInterceptor: HttpLoggingInterceptor) =
+  fun providesAwsOkHttp(httpLoggingInterceptor: HttpLoggingInterceptor): OkHttpClient =
     createBaseOkHttpClient()
       .addInterceptor(httpLoggingInterceptor)
       .build()

@@ -8,6 +8,7 @@ import com.michaldrabik.ui_model.Settings
 import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
+@dev.zacsweers.metro.HasMemberInjections
 abstract class BaseWidgetProvider : AppWidgetProvider() {
 
   override fun onReceive(context: Context, intent: android.content.Intent) {

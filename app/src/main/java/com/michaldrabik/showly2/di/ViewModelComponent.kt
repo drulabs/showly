@@ -3,13 +3,13 @@ package com.michaldrabik.showly2.di
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.michaldrabik.common.di.ViewModelScoped
-import dagger.BindsInstance
-import dagger.Subcomponent
+import dev.zacsweers.metro.GraphExtension
+import dev.zacsweers.metro.Provides
 import javax.inject.Provider
 
 @ViewModelScoped
-@Subcomponent(
-  modules = [
+@GraphExtension(
+  bindingContainers = [
     com.michaldrabik.showly2.di.AppViewModelModule::class,
     com.michaldrabik.ui_backup.di.UiBackupViewModelModule::class,
     com.michaldrabik.ui_base.di.UiBaseViewModelModule::class,
@@ -38,8 +38,8 @@ interface ViewModelComponent {
 
   fun viewModels(): Map<Class<*>, @JvmSuppressWildcards Provider<ViewModel>>
 
-  @Subcomponent.Factory
+  @GraphExtension.Factory
   interface Factory {
-    fun create(@BindsInstance savedStateHandle: SavedStateHandle): ViewModelComponent
+    fun create(@Provides savedStateHandle: SavedStateHandle): ViewModelComponent
   }
 }

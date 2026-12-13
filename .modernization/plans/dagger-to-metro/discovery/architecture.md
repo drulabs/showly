@@ -31,7 +31,7 @@ Tagged interop/scopes were retrieved through bounded curl after web fetch failur
 
 ## Revision 2 native integration boundaries
 
-The [granularity assessment](phase-4-granularity.md) replaces the original broad native UI Phase 4 with six runnable checkpoints (4–9), followed by Phase 10 removal. The single parent/child composition retains Class/Provider registries, scope/qualifier recognition and Dagger factory interop while selected features become native. ui-base shared UI converts in Phase 4, its three workers in Phase 8, and its map factory signature in Phase 10. Native member adapters convert with their owning features; inherited widgets get a separate Phase 9. This is a source/tag-based plan, not a verified mixed build.
+The [granularity assessment](phase-4-granularity.md) replaces the original broad native UI Phase 4 with six runnable checkpoints (4–9), followed by Phase 10 removal. The single parent/child composition retains Class/Provider registries, scope/qualifier recognition and Dagger factory interop while selected features become native. ui-base shared UI converts in Phase 4, its three workers in Phase 8, and its map factory signature in Phase 10. Approved Phase 2 amendment moves all 33 adapters' runtime injector inputs to Metro MembersInjector while preserving legacy multibinding declarations/facade/hooks. MainActivity's existing production contribution compiled successfully before the other 32 changed. Owning feature phases still convert declaration annotations; inherited widget declaration conversion and broad framework verification remain Phase 9. Full Phase 2 automation is recorded separately; manual acceptance remains pending.
 
 ## Process and exclusions
 

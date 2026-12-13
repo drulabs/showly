@@ -41,7 +41,7 @@ class BackupExportScheduleWorker @AssistedInject constructor(
 
   @dagger.assisted.AssistedFactory
   interface Factory {
-    fun create(context: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
+    fun create(appContext: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
   }
 
   companion object {

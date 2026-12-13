@@ -4,12 +4,11 @@ import com.michaldrabik.data_local.LocalDataSource
 import com.michaldrabik.data_local.MainLocalDataSource
 import dagger.Binds
 import dagger.Module
-import javax.inject.Singleton
 
 @Module
 abstract class LocalDataModule {
 
+  // MainLocalDataSource already owns the singleton lifetime; Metro aliases inherit it.
   @Binds
-  @Singleton
   internal abstract fun providesLocalDataSource(source: MainLocalDataSource): LocalDataSource
 }

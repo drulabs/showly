@@ -21,5 +21,5 @@ object TmdbModule {
 
   @Provides
   @Singleton
-  fun providesTmdbInterceptor() = TmdbInterceptor()
+  fun providesTmdbInterceptor(): TmdbInterceptor = TmdbInterceptor()
 }

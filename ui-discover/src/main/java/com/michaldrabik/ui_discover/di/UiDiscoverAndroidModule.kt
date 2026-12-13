@@ -1,7 +1,7 @@
 package com.michaldrabik.ui_discover.di
 
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
-import dagger.MembersInjector
+import dev.zacsweers.metro.MembersInjector
 import dagger.Module
 import dagger.Provides
 import dagger.multibindings.ClassKey

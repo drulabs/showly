@@ -1,6 +1,6 @@
 # Dagger-to-Metro migration records
 
-State: **Revision 2 approved; Phase 1 implemented and automated verification passed; manual validation successful and Phase 1 explicitly accepted; see PLAN A01.** Phase 2 remains unauthorized.
+State: **Revision 2 approved; Phase 1 implemented and automated verification passed; manual validation successful and Phase 1 explicitly accepted; see PLAN A01.** Phase 2 and its approved amendment are implemented; the full gate, installs, 13 device tests and startup smoke passed. [Phase 2 report](phase-2/report.md), [verification](phase-2/automated-verification.md), [manual checklist](phase-2/manual-validation.md), [exact implementation snapshot](phase-2/evidence/implementation.patch). Phase 2 manual validation succeeded and the user explicitly accepted snapshot P2 (PLAN A02). Phase 2 is complete. Do not start Phase 3 until the user explicitly authorizes it.
 
 - [Authoritative plan and acceptance ledger](PLAN.md)
 - [Phase 1 report](phase-1/report.md), [automated verification](phase-1/automated-verification.md), [manual checklist](phase-1/manual-validation.md)

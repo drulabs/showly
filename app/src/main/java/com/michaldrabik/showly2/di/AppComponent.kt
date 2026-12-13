@@ -4,15 +4,16 @@ import android.content.Context
 import com.michaldrabik.common.di.ApplicationContext
 import com.michaldrabik.showly2.App
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
-import dagger.BindsInstance
-import dagger.Component
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
 import javax.inject.Provider
 import javax.inject.Singleton
 
 @Singleton
-@Component(
-  dependencies = [com.michaldrabik.common.di.CommonGraph::class],
-  modules = [
+@DependencyGraph(
+  scope = com.michaldrabik.common.di.AppScope::class,
+  bindingContainers = [
+    com.michaldrabik.common.di.CommonModule::class,
     com.michaldrabik.showly2.di.module.PreferencesModule::class,
     com.michaldrabik.showly2.di.module.ServicesModule::class,
     com.michaldrabik.showly2.di.module.WorkModule::class,
@@ -54,11 +55,10 @@ interface AppComponent {
 
   fun androidInjectors(): Map<Class<*>, @JvmSuppressWildcards Provider<AndroidMembersInjector>>
 
-  @Component.Factory
+  @DependencyGraph.Factory
   interface Factory {
     fun create(
-      @BindsInstance @ApplicationContext context: Context,
-      commonGraph: com.michaldrabik.common.di.CommonGraph,
+      @Provides @ApplicationContext context: Context,
     ): AppComponent
   }
 }

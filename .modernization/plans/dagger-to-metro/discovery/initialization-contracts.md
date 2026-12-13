@@ -23,7 +23,7 @@ B0 source contracts; runtime evidence is limited to [baseline verification](base
 
 ## Assisted input identities
 
-Three factories use matching context/workerParams constructor and factory names. BackupExportScheduleWorker constructor uses appContext and workerParams but factory uses context and workerParams. Align names during native conversion (factory API parameter name may change; call behavior and types do not). No explicit Dagger assisted identifier was observed in these four constructors. Metro's name-based matching must be verified using actual compile/worker tests.
+Three factories use matching context/workerParams constructor and factory names. BackupExportScheduleWorker constructor uses appContext and workerParams but factory uses context and workerParams. Phase 2 metadata processing required early alignment of the backup factory parameter to appContext (types/order/body/scheduling unchanged); full native worker annotation conversion remains Phase 8. No explicit Dagger assisted identifier was observed in these four constructors. Metro's name-based matching must be verified using actual compile/worker tests.
 
 ## Limits and diagnostic disposition
 

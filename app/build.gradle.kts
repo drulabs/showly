@@ -11,6 +11,13 @@ plugins {
   alias(libs.plugins.metro)
 }
 
+metro {
+  interop {
+    includeDagger()
+  }
+  enableKClassToClassMapKeyInterop.set(true)
+}
+
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true

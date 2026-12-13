@@ -2,6 +2,11 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
+  alias(libs.plugins.metro)
+}
+
+metro {
+  interop { includeDagger() }
 }
 
 android {

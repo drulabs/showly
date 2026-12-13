@@ -14,5 +14,5 @@ class WorkModule {
   @Singleton
   fun providesWorkManager(
     @ApplicationContext context: Context,
-  ) = WorkManager.getInstance(context)
+  ): WorkManager = WorkManager.getInstance(context)
 }

@@ -2,6 +2,8 @@
 
 All 31 settings modules remain assigned. No module is retired/merged. Primary phase is the main entry responsibility, with necessary cross-phase integration below. See [dependency/granularity evidence](phase-4-granularity.md) and [PLAN approval authority](../PLAN.md). Original unimplemented Phase 4 is now phases 4–9; original removal Phase 5 is Phase 10.
 
+Phase 2 amendment (approved): native MembersInjector input types for all 33 Android adapters move into Phase 2 after the successful MainActivity compile probe. Their legacy contribution annotations remain for the owning feature phases. Metro metadata is now applied to data-local/data-remote/repository/ui-base and the thirteen diagnosed feature compilation modules (including ui-discover-movies); see Phase 2 evidence for the exact seventeen-module list. Backup factory name alignment and the inherited-widget marker are metadata prerequisites in Phase 2, not completed native feature conversion.
+
 Indexed source counts retain B0 counting rules (DI-query matching files, not all Kotlin files/test counts). ui-streamings has no matching source import but has Dagger build declarations to clean up. UI phase totals: 79 ViewModels, 139 scoped cases, 33 member registry entries and four assisted workers; direct App injection is additional. Both ui-base and app deliberately span multiple checkpoints.
 
 | Module | DI-query files | ViewModel / Android registrations | Primary phase | Cross-phase work / risk |

@@ -22,7 +22,7 @@ Member lifecycle order was inspected in original bodies; the existing FragmentMe
 
 ## Revision 2 phase assignments
 
-Original B0 paths, IDs, targets and counts below are unchanged. Unimplemented revision 1 Phase 4 assignments are superseded by [the six behavior checkpoints and dependency evidence](phase-4-granularity.md). Shared registry API conversion is Phase 10, distinct from native feature contributions. ui-base workers are Phase 8; ui-base shared ViewModels/cases are Phase 4. Phase 1 is authorized; its common dispatcher replacement is tracked in [the phase report](../phase-1/report.md). No subsequent-phase replacement is implemented or accepted.
+Original B0 paths, IDs, targets and counts below are unchanged. Unimplemented revision 1 Phase 4 assignments are superseded by [the six behavior checkpoints and dependency evidence](phase-4-granularity.md). Shared registry API conversion is Phase 10, distinct from native feature contributions. ui-base workers are Phase 8; ui-base shared ViewModels/cases are Phase 4. Phase 1 is authorized; its common dispatcher replacement is tracked in [the phase report](../phase-1/report.md). Phase 2 is now implemented under its approved amendment: single native root/child; all A001–A033 adapter inputs use native MembersInjector while their existing contribution declarations/hooks remain. Actual root/child registry key sets match the independent B0 33/79 sets exactly (13 device tests passed). The 79 feature bindings and 139 scoped case declarations remain for their assigned native phases. T01 bridge is deleted; [Phase 2 report/evidence](../phase-2/report.md). Manual acceptance remains pending; no Phase 3 implementation.
 
 ## Registrations
 
