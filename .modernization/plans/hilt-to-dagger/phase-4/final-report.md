@@ -1,6 +1,6 @@
 # Overall Hilt-to-Dagger migration report — Showly
 
-Status: **completed and accepted at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**. Implementation, source/dependency cleanup, review, automated checks and user manual validation are complete within the documented scope. User explicitly approved Phase 4 and reported normal app behavior without hiccups. Widgets remain an agreed post-migration follow-up.
+Status: **completed and accepted at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**. Implementation, source/dependency cleanup, review, automated checks and user manual validation are complete within the documented scope. User explicitly approved Phase 4 and reported normal app behavior without hiccups. The post-migration widget follow-up and four-Fragment correction were subsequently accepted by the user on 2026-12-13; see the follow-up status below.
 
 ## Purpose and preserved references
 
@@ -83,13 +83,19 @@ Other interventions were device setup (missing target package before Phase 3 tes
 ## Remaining limits and completion decision
 
 - Phase 4 manual results and explicit approval are received; required acceptance gates are satisfied within the recorded scope.
-- Widgets M09 are deliberately untested and user-deferred until **after the entire migration**. Preserve the post-migration steps in [manual-validation.md](manual-validation.md); this is an agreed follow-up, not a silently invented Phase 4 blocker.
+- Widgets M09 were deferred at Phase 4 acceptance. The user marked widget validation complete on 2026-12-13; this later result does not alter the historical phase acceptance record.
 - Signed release packaging/runtime remains unverified due to the pre-existing missing keystore; the user explicitly treats signed releases as non-blocking.
 - No claim of old persisted queued-work delivery, backend retry/delivery, full backup restore, full process-death restoration, separate fresh-profile validation or performance improvement.
 - The missed independent Phase 1 checkpoint cannot be reconstructed by later approvals; integrated behavior was accepted in Phases 2/3.
 
-**Overall migration acceptance is complete at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC).** The user confirmed the app works as expected without hiccups. No further implementation phase is required; the agreed post-migration widget follow-up and accepted limitations remain visible.
+**Overall migration acceptance is complete at 2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC).** The user confirmed the app works as expected without hiccups. No further implementation phase is required; post-migration follow-up results and accepted limitations remain visible.
+
+## Post-migration follow-up acceptance — 2026-12-13
+
+User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. The intermittent Search-widget/query crash is no longer reproducible; closed per user instruction, with no confirmed root cause or specific crash fix claimed. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
+
+See the [correction and manual acceptance record](../post-migration/network-filter-members-injection.md). Historical phase reports retain the evidence and deferrals recorded at their original acceptance boundaries. No new build or device tests were run for this status update.
 
 ## Future boundary
 
-Preserve the user-owned accepted reference and record widget follow-up results when performed. A later Metro experiment must start from the accepted Dagger reference; benchmarking must hold UI/toolchain/other settings constant. This report does not authorize either task, any other modernization experiment, skill changes or agent commit/push.
+Preserve the user-owned accepted reference and the completed post-migration follow-up record. A later Metro experiment must start from the accepted Dagger reference; benchmarking must hold UI/toolchain/other settings constant. This report does not authorize either task, any other modernization experiment, skill changes or agent commit/push.

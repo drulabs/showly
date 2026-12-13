@@ -18,7 +18,7 @@ The independent Phase 1 manual checkpoint was missed before integration; preserv
 - [Manual checklist and approval](phase-2/manual-validation.md)
 - [Device-test output](phase-2/device-tests.log)
 
-Done/approved: **2026-12-12 21:29:03 IST** (2026-12-12 15:59:03 UTC). Widgets remain explicitly deferred until after the entire migration. Phase 2's historical report records the approval boundary; current continuation status is below and in [plan.md](plan.md).
+Done/approved: **2026-12-12 21:29:03 IST** (2026-12-12 15:59:03 UTC). Widgets were explicitly deferred until after the entire migration; the user marked validation complete on 2026-12-13. Phase 2's historical report records the approval boundary; current continuation status is below and in [plan.md](plan.md).
 
 ## Phase 3 — Review and concern reconciliation
 
@@ -39,13 +39,15 @@ Started at user authorization from committed/pushed ref `61bf75a21651be78c743eda
 - [Final manual checklist and approval gate](phase-4/manual-validation.md)
 - [Fresh eight-test result](phase-4/device-tests.log)
 
-Final checks passed from ref `476d218b22d323ae78e181da2aadfc9c6a53d863`. Phase 4 manual validation and explicit approval completed at **2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**; the migration is **completed and accepted**. Widgets remain deferred until after migration closure. No next experiment is authorized.
+Final checks passed from ref `476d218b22d323ae78e181da2aadfc9c6a53d863`. Phase 4 manual validation and explicit approval completed at **2026-12-13 00:15:29 IST (2026-12-12 18:45:29 UTC)**; the migration is **completed and accepted**. The post-migration widget validation was marked complete by the user on 2026-12-13. No next experiment is authorized.
 
 ## Post-Phase-4 defects
 
 - [Network-filter and backup Fragment member-injection correction, verification and manual checklist](post-migration/network-filter-members-injection.md)
 
-This correction identifies four missed Android injection targets; the historical 29-target audit was incomplete. Current registration count after the correction is 33. Manual acceptance of the correction is pending.
+This correction identifies four missed Android injection targets; the historical 29-target audit was incomplete. Current registration count after the correction is 33. Manual acceptance of the correction was received on 2026-12-13.
+
+User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. The intermittent Search-widget/query crash is no longer reproducible; closed per user instruction, with no confirmed root cause or specific crash fix claimed. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
 
 ## Record structure and retention
 
