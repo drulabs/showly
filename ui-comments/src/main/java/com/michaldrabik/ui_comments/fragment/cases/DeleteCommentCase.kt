@@ -5,15 +5,16 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.repository.CommentsRepository
 import com.michaldrabik.ui_model.Comment
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody.Companion.EMPTY
 import retrofit2.HttpException
 import retrofit2.Response
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class DeleteCommentCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val commentsRepository: CommentsRepository,

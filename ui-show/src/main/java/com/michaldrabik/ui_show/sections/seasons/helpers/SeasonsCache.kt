@@ -3,13 +3,14 @@ package com.michaldrabik.ui_show.sections.seasons.helpers
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import java.util.Collections
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Helper memory cache of seasons for a current show details.
  */
-@Singleton
+@SingleIn(AppScope::class)
 class SeasonsCache @Inject constructor() {
 
   private val seasonsCache = Collections.synchronizedMap(mutableMapOf<IdTrakt, SeasonsBundle?>())

@@ -43,7 +43,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.properties.Delegates.notNull
 
 class ShowDetailsEpisodesViewModel @Inject constructor(

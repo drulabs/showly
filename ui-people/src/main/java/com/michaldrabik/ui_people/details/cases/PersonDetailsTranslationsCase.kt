@@ -3,11 +3,12 @@ package com.michaldrabik.ui_people.details.cases
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_people.details.recycler.PersonDetailsItem
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class PersonDetailsTranslationsCase @Inject constructor(
   private val translationsRepository: TranslationsRepository,
 ) {

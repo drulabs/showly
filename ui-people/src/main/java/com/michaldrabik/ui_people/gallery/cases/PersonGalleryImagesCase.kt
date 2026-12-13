@@ -3,10 +3,11 @@ package com.michaldrabik.ui_people.gallery.cases
 import com.michaldrabik.repository.images.PeopleImagesProvider
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.Image
-import com.michaldrabik.common.di.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class PersonGalleryImagesCase @Inject constructor(
   private val imagesProvider: PeopleImagesProvider,
 ) {

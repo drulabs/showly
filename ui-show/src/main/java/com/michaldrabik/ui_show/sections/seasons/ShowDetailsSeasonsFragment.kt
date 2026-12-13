@@ -45,7 +45,7 @@ import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonsAdapter
 import com.michaldrabik.ui_show.sections.seasons.recycler.helpers.SeasonsGridItemDecoration
 import com.michaldrabik.ui_show.sections.seasons.recycler.helpers.SeasonsLayoutManagerProvider
 import java.time.Duration
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.layout.fragment_show_details_seasons) {
 
