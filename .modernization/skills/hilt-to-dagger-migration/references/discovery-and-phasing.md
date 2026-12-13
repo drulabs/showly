@@ -1,6 +1,6 @@
 # Discovery and phasing
 
-Use this guide before proposing graph changes or assigning batches. Populate the bundled discovery template in the target checkout. Inventory observed usage, including indirect consumers; do not assume an application has every integration listed here.
+Use this guide before proposing graph changes or assigning batches. Use the [discovery output guide](../assets/discovery-template.md) in the target record root; gates and ownership are defined in [execution and records](execution-and-records.md). Inventory observed usage, including indirect consumers; do not assume an application has every integration listed here.
 
 ## Inspection scope
 
@@ -22,6 +22,14 @@ Start with case-insensitive Hilt searches, then search symbols that do not conta
 | Ordinary Dagger to retain | javax.inject or the project's inject namespace, Module, Inject, Binds, Provides, BindsInstance, Component, Subcomponent, Assisted/AssistedInject/AssistedFactory, Provider, Lazy, qualifiers, scopes, Reusable, MapKey and multibindings. |
 
 Search imports, qualified names and references as well as annotations. Existing helpers may hide entry-point access without Hilt in the caller's filename. Trace a consumer to its generated graph responsibility before proposing its replacement.
+
+## Independent target reconstruction
+
+Prefer syntax-aware declaration/reference tools where available. Inspect multiline annotations, Kotlin field/getter use-site targets, import aliases, fully qualified annotations, inherited injected members, generated superclass responsibilities and indirect framework helpers. Text-only discovery must combine annotation/import searches with class hierarchy, entry-point and actual source reads; record unsupported syntax, index limits and excluded source sets.
+
+Build expected responsibilities from the preserved original sources independently of the migrated registrations or the initial search list. Compare expected targets against actual component injection methods, modules, creators, entry hooks and resolution paths in both directions: missing targets and unintended registrations. Explain legitimate non-1:1 mappings. Do not validate an inventory by repeating its original pattern against itself; another agent using that list is not an independent method.
+
+Reconcile at each phase and final review. Compilation does not detect an uncalled members-injection method; verify the concrete lifecycle hook and first read. Include less-used sheets, filters, backup flows, widgets and services where actually present.
 
 ## Counting and stable identity
 
@@ -61,6 +69,17 @@ Distinguish application-singleton, configuration-retained, Activity, Fragment, v
 
 Map normal module assembly, flavor selection, entry points, assisted parameters, framework injection and fake test graphs together. Preserve current instance identity and lazy construction where observable. Record the selected Dagger alternative and why it preserves the owner, not just an annotation substitution.
 
+## Initialization contracts
+
+For affected stateful/side-effecting bindings and entry paths, record original versus proposed behavior in discovery/initialization-contracts.md:
+
+| Binding / entry path | First demander / chain | Eager, Provider or Lazy boundary | Scope / owner / disposal | Frequency | Thread / blocking | Required order / failure boundary | Evidence / unknown |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+Separate component construction, provider creation/resolution, object construction, first data load and actual I/O. An identical provider body does not prove identical demand. Inspect the pinned generated Hilt/Dagger code and library implementation when source-level reasoning leaves timing uncertain; use narrow runtime evidence where necessary. Cover relevant Application/provider, Activity restoration, widget/deep-link, service, worker, test and separate-process paths.
+
+Compare startup critical-path work, not just thread labels: dispatching I/O while blocking Application.onCreate is still blocking initialization. Preserve constructor/provider failure timing as well as successful behavior. Do not introduce blanket preloads, new readiness barriers, caching or dispatcher changes to silence a baseline warning. Record uncertain contracts explicitly; optimizations require separate approval.
+
 ## Group modules by migration risk
 
 A useful score is the sum of four observed factors, each 0–2:
@@ -74,7 +93,9 @@ A useful score is the sum of four observed factors, each 0–2:
 
 Use scores to explain risk, not to force equal batch sizes. Source-file/line counts can inform review size but do not substitute for graph complexity. Record unknown factors as unknown, not zero.
 
-Order by dependency feasibility. Suggested cohorts are foundations, shared services, features and Android/root/test integration, with verification-only modules assigned once. Move a prerequisite earlier when necessary, or define a temporary adapter. A small app can cut over atomically if that is safer and authorized.
+Order by dependency feasibility. Suggested cohorts are foundations, shared services, features and Android/root/test integration, with verification-only modules assigned once. Move a prerequisite earlier when necessary, or define a temporary adapter. Before approving batches, use the root temporary-solution register to compare feasible transitional architectures and reasons for rejecting them. Each implementation phase must be a coherent, independently testable behavior increment with a runnable exit state, prerequisites, module/entry-path scope, verification and rollback strategy. A documentation phase is not an implementation increment.
+
+If transitions cannot safely split a cutover, document concrete graph constraints, alternatives rejected, expanded checks and rollback, and obtain explicit approval of that atomic boundary. A small app may also justify one atomic implementation phase. Do not force bridges or split work merely to increase phase count. Material boundary changes return to plan review.
 
 ## Intermediate compatibility and retention
 
@@ -87,7 +108,7 @@ Keep replacement-sensitive groups separate: one giant adapter can make a fake da
 
 Do not make one graph return objects from a separately constructed singleton component to simulate sharing. Include the same ordinary bindings in the active graph until its root changes.
 
-Assign each temporary bridge/dependency an ID, file, consumer, reason, introduction batch, cleanup owner, removal condition and verification. Track adapters as real new inventory sites. Delete them together with affected TestInstallIn targets when explicit roots are ready.
+Maintain the root [temporary-solution register](../assets/temporary-solution-register-template.md) during planning, before each phase and at closeout. A decision to use none needs feasibility evidence and reasons for rejecting alternatives, not a blank table. Track adapters as new inventory sites. Delete them together with affected TestInstallIn targets when explicit roots are ready; verify graph identity and test replacement after removal. Retained exceptions need explicit acceptance and a follow-up owner.
 
 ## Discovery completion
 

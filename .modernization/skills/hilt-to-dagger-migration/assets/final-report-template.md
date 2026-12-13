@@ -1,74 +1,47 @@
-# Overall Hilt-to-Dagger migration report: {{target_name}}
+# Overall Hilt-to-Dagger migration: {{target}}
 
-**Status:** {{complete_within_verified_scope_or_exact_pending_work}}
-**Final inspected baseline:** {{ref_and_working_tree}}
-**Evidence index:** {{local_links_to_generated_reports}}
+Create only after all phases are explicitly accepted. Before that, keep pending status in the last phase report and PLAN.md.
 
-Template instructions: summarize the whole migration independently of the final phase report. Replace fields with evidence and accepted limits. Do not describe proposed or unanswered work as complete.
+**Status:** {{complete_within_accepted_scope_or_complete_with_approved_exceptions}}
+**Original / final accepted implementation snapshots:** {{refs_and_scoped_working_tree_evidence}}
+**Acceptance authority:** {{PLAN_ledger_link}}
 
-## Purpose and acceptance contract
+## Scope and resulting architecture
 
-{{reason_scope_behavior_baseline_and_authorized_exclusions}}
+{{purpose_boundaries_variants_processes_existing_data_and_exclusions}}
 
-## Initial and resulting architecture
-
-| Responsibility | Original Hilt integration | Explicit Dagger result | Lifetime / compatibility evidence |
+| Responsibility | Original integration | Explicit Dagger result | Identity / initialization / compatibility evidence |
 | --- | --- | --- | --- |
-| Application/bootstrap | {{initial}} | {{result}} | {{evidence}} |
-| Framework/retained scopes | {{initial_or_not_used}} | {{result}} | {{evidence}} |
-| ViewModels/navigation/saved state | {{initial_or_not_used}} | {{result}} | {{evidence}} |
-| Workers/early startup | {{initial_or_not_used}} | {{result}} | {{evidence}} |
-| Services/other callbacks | {{initial_or_not_used}} | {{result}} | {{evidence}} |
-| Tests/fakes/runner | {{initial}} | {{result}} | {{evidence}} |
-| Build/processors/dependencies | {{initial}} | {{result}} | {{evidence}} |
+| {{application_framework_retained_ViewModel_saved_state_worker_test_build}} | {{original}} | {{result}} | {{evidence}} |
 
-## Phases and module coverage
+Cover actual owners, default bindings, demand/order/threading/blocking/frequency, persistence, test composition and processors. Do not infer parity from unchanged provider bodies or absent warnings.
 
-| Phase/batch | Modules / scope | Outcome | Report / concerns |
+## Phases and coverage
+
+| Phase / modules | Implemented increment | Accepted snapshot / approval timestamp | Phase report / verification / manual links |
 | --- | --- | --- | --- |
-| {{phase}} | {{actual_module_assignments}} | {{verified_state}} | {{evidence}} |
+| {{phase}} | {{outcome}} | {{ledger_entry}} | {{evidence}} |
 
-{{module_counting_rules_retired_modules_verification_only_modules_and_cross_batch_work}}
+Reconcile primary assignments, verification-only/retired modules and cross-phase edits; state counting rules. Summarize independent target reconciliation, missing/unintended mappings and source/build/configuration/resolved audits.
 
-## Decisions and bottlenecks
+## Decisions, temporary architecture and cleanup
 
-{{major_owner_factory_and_intermediate_compatibility_choices_with_rationale}}
+{{major_choices_rejected_alternatives_bottlenecks_and_root_register_link}}
 
-| Retention/concern ID | Original blocker | Resolution / accepted limit | Current evidence |
-| --- | --- | --- | --- |
-| {{id}} | {{consumer_chain}} | {{outcome}} | {{source_or_verification}} |
+List exact removed integration/dependency consumers, retained ordinary Dagger/other processors, queried configurations, authorized cleanup and verified temporary-solution removal or explicitly accepted retained exceptions.
 
-## Dependency and source cleanup
+## Verification and limits
 
-- Exact removed libraries/plugins/processors/catalog/version declarations: {{list_or_audit_link}}.
-- Ordinary Dagger and other processors retained: {{observed_requirements}}.
-- Final source/build match classification: {{active_vs_history_content_generated_and_access_limits}}.
-- Resolved configurations checked: {{actual_list_and_direct_transitive_result}}.
-- Cleanup approval, if required: {{actual_proposal_response_and_action_or_not_required}}.
+{{summary_with_links_to_observed_commands_executed_case_counts_skips_NO_SOURCE_cache_and_instrumentation_limits}}
 
-## Validation summary
+Keep baseline debt, unresolved symptoms, unavailable checks and explicitly approved deferrals visible, with scope, owner and follow-up. No unmeasured coverage/performance claims. “Not tested” remains not tested after approval.
 
-| Evidence | Actual result | Fresh/cache/prior evidence / limits |
-| --- | --- | --- |
-| App variants and production root | {{result}} | {{scope}} |
-| Graph/factory/owner/saved-state tests | {{result}} | {{scope}} |
-| Test graphs/storage/fakes | {{result}} | {{scope}} |
-| Worker/framework/device paths | {{result}} | {{scope}} |
-| Screenshots/formatting/dependency guards | {{result}} | {{scope}} |
-| User manual journeys | {{per_journey_results}} | {{actual_feedback}} |
+## Historical and current completion
 
-Do not add totals/percentages unless measured and scoped. Preserve exact known baseline failures, unavailable environments, accepted skips and unanswered required checks.
+{{why_gates_are_met_within_accepted_scope_and_any_exceptions}}
 
-## Remaining concerns and unclaimed coverage
-
-{{known_failures_access_limits_device_process_death_backend_retry_delivery_performance_and_user_decisions}}
-
-## Completion decision
-
-{{why_the_agreed_gates_are_met_or_the_exact_work_that_remains}}
-
-The final migration report must distinguish complete implementation from dependency cleanup and acceptance. State whether temporary bridges remain and why. If a required gate is pending, keep completion pending. If the gates are met, record completion within the verified scope without implying excluded scenarios were tested.
+Preserve missed historical gates, rejected hypotheses/implementations and corrective evidence. Link post-acceptance follow-ups and qualify current status without rewriting prior acceptance. If a required gate is unanswered, this overall report must not yet be created.
 
 ## Future boundary
 
-{{documented_baseline_for_later_work_without_starting_unrequested_migration_or_publication}}
+{{recorded_followups_only_no_unrequested_migration_commit_push_or_publication}}

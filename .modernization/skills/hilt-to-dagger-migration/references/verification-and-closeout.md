@@ -1,16 +1,32 @@
 # Verification and closeout
 
-Read before selecting baseline checks, validating a batch or reporting completion. Use the phase/final templates for evidence. Build a verification matrix around actual graph changes and available infrastructure, not around a fixed emulator, Gradle variant name or assumed feature set.
+Read before selecting baseline checks, validating a batch or reporting completion. Use [execution and records](execution-and-records.md) for gates and artifact ownership, and the [verification record](../assets/verification-record-template.md) for command evidence. Build a verification matrix around actual graph changes and available infrastructure, not around a fixed emulator, Gradle variant name or assumed feature set.
 
 ## Baseline and evidence rules
 
-Record the exact command, checkout, variant/source set, device/API where relevant, result, artifact/log location and whether tasks actually executed, were up-to-date, or were restored from cache.
+Record the exact command and inspected implementation snapshot, variant/source set, device/API, result and meaningful evidence. Distinguish invocation success from task outcome and test-body execution. Record executed case counts, failures, skips and provenance only when observed in runner reports; source methods are not executed cases. Explicitly identify NO-SOURCE, SKIPPED, UP-TO-DATE, FROM-CACHE, excluded/not-selected tasks and unknown execution state. A task labeled successful does not establish how many tests ran. Instrumentation APK assembly proves packaging, not installation, runner execution or assertions.
 
 When comparing a failure to baseline, distinguish matching test names from demonstrated identical causes. A previously failing screenshot name alone does not prove the pixel difference is unchanged. Preserve assertions, expected images, ignored tests and dependency versions unless modifying them is independently justified.
 
-Source test counts are not runtime case counts. An up-to-date test task is a successful validation invocation but not fresh test-body execution. Test APK assembly is not a device test. Dependency resolution is not behavioral testing. A fake test graph does not prove the production root initializes correctly.
+Dependency resolution is not behavioral testing.
 
 Keep existing user data. Exercise the update path over the existing installation; use a separate device/profile for fresh startup. Do not uninstall, clear storage or change app IDs just to make startup pass. Use repository policy for screenshot recording and dependency baseline/lock updates.
+
+## Comparable runtime baseline
+
+Capture focused Logcat/crash/ANR/process-exit evidence where relevant to affected paths, with ref plus working-tree snapshot, variant, device/API, data/account and process conditions. Compare cold/warm startup, existing-data relaunch, restoration/recreation, external/widget/deep-link entry and background paths as applicable. Use separate checkouts/builds when useful without overwriting user buffers or data; record differences that prevent comparison.
+
+Record existing StrictMode and diagnostic policy configuration. Do not suppress, disable or weaken it to obtain parity. Classify confirmed baseline debt, demonstrated migration regression and unresolved symptoms separately. Identical warnings need comparable causes, not just matching labels. Absence of a warning after moving/blocking work does not prove architectural equivalence or a crash fix. No extensive benchmarking is required; do not infer performance gains from logs or launch success.
+
+## Corrective diagnosis
+
+Before changing implementation for a reported defect:
+
+1. Preserve symptom, route, affected snapshot, diagnostic evidence and process/data conditions. An input-channel disposal message alone is not a root cause.
+2. Reproduce where feasible and compare original baseline under controlled conditions. Inspect the actual causal dependency path and changed demand/hook/owner, including generated/library sources when unclear.
+3. Record hypotheses, supporting/contrary evidence and classification. If an intermittent crash remains unreproduced or lacks a causal trace, keep it unresolved. An unrelated warning fix does not close it.
+4. For a demonstrated regression, propose the smallest causal correction and inspect structurally related sites for the same omission. Avoid unrelated startup optimizations. Add a failing control/regression check at the actual integration boundary where feasible; explain unavailable reproduction rather than inventing a failing result.
+5. Reverify affected consumers, supply focused manual routes and stop for acceptance under the record contract. Preserve rejected hypotheses, rejected code approaches and later baseline evidence; link corrective follow-ups rather than overwriting history.
 
 ## Select meaningful automated checks
 
@@ -38,6 +54,12 @@ These are command shapes, not assumed task/module names. Substitute observed mod
 
 Prefer the smallest meaningful regression set plus transitive consumers. Broaden when changes, new failures or incomplete coverage justify it. Avoid rerunning an expensive full suite after documentation-only closeout. Preserve prior test evidence as prior evidence.
 
+## Independent integration reconciliation
+
+Use the [independent baseline reconstruction](discovery-and-phasing.md#independent-target-reconstruction) per phase and at final review, alongside source search. Check the expected original responsibilities against actual replacements in both directions, including scope/owner and lifecycle timing, not just method names. Document the two methods, source snapshots and limitations.
+
+For members injection, validate the real attach/create path and first injected-field read. A test that calls component.inject before launch cannot prove automatic lifecycle wiring. For workers distinguish construction, scheduling, execution and backend delivery. For a production root distinguish test-root substitution from actual startup. Retain precise failing controls where a fix is claimed.
+
 ## Source/configuration audit
 
 Search each module and source set, build logic, catalog/settings, root scripts, manifests, test runners/applications, CI, resources, shrinker/configuration files and checked-in dependency reports. Include indirect convention/plugin references and helper module names.
@@ -58,11 +80,17 @@ Require zero unexplained active matches within the stated scope, not zero litera
 
 Check representative reachable production runtime/compile, test runtime and processor/plugin configurations, including distinct flavors and shared conventions. Inspect included build/plugin classpaths separately where normal app dependency reports cannot show them.
 
-A dependencyInsight query filtered by hilt is useful but only covers the named configuration. Preserve the full logs, especially when indexed or incremental output is truncated. A nonzero/failed reporting command is not evidence of absence; use a supported explicit configuration or report the gap.
+A dependencyInsight query filtered by hilt is useful but only covers the named configuration. Inspect full output when indexed or incremental output is truncated; durable retention follows the selective evidence policy below. A nonzero/failed reporting command is not evidence of absence; use a supported explicit configuration or report the gap.
 
 Record each checked configuration and whether Hilt appears directly or transitively, its origin, and the safe removal. Inspect a shared version key before deleting it. Compare expected dependency changes using repository guards/locks. Retain ordinary Dagger runtime/compiler, injection APIs and unrelated KSP/KAPT consumers.
 
 If cleanup is approved, repeat the relevant queries after the actual edit. Do not claim a resolved graph result for configurations that were never queried. An unused catalog declaration can be removed even though it never appeared on a classpath; explain that distinction.
+
+## Selective durable evidence
+
+Summarize successful builds and dependency queries with exact invocation, inspected scope/configuration, observed outcomes and important limits. Do not retain full successful build logs, repeated warning blocks or entire dependency trees by default. Keep full machine-readable output, traces, XML, unique failures or unresolved diagnostic evidence when needed to substantiate/revisit findings.
+
+Extract critical results and excerpts from transient tool logs into durable records; a disappearing session-log link alone is insufficient evidence. Retain failed attempts separately, with cause, classification and which later check establishes recovery. Deduplicate bulk only after checking that unique failure/history evidence survives. Redact credentials, tokens and personal data; state relevant redaction limits. Do not delete historical evidence to manufacture a clean result.
 
 ## Manual acceptance
 
@@ -81,7 +109,7 @@ Supply actual routes in the target app, not generic instructions to “test ever
 
 Ask for each result and relevant observations. If a user explicitly skips a path, record the scope exclusion and do not repeatedly ask or mark it tested. A sync pass does not establish forced backend retry; ordinary recreation does not establish device-wide process death; a successful build is not a performance benchmark.
 
-If the user's acceptance contract requires manual feedback, leave that gate pending until feedback arrives. If some agreed validation cannot run, distinguish a user-accepted limitation from an unanswered required check. Do not silently choose acceptance on the user's behalf.
+Every phase requires explicit acceptance under the execution contract, including a phase without a manual journey. Keep unanswered checks pending; distinguish an explicitly approved scoped deferral from a pass. Record results in the manual record and acceptance only in the authoritative ledger.
 
 ## Review earlier reports
 
@@ -98,7 +126,7 @@ Retain historical context without presenting an old adapter or pending approval 
 
 ## Final report and completion
 
-Keep the overall report separate from the final phase report. It should summarize initial/final graphs, module coverage, decisions, compatibility bridges and their closure, dependency changes, automated/manual results, unresolved concerns and accepted limits.
+Only after all phase approvals, create the overall report separately from the final phase report. Until then, retain pending status in the last phase report and PLAN.md. It should summarize initial/final graphs, module coverage, decisions, compatibility bridges and their closure, dependency changes, automated/manual results, unresolved concerns and accepted limits.
 
 Mark complete only when active Hilt integration has been replaced, authorized dependency cleanup is verified, graph ownership/persistence invariants have evidence and the agreed validation gates are met. If a requested capability remains blocked or a required check is unanswered, report partial completion accurately.
 

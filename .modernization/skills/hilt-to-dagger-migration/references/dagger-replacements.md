@@ -29,7 +29,7 @@ An application graph may expose child factories or a narrow shared contract. A c
 
 Replacing Hilt's default bindings is demand-driven: add the Application, Activity, SavedStateHandle, lifecycle or owner binding that consumers actually need, with the correct lifetime. Do not recreate unused Hilt components.
 
-Preserve Provider/Lazy boundaries and side-effect timing for storage, network clients, logging, images and monitors. Keep Reusable semantics where present; do not promote it to singleton merely to simplify assembly.
+Preserve Provider/Lazy boundaries and side-effect timing for storage, network clients, logging, images and monitors. Keep Reusable semantics where present; do not promote it to singleton merely to simplify assembly. Resolve timing against the [initialization contracts](discovery-and-phasing.md#initialization-contracts): graph/provider creation is not object construction or first I/O. A provider runs on its demand thread unless its implementation says otherwise. Identical provider implementations can be invoked earlier by new constructor/member dependencies. Preserve demand and failure boundaries instead of adding a preload/dispatcher barrier; separately approve semantic changes.
 
 ### Early startup and Android callbacks
 
@@ -37,7 +37,7 @@ Inspect the first dependency read, not only the main onCreate body. Content prov
 
 Arrange graph availability accordingly, avoiding cycles such as app graph → WorkManager → configuration → app graph. Separate configuration-time factory provision from starting work when required. An early test entry point may intentionally use a graph independent from the per-test root; preserve or deliberately replace that behavior.
 
-For an Activity whose superclass, default factory or restored fragments can need injected values, inject before super.onCreate. For Fragments, inject at the required attach point before code or superclass behavior that needs the graph. Service/receiver/view injection requires its own lifecycle analysis; do not apply one Activity recipe blindly to every Android class. Constructor execution precedes later members injection.
+For an Activity whose superclass, default factory or restored fragments can need injected values, inject before super.onCreate. For Fragments, inject at the required attach point before code or superclass behavior that needs the graph. Service/receiver/view injection requires its own lifecycle analysis; do not apply one Activity recipe blindly to every Android class. Constructor execution precedes later members injection. Check inherited fields and every concrete entry point's real attach/create hook, not merely a component inject overload. An automatic lifecycle-injection test must launch/attach through that path without manually injecting the object first.
 
 ## Lifecycle-aware ViewModel factories
 

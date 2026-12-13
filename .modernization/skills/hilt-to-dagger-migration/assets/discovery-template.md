@@ -1,78 +1,61 @@
-# Hilt migration discovery: {{target_name}}
+# Discovery output guide
 
-**Baseline:** {{checkout_ref_working_tree_and_inspection_revision}}
-**Scope/limits:** {{modules_variants_sources_exclusions_and_access_limits}}
+Use this guide to produce separated records under discovery/ in the chosen migration root. These are output schemas, not one monolithic report. Replace placeholders with facts or explicit unknowns; retain stable IDs and historical locations. Do not create empty pages.
 
-Template instructions: replace fields, repeat rows/entries as needed, preserve stable IDs across execution and distinguish historical from current locations. Unknown is a valid value; an unmeasured zero is not. Split this record into topic files only if it improves use.
+## architecture.md
 
-## Counting rules and baseline
+Record ref plus existing changes, modules/included builds, variants/source sets, process/test compositions, owner/component hierarchy and default bindings.
 
-{{rules_for_files_sites_annotations_modules_tests_and_generated_exclusions}}
-
-| Metric | Value | Meaning / evidence |
-| --- | --- | --- |
-| Registered modules / included builds | {{observed}} | {{counting_rule}} |
-| Handwritten source files / lines, if measured | {{observed_or_not_measured}} | {{scope}} |
-| Hilt usage sites | {{categorized_totals}} | {{overlap_and_reconciliation}} |
-| Test source methods / actual executed cases | {{separate_values_or_unknown}} | {{baseline_links}} |
-| Coverage | {{measured_result_or_not_measured}} | {{tool_variant_scope_or_no_claim}} |
-
-## Usage inventory
-
-| ID | Category | Module / source set | Exact file/symbol/location and API | Current responsibility / owner | Plain Dagger replacement | Batch / current status |
-| --- | --- | --- | --- | --- | --- | --- |
-| H001 | {{category}} | {{module_source_set}} | {{all_sites_if_grouped}} | {{behavior_scope_defaults}} | {{replacement_and_validation}} | {{batch_status}} |
-
-Categories to consider: application bootstrap, framework entry points, module assembly/scopes/default bindings, context qualifiers, ViewModels/navigation/assisted creation, worker/startup, tests, build integration and non-DI content/history. Include categories only when observed.
-
-## Reusable ordinary Dagger
-
-| Mechanism / annotation | Exact sites / count | Retain or adapt | Reason |
-| --- | --- | --- | --- |
-| {{mechanism}} | {{measured_locations}} | {{decision}} | {{scope_and_processor_requirements}} |
-
-## Dependencies and plugins
-
-| ID | Declaration / coordinates / key | File / source set | Direct and inherited consumers | Retain / remove / replace | Safe removal and verification |
-| --- | --- | --- | --- | --- | --- |
-| D001 | {{exact_candidate}} | {{location}} | {{complete_consumer_list_or_unknown}} | {{decision}} | {{condition_and_resolved_configurations}} |
-
-Check shared version keys, root apply-false declarations, convention registration, test processors, included builds and unrelated KSP/KAPT consumers. No cleanup is implied by a discovery entry.
-
-## Owner/lifetime reconstruction
-
-| Owner/component | Existing scope and bindings/defaults | Creation / destruction | Parent/child visibility | Explicit owner/factory design |
+| Owner | Scope / identity | Creation / disposal | Parent visibility / defaults | Explicit Dagger replacement |
 | --- | --- | --- | --- | --- |
-| {{owner}} | {{bindings}} | {{triggers}} | {{relationships}} | {{preserved_lifetime}} |
+| {{owner}} | {{bindings}} | {{triggers}} | {{relationships}} | {{design_and_evidence}} |
 
-Include distinct production/test compositions and process boundaries where present. Record earliest startup access and any configuration-retained/ViewModel-scoped resources.
+## target-inventory.md
 
-## Module assignments
+State inspection scope, structural tools/complementary searches, excluded/generated/inaccessible paths and counting rules. Separate files, declarations, sites, source methods, executed cases and measured coverage.
 
-| Module | Source metrics / Hilt responsibilities | Dependencies / variants / tests | Complexity rationale | Primary batch / verification-only | Cross-batch integration |
+| Stable ID | Category / module / source set | Exact original sites | Responsibility / owner | Replacement / actual entry hook | Phase / status / evidence |
 | --- | --- | --- | --- | --- | --- |
-| {{module}} | {{measured_or_unknown}} | {{consumers_and_checks}} | {{risk_factors}} | {{one_primary_owner}} | {{prerequisite_or_bridge}} |
+| H001 | {{category}} | {{all_sites_if_grouped}} | {{contract}} | {{design}} | {{result}} |
 
-Reconcile every registered module exactly once under the stated counting rule, including test support/build logic. Record retired modules during execution without rewriting historical totals.
+Independently reconstruct original expected targets rather than reusing the initial list. Record method/snapshot, expected versus actual replacements, missing/unintended differences and justified non-1:1 mappings. Include aliases, FQNs, use-site/multiline annotations and inherited injection. Classify non-DI/history/generated matches.
 
-## Temporary retention ledger
+## dependency-audit.md
 
-| ID | File/dependency/boundary | Consumer and reason | Introduced / cleanup owner | Removal condition / tests | Current status and evidence |
-| --- | --- | --- | --- | --- | --- |
-| R001 | {{exact_location}} | {{consumer_chain}} | {{batch_pair}} | {{concrete_condition}} | {{planned_active_removed_or_verified}} |
+| ID | Declaration / coordinates / catalog/version key | Source set / direct and inherited consumers | Retain/remove/replace and reason | Safe removal / queried configurations / result |
+| --- | --- | --- | --- | --- |
+| D001 | {{site}} | {{consumers}} | {{decision}} | {{observed_or_pending}} |
 
-## Findings and decisions
+Include root/convention/plugin/included-build dependencies, tests/processors, shared keys, guards/locks and ordinary Dagger/other processors to retain.
 
-| ID | Finding / unknown | Evidence | Decision / owner / next action |
-| --- | --- | --- | --- |
-| F001 | {{finding}} | {{source_or_result}} | {{replacement_or_actual_user_decision}} |
+## initialization-contracts.md
 
-## Validation map
+| Binding / process entry path | Original first demander / dependency chain | Eager/Provider/Lazy | Owner/scope/disposal | Frequency | Thread / blocking / order / failure timing | Proposed behavior / evidence / unknown |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{binding}} | {{source_generated_or_runtime_evidence}} | {{boundary}} | {{lifetime}} | {{trigger_count}} | {{contract}} | {{parity_or_separate_approval}} |
 
-| Changed path | Automated checks | Manual route / expected behavior | Baseline / limits |
-| --- | --- | --- | --- |
-| {{owner_or_binding_flow}} | {{observed_commands}} | {{concrete_route}} | {{available_evidence}} |
+Distinguish graph/provider/object creation, data loading and I/O. Include startup critical-path work and required readiness without proposing preloading as a default.
 
-## Discovery outcome
+## migration-decisions.md
 
-{{reconciled_counts_principal_choices_scope_gaps_and_readiness_for_next_authorized_batch}}
+| ID | Question / alternatives | Evidence / uncertainty | Chosen design / rejection reasons | Approval or next action |
+| --- | --- | --- | --- | --- |
+| {{ID}} | {{options}} | {{facts}} | {{decision}} | {{ledger_link}} |
+
+Link the root temporary-solution register; do not duplicate its authoritative entries. Preserve rejected hypotheses and corrective history.
+
+## module-phase-assignments.md
+
+| Module / source metrics if measured | Responsibilities / consumers / variants/tests | Risk rationale | One primary phase or verification-only | Cross-phase work / prerequisite |
+| --- | --- | --- | --- | --- |
+| {{module}} | {{observed}} | {{connectivity_state_and_unknowns}} | {{assignment}} | {{reason}} |
+
+Reconcile every registered module, including test/build logic. Retire modules explicitly without rewriting historical totals.
+
+## verification-strategy.md
+
+| Changed responsibility / path | Comparable baseline | Actual automated checks | Manual route / expected preservation | Limits / accepted exclusions |
+| --- | --- | --- | --- | --- |
+| {{path}} | {{evidence}} | {{tasks_or_unknown}} | {{journey}} | {{scope}} |
+
+Cover production/test roots, lifecycle/state, background entry and relevant diagnostics. Summarize discovery readiness, unresolved decisions and links to concrete plan review. Discovery completion does not authorize implementation.
