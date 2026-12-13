@@ -1,0 +1,16 @@
+Device: emulator-5554 / Pixel_10a(AVD), Android 17. Phase 4 over accepted Phase 3 commit 056ee28707b797ea83a862fa3f03465bcbf484c4.
+Command: adb -s emulator-5554 shell am instrument -w -e class com.michaldrabik.showly2.di.Phase4MixedGraphTest,com.michaldrabik.showly2.di.Phase3CoreGraphTest,com.michaldrabik.showly2.di.CommonGraphPilotTest,com.michaldrabik.showly2.di.Phase2RegistryTest,com.michaldrabik.showly2.di.FragmentMembersInjectionTest,com.michaldrabik.showly2.di.GraphViewModelFactoryTest,com.michaldrabik.showly2.di.AppGraphTest com.michaldrabik.showly2.debugoss.test/androidx.test.runner.AndroidJUnitRunner
+
+com.michaldrabik.showly2.di.Phase4MixedGraphTest:..
+com.michaldrabik.showly2.di.Phase3CoreGraphTest:..
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 2.456
+
+OK (17 tests)
+
+shell-278 exit 0. Actual selected runner execution, no failure/skipped cases reported. Original fifteen checks unchanged; two new production mixed-graph checks. Worker construction only, no enqueue/doWork; real Fragment attachment exercises native Discover network-field injection without manual pre-injection. Manual routes remain pending.

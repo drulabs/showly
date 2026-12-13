@@ -24,7 +24,7 @@ import timber.log.Timber
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MovieAnnouncementScheduler @Inject constructor(
   @ApplicationContext private val context: Context,

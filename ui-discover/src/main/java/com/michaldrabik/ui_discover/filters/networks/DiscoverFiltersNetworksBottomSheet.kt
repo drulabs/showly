@@ -24,7 +24,7 @@ import com.michaldrabik.ui_discover.databinding.ViewDiscoverFiltersNetworksBindi
 import com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksUiEvent.ApplyFilters
 import com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksUiEvent.CloseFilters
 import com.michaldrabik.ui_model.Network
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class DiscoverFiltersNetworksBottomSheet : BaseBottomSheetFragment(R.layout.view_discover_filters_networks) {
 

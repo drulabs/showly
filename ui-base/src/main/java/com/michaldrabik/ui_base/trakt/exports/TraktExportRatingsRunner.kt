@@ -18,10 +18,11 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import timber.log.Timber
 import java.time.temporal.ChronoUnit.SECONDS
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class TraktExportRatingsRunner @Inject constructor(
   private val remoteSource: AuthorizedTraktRemoteDataSource,
   private val ratingsRepository: RatingsRepository,

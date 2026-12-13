@@ -2,12 +2,11 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.metro)
-  alias(libs.plugins.devtools.ksp)
 }
 
-// Metadata for the Phase 2 native root; legacy declarations/processors remain until their own phases.
 metro {
-  interop { includeDagger() }
+  // Shared ApplicationContext meta-annotation remains javax until Phase 10.
+  interop { includeJavax() }
 }
 
 android {
@@ -51,9 +50,6 @@ dependencies {
   implementation(project(":repository"))
   implementation(project(":ui-model"))
   implementation(project(":ui-navigation"))
-
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   testImplementation(project(":common-test"))
   testImplementation(libs.bundles.testing)

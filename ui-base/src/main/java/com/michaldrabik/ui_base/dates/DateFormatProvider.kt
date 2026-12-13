@@ -9,10 +9,11 @@ import com.michaldrabik.ui_base.dates.AppDateFormat.TRAKT_12
 import com.michaldrabik.ui_base.dates.AppDateFormat.TRAKT_24
 import com.michaldrabik.ui_base.dates.AppDateFormat.valueOf
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class DateFormatProvider @Inject constructor(
   private val settingsRepository: SettingsRepository,
 ) {

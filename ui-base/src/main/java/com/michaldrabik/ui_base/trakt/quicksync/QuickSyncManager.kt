@@ -14,10 +14,11 @@ import com.michaldrabik.repository.UserTraktManager
 import com.michaldrabik.repository.settings.SettingsRepository
 import timber.log.Timber
 import java.time.ZonedDateTime
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class QuickSyncManager @Inject constructor(
   private val userTraktManager: UserTraktManager,
   private val settingsRepository: SettingsRepository,

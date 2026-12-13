@@ -3,12 +3,14 @@ package com.michaldrabik.showly2.di
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.Provides
 import javax.inject.Provider
 
 @ViewModelScoped
 @GraphExtension(
+  scope = ViewModelScope::class,
   bindingContainers = [
     com.michaldrabik.showly2.di.AppViewModelModule::class,
     com.michaldrabik.ui_backup.di.UiBackupViewModelModule::class,
