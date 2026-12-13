@@ -1,0 +1,43 @@
+# Module-to-phase assignments — revision 2
+
+All 31 settings modules remain assigned. No module is retired/merged. Primary phase is the main entry responsibility, with necessary cross-phase integration below. See [dependency/granularity evidence](phase-4-granularity.md) and [PLAN approval authority](../PLAN.md). Original unimplemented Phase 4 is now phases 4–9; original removal Phase 5 is Phase 10.
+
+Indexed source counts retain B0 counting rules (DI-query matching files, not all Kotlin files/test counts). ui-streamings has no matching source import but has Dagger build declarations to clean up. UI phase totals: 79 ViewModels, 139 scoped cases, 33 member registry entries and four assisted workers; direct App injection is additional. Both ui-base and app deliberately span multiple checkpoints.
+
+| Module | DI-query files | ViewModel / Android registrations | Primary phase | Cross-phase work / risk |
+| --- | --- | --- | --- | --- |
+| :app | 24 | 1 / 1 | 2 | P1 pilot bootstrap; P2 graphs; P3 providers; P8 consumers/workers/member map; P10 registry cleanup |
+| :common | 5 | 0 / 0 | 1 | P1 pilot; P2 bridge removal; P3 common bindings; P10 shared annotations |
+| :common-test | 0 | 0 / 0 | Verification only | All phase regression checks; no DI implementation expected |
+| :data-local | 4 | 0 / 0 | 3 | P2 metadata if required; P3 native providers; P10 resolved audit |
+| :data-remote | 15 | 0 / 0 | 3 | P2 metadata if required; P3 native providers; P10 resolved audit |
+| :repository | 57 | 0 / 0 | 3 | P2 metadata if required; P3 native providers; P10 resolved audit |
+| :ui-backup | 21 | 2 / 2 | 8 | P2 metadata if required; P8 native feature/group; P10 last-consumer interop cleanup |
+| :ui-base | 53 | 8 / 0 | 4 | P2 graph metadata; P4 non-worker infrastructure + 8 ViewModels/18 cases; P8 three workers; P10 GraphViewModelFactory map API |
+| :ui-comments | 6 | 2 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-discover | 11 | 4 / 1 | 4 | P2 metadata if required; P4 native feature/group; P10 last-consumer interop cleanup |
+| :ui-discover-movies | 7 | 3 / 0 | 6 | P2 metadata if required; P6 native feature/group; P10 last-consumer interop cleanup |
+| :ui-episodes | 4 | 1 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-gallery | 3 | 1 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-lists | 21 | 4 / 3 | 6 | P2 metadata if required; P6 native feature/group; P10 last-consumer interop cleanup |
+| :ui-model | 0 | 0 / 0 | Verification only | All phase regression checks; no DI implementation expected |
+| :ui-movie | 24 | 7 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-my-movies | 23 | 5 / 3 | 6 | P2 metadata if required; P6 native feature/group; P10 last-consumer interop cleanup |
+| :ui-my-shows | 30 | 7 / 4 | 6 | P2 metadata if required; P6 native feature/group; P10 last-consumer interop cleanup |
+| :ui-navigation | 0 | 0 / 0 | Verification only | All phase regression checks; no DI implementation expected |
+| :ui-people | 10 | 3 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-premium | 2 | 1 / 0 | 8 | P2 metadata if required; P8 native feature/group; P10 last-consumer interop cleanup |
+| :ui-progress | 24 | 4 / 3 | 7 | P2 metadata if required; P7 native feature/group; P10 last-consumer interop cleanup |
+| :ui-progress-movies | 20 | 3 / 2 | 7 | P2 metadata if required; P7 native feature/group; P10 last-consumer interop cleanup |
+| :ui-search | 11 | 1 / 1 | 6 | P2 metadata if required; P6 native feature/group; P10 last-consumer interop cleanup |
+| :ui-settings | 23 | 11 / 1 | 8 | P2 metadata if required; P8 native feature/group; P10 last-consumer interop cleanup |
+| :ui-show | 36 | 8 / 1 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-statistics | 3 | 1 / 0 | 7 | P2 metadata if required; P7 native feature/group; P10 last-consumer interop cleanup |
+| :ui-statistics-movies | 3 | 1 / 0 | 7 | P2 metadata if required; P7 native feature/group; P10 last-consumer interop cleanup |
+| :ui-streamings | 0 | 0 / 0 | 5 | P2 metadata if required; P5 native feature/group; P10 last-consumer interop cleanup |
+| :ui-trakt-sync | 4 | 1 / 1 | 8 | P2 metadata if required; P8 native feature/group; P10 last-consumer interop cleanup |
+| :ui-widgets | 8 | 0 / 10 | 9 | P2 metadata if required; P9 native feature/group; P10 last-consumer interop cleanup |
+
+Shared map types stay Class/Provider through phases 4–9. Per-feature native member injectors retain the AndroidMembersInjector facade, so no whole-registry API conversion is needed alongside individual features. ui-base Dagger processing remains for its three workers until Phase 8 even though its shared UI is native in Phase 4. Module dependencies do not imply atomic DI conversion; original providers/scopes/identity are resolved by the single Metro parent/child composition through retained interop.
+
+Each phase has its own full automated gates, focused manual journeys, runnable exit, scoped rollback and explicit acceptance. Phase 1's dispatcher-only production bridge is implemented and verified; manual validation succeeded and Phase 1 is accepted in PLAN A01. No Phase 2–10 implementation or native-feature mixed-graph verification has occurred.

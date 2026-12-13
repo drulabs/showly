@@ -11,11 +11,11 @@ import javax.inject.Singleton
 
 @Singleton
 @Component(
+  dependencies = [com.michaldrabik.common.di.CommonGraph::class],
   modules = [
     com.michaldrabik.showly2.di.module.PreferencesModule::class,
     com.michaldrabik.showly2.di.module.ServicesModule::class,
     com.michaldrabik.showly2.di.module.WorkModule::class,
-    com.michaldrabik.common.di.CommonModule::class,
     com.michaldrabik.data_local.di.LocalDataModule::class,
     com.michaldrabik.data_local.di.SourcesModule::class,
     com.michaldrabik.data_local.di.StorageModule::class,
@@ -56,6 +56,9 @@ interface AppComponent {
 
   @Component.Factory
   interface Factory {
-    fun create(@BindsInstance @ApplicationContext context: Context): AppComponent
+    fun create(
+      @BindsInstance @ApplicationContext context: Context,
+      commonGraph: com.michaldrabik.common.di.CommonGraph,
+    ): AppComponent
   }
 }

@@ -47,7 +47,7 @@ Final checks passed from ref `476d218b22d323ae78e181da2aadfc9c6a53d863`. Phase 4
 
 This correction identifies four missed Android injection targets; the historical 29-target audit was incomplete. Current registration count after the correction is 33. Manual acceptance of the correction was received on 2026-12-13.
 
-User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. The intermittent Search-widget/query crash is no longer reproducible; closed per user instruction, with no confirmed root cause or specific crash fix claimed. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
+User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. Current disposition, corrected during Metro plan revision 2 review: the intermittent Search-widget/query crash is unresolved, currently not reproducible, with further investigation deferred. This supersedes the earlier administrative closure; baseline acceptance does not establish a verified cause or fix. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
 
 ## Record structure and retention
 

@@ -1,0 +1,40 @@
+# Baseline architecture and Metro design
+
+Inspected 2026-12-13, clean commit `fb4c5f8260b60d2eb13333be8dc656215159f500` on `experiment/metro`. Settings registers 31 Android modules, no included/convention builds. Main production source plus tests were searched; debug/release build types, no product flavors observed. IDE search found no project AGENTS.md.
+
+| Owner | Existing ownership / creation | Planned Metro representation |
+| --- | --- | --- |
+| App | Synchronized Kotlin lazy AppComponent; application context bound through factory; inject App after super.onCreate, before settings initialization | One lazy native dependency graph with application scope and factory-supplied qualified Context; same timing |
+| ViewModel | Fresh ViewModelComponent per GraphViewModelFactory.create; SavedStateHandle from CreationExtras; AndroidX store/key controls reuse | GraphExtension + factory; same handle and parent graph; 139 case classes retain child scope |
+| Android-created objects | 33 exact-class registrations through 13 module facades, plus direct App injection; existing lifecycle hooks | Preserve AndroidGraphOwner and feature visibility; native member injectors/adapters at same hooks |
+| Workers | Four handwritten assisted factories, deferred in AppWorkerFactory; unknown class returns null | Native assisted factories and deferred creators, same class names/inputs/scheduling |
+| Tests | Ordinary constructor tests; three focused instrumentation classes; no Hilt replacement graph | Preserve assertions and production bootstrap; adapt API representations only |
+
+54 Dagger module declarations include 22 ViewModel modules, 13 Android modules and 19 ordinary/provider/facade modules. AppComponent directly includes 17 ordinary modules plus 13 Android modules; included facades account for the remaining ordinary declarations. Source inventory has 79 ViewModel registrations, 33 Android registrations and 356 files containing an injected constructor; these are source counts, not test counts.
+
+## Toolchain
+
+Gradle 9.6.0; project Kotlin 2.4.21; AGP 9.5.3; KSP 2.3.6; Dagger 2.60.1; Java/Kotlin targets 21. Launcher Oracle JDK 21.0.1; daemon criterion Java 25, vendor unrestricted (actual daemon vendor/patch not captured). Gradle embedded Kotlin 2.3.21 is distinct. macOS 27.0.1 aarch64. App 3.62.0/927; min SDK 24, compile/target 37. Preserve legacy AGP opt-outs and all toolchain versions. Compose is enabled only where previously configured; XML/navigation stay intact.
+
+## Selected release and evidence
+
+Proposed Metro **1.6.1**, stable release/tag shown on the official [release page](https://github.com/ZacSweers/metro/releases/tag/1.6.1). Use this version for plugin/runtime throughout.
+
+- [Tagged installation](https://github.com/ZacSweers/metro/blob/1.6.1/docs/installation.md): Gradle plugin supplies compiler/runtime.
+- [Tagged compatibility](https://github.com/ZacSweers/metro/blob/1.6.1/docs/compatibility.md): Kotlin 2.4.20 is tested; 2.4.21 is not explicitly listed. Forward patch compatibility is a hypothesis requiring Phase 1 compilation, not an observed pass.
+- [Tagged interop](https://github.com/ZacSweers/metro/blob/1.6.1/docs/interop.md): Dagger can consume Metro accessors; Metro can reuse generated Dagger factories/modules/injectors.
+- [Tagged graphs](https://github.com/ZacSweers/metro/blob/1.6.1/docs/dependency-graphs.md): explicit graphs, binding containers and graph extensions.
+- [Tagged injection](https://github.com/ZacSweers/metro/blob/1.6.1/docs/injection-types.md): member injection and assisted parameters matched by name.
+- [Tagged scopes](https://github.com/ZacSweers/metro/blob/1.6.1/docs/scopes.md) and [bindings](https://github.com/ZacSweers/metro/blob/1.6.1/docs/bindings.md): graph-local caches, native aliases and deferred map values.
+
+Tagged interop/scopes were retrieved through bounded curl after web fetch failures; other tagged pages were read through web tooling. At discovery, Metro had not been applied/resolved/compiled. Phase 1 now applies Metro only to common/app; the pinned release compiled in debug/test/release with the existing Kotlin/AGP/Gradle toolchain, passed R8/lint and eleven device tests. [Phase 1 evidence](../phase-1/automated-verification.md). No version-check suppression or toolchain upgrade was needed; later native-root/mixed-feature compatibility is not implied.
+
+## Revision 2 native integration boundaries
+
+The [granularity assessment](phase-4-granularity.md) replaces the original broad native UI Phase 4 with six runnable checkpoints (4–9), followed by Phase 10 removal. The single parent/child composition retains Class/Provider registries, scope/qualifier recognition and Dagger factory interop while selected features become native. ui-base shared UI converts in Phase 4, its three workers in Phase 8, and its map factory signature in Phase 10. Native member adapters convert with their owning features; inherited widgets get a separate Phase 9. This is a source/tag-based plan, not a verified mixed build.
+
+## Process and exclusions
+
+App manifest removes WorkManager's default initializer and preserves Configuration.Provider. Project manifest search found no explicit android:process declaration; ProcessPhoenix's existing process check remains unchanged. Merged third-party process behavior is not independently proven by source-manifest search. Six widget services and four inherited-injection providers require the same entry hooks; SearchWidgetProvider has no injected members and is intentionally outside the injector map.
+
+Removal means no project-owned Dagger declarations, processors, bootstrap APIs or temporary Metro-Dagger interop at completion. Trace any retained SDK/tooling injection artifacts independently rather than excluding required SDK transitives. Preserve Room KSP, existing storage/data, XML UI/navigation, scopes/initialization, diagnostics, signing and module boundaries. StrictMode disk/TLS findings are accepted pre-existing debt and out of scope. The intermittent Search-widget/query crash is unresolved, currently not reproducible, with further investigation deferred. Baseline acceptance and passing smoke checks do not establish a verified cause or fix.

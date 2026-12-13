@@ -1,0 +1,261 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index a6d3161..e39eb04 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -8,6 +8,7 @@ plugins {
+   alias(libs.plugins.kotlin.android)
+   alias(libs.plugins.kotlin.compose)
+   alias(libs.plugins.devtools.ksp)
++  alias(libs.plugins.metro)
+ }
+
+ android {
+diff --git a/app/src/main/java/com/michaldrabik/showly2/App.kt b/app/src/main/java/com/michaldrabik/showly2/App.kt
+index 57b80a4..ff8ee20 100644
+--- a/app/src/main/java/com/michaldrabik/showly2/App.kt
++++ b/app/src/main/java/com/michaldrabik/showly2/App.kt
+@@ -30,7 +30,10 @@ class App :
+   com.michaldrabik.ui_base.di.AndroidGraphOwner {
+
+   internal val appComponent: com.michaldrabik.showly2.di.AppComponent by lazy {
+-    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(this)
++    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(
++      this,
++      dev.zacsweers.metro.createGraph<com.michaldrabik.common.di.CommonGraph>(),
++    )
+   }
+
+   override val viewModelFactory by lazy {
+diff --git a/app/src/main/java/com/michaldrabik/showly2/di/AppComponent.kt b/app/src/main/java/com/michaldrabik/showly2/di/AppComponent.kt
+index d30e556..8ccf880 100644
+--- a/app/src/main/java/com/michaldrabik/showly2/di/AppComponent.kt
++++ b/app/src/main/java/com/michaldrabik/showly2/di/AppComponent.kt
+@@ -11,11 +11,11 @@ import javax.inject.Singleton
+
+ @Singleton
+ @Component(
++  dependencies = [com.michaldrabik.common.di.CommonGraph::class],
+   modules = [
+     com.michaldrabik.showly2.di.module.PreferencesModule::class,
+     com.michaldrabik.showly2.di.module.ServicesModule::class,
+     com.michaldrabik.showly2.di.module.WorkModule::class,
+-    com.michaldrabik.common.di.CommonModule::class,
+     com.michaldrabik.data_local.di.LocalDataModule::class,
+     com.michaldrabik.data_local.di.SourcesModule::class,
+     com.michaldrabik.data_local.di.StorageModule::class,
+@@ -56,6 +56,9 @@ interface AppComponent {
+
+   @Component.Factory
+   interface Factory {
+-    fun create(@BindsInstance @ApplicationContext context: Context): AppComponent
++    fun create(
++      @BindsInstance @ApplicationContext context: Context,
++      commonGraph: com.michaldrabik.common.di.CommonGraph,
++    ): AppComponent
+   }
+ }
+diff --git a/build.gradle.kts b/build.gradle.kts
+index e509cb9..1433b0c 100644
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -7,6 +7,7 @@ plugins {
+   alias(libs.plugins.kotlin.compose) apply false
+   alias(libs.plugins.kotlin.parcelize) apply false
+   alias(libs.plugins.devtools.ksp) apply false
++  alias(libs.plugins.metro) apply false
+ }
+
+ allprojects {
+diff --git a/common/build.gradle.kts b/common/build.gradle.kts
+index 037184a..6e8ee9b 100644
+--- a/common/build.gradle.kts
++++ b/common/build.gradle.kts
+@@ -2,6 +2,7 @@ plugins {
+   alias(libs.plugins.android.library)
+   alias(libs.plugins.kotlin.android)
+   alias(libs.plugins.devtools.ksp)
++  alias(libs.plugins.metro)
+ }
+
+ android {
+diff --git a/common/src/main/java/com/michaldrabik/common/di/CommonBindingModule.kt b/common/src/main/java/com/michaldrabik/common/di/CommonBindingModule.kt
+index 0534d36..57f0ade 100644
+--- a/common/src/main/java/com/michaldrabik/common/di/CommonBindingModule.kt
++++ b/common/src/main/java/com/michaldrabik/common/di/CommonBindingModule.kt
+@@ -2,12 +2,12 @@ package com.michaldrabik.common.di
+
+ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
+ import com.michaldrabik.common.dispatchers.DefaultCoroutineDispatchers
+-import dagger.Binds
+-import dagger.Module
++import dev.zacsweers.metro.BindingContainer
++import dev.zacsweers.metro.Binds
+
+-@Module
++@BindingContainer
+ internal abstract class CommonBindingModule {
+
+   @Binds
+-  abstract fun bindCoroutineDispatchers(dispatchers: DefaultCoroutineDispatchers): CoroutineDispatchers
++  abstract val DefaultCoroutineDispatchers.bind: CoroutineDispatchers
+ }
+diff --git a/common/src/main/java/com/michaldrabik/common/di/CommonModule.kt b/common/src/main/java/com/michaldrabik/common/di/CommonModule.kt
+index 6b26aa9..84f071d 100644
+--- a/common/src/main/java/com/michaldrabik/common/di/CommonModule.kt
++++ b/common/src/main/java/com/michaldrabik/common/di/CommonModule.kt
+@@ -1,6 +1,6 @@
+ package com.michaldrabik.common.di
+
+-import dagger.Module
++import dev.zacsweers.metro.BindingContainer
+
+-@Module(includes = [CommonBindingModule::class])
++@BindingContainer(includes = [CommonBindingModule::class])
+ object CommonModule
+diff --git a/common/src/main/java/com/michaldrabik/common/dispatchers/DefaultCoroutineDispatchers.kt b/common/src/main/java/com/michaldrabik/common/dispatchers/DefaultCoroutineDispatchers.kt
+index 133c39f..093c1b5 100644
+--- a/common/src/main/java/com/michaldrabik/common/dispatchers/DefaultCoroutineDispatchers.kt
++++ b/common/src/main/java/com/michaldrabik/common/dispatchers/DefaultCoroutineDispatchers.kt
+@@ -1,10 +1,11 @@
+ package com.michaldrabik.common.dispatchers
+
++import com.michaldrabik.common.di.AppScope
++import dev.zacsweers.metro.Inject
++import dev.zacsweers.metro.SingleIn
+ import kotlinx.coroutines.Dispatchers
+-import javax.inject.Inject
+-import javax.inject.Singleton
+
+-@Singleton
++@SingleIn(AppScope::class)
+ internal class DefaultCoroutineDispatchers @Inject constructor() : CoroutineDispatchers {
+   override val Main = Dispatchers.Main
+   override val IO = Dispatchers.IO
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index 5e166d9..89c4907 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -26,6 +26,7 @@ fragment-ktx = "1.9.1"
+ glide = "5.0.10"
+ gridlayout = "1.1.0"
+ dagger = "2.60.1"
++metro = "1.6.1"
+ junit = "6.1.3"
+ kotlin = "2.4.21"
+ kotlinx-coroutines = "1.11.0"
+@@ -110,6 +111,7 @@ android-lifecycle = ["android-lifecycle-common", "android-lifecycle-runtime", "a
+ testing = ["junit", "mockk", "truth", "coroutinesTest", "android-test-core"]
+
+ [plugins]
++metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
+ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ android-application = { id = "com.android.application", version.ref = "agp" }
+ android-library = { id = "com.android.library", version.ref = "agp" }
+diff --git a/common/src/main/java/com/michaldrabik/common/di/AppScope.kt b/common/src/main/java/com/michaldrabik/common/di/AppScope.kt
+new file mode 100644
+index 0000000..a4749d0
+--- /dev/null
++++ b/common/src/main/java/com/michaldrabik/common/di/AppScope.kt
+@@ -0,0 +1,4 @@
++package com.michaldrabik.common.di
++
++/** Lifetime token for application-owned native Metro bindings. */
++abstract class AppScope private constructor()
+diff --git a/common/src/main/java/com/michaldrabik/common/di/CommonGraph.kt b/common/src/main/java/com/michaldrabik/common/di/CommonGraph.kt
+new file mode 100644
+index 0000000..3874fa8
+--- /dev/null
++++ b/common/src/main/java/com/michaldrabik/common/di/CommonGraph.kt
+@@ -0,0 +1,10 @@
++package com.michaldrabik.common.di
++
++import com.michaldrabik.common.dispatchers.CoroutineDispatchers
++import dev.zacsweers.metro.DependencyGraph
++
++/** Temporary Phase 1 boundary: the only owner of the production dispatcher binding. */
++@DependencyGraph(AppScope::class, bindingContainers = [CommonModule::class])
++interface CommonGraph {
++  fun coroutineDispatchers(): CoroutineDispatchers
++}
+diff --git a/app/src/androidTest/java/com/michaldrabik/showly2/di/CommonGraphPilotTest.kt b/app/src/androidTest/java/com/michaldrabik/showly2/di/CommonGraphPilotTest.kt
+new file mode 100644
+index 0000000..1cb0146
+--- /dev/null
++++ b/app/src/androidTest/java/com/michaldrabik/showly2/di/CommonGraphPilotTest.kt
+@@ -0,0 +1,76 @@
++package com.michaldrabik.showly2.di
++
++import androidx.test.platform.app.InstrumentationRegistry
++import androidx.work.testing.TestListenableWorkerBuilder
++import com.michaldrabik.common.di.CommonGraph
++import com.michaldrabik.common.dispatchers.CoroutineDispatchers
++import com.michaldrabik.repository.settings.SettingsRepository
++import com.michaldrabik.showly2.App
++import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
++import dev.zacsweers.metro.createGraph
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.cancel
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotSame
++import org.junit.Assert.assertSame
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++class CommonGraphPilotTest {
++
++  @Test
++  fun nativeDispatcherIdentityIsGraphLocalAndKeepsDispatcherValues() {
++    val first = createGraph<CommonGraph>()
++    val second = createGraph<CommonGraph>()
++    val dispatchers = first.coroutineDispatchers()
++
++    assertSame(dispatchers, first.coroutineDispatchers())
++    assertNotSame(dispatchers, second.coroutineDispatchers())
++    assertSame(Dispatchers.Main, dispatchers.Main)
++    assertSame(Dispatchers.IO, dispatchers.IO)
++    assertSame(Dispatchers.Default, dispatchers.Default)
++    assertSame(Dispatchers.Unconfined, dispatchers.Unconfined)
++  }
++
++  @Test
++  fun daggerDefersTheNativeAccessorAndSharesItAcrossRealConsumers() {
++    val context = InstrumentationRegistry.getInstrumentation().targetContext
++    // An isolated attached fixture; never replaces the running application's graph.
++    val fixture = android.app.Instrumentation.newApplication(App::class.java, context) as App
++    try {
++      val nativeGraph = createGraph<CommonGraph>()
++      var requests = 0
++      val dependency = object : CommonGraph {
++        override fun coroutineDispatchers(): CoroutineDispatchers {
++          requests++
++          return nativeGraph.coroutineDispatchers()
++        }
++      }
++      val graph = DaggerAppComponent.factory().create(fixture, dependency)
++      assertEquals(0, requests)
++      val workerFactory = graph.workerFactory()
++      assertEquals(0, requests)
++
++      graph.inject(fixture)
++      assertTrue(requests > 0)
++      val expected = nativeGraph.coroutineDispatchers()
++      val repositoryDispatcher = SettingsRepository::class.java.getDeclaredField("dispatchers").apply {
++        isAccessible = true
++      }
++      assertSame(expected, repositoryDispatcher.get(fixture.settingsRepository))
++
++      val builder = TestListenableWorkerBuilder<ShowsMoviesSyncWorker>(fixture).setWorkerFactory(workerFactory)
++      val first = builder.build()
++      val second = builder.build()
++      val workerDispatcher = ShowsMoviesSyncWorker::class.java.getDeclaredField("dispatchers").apply {
++        isAccessible = true
++      }
++      assertNotSame(first, second)
++      assertSame(expected, workerDispatcher.get(first))
++      assertSame(expected, workerDispatcher.get(second))
++      // Construction only: no work is enqueued and doWork is never called.
++    } finally {
++      fixture.appScope.cancel()
++    }
++  }
++}

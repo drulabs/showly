@@ -1,0 +1,34 @@
+# Dependency audit and removal boundary
+
+Baseline B0. Source configuration audit covers all 31 module scripts plus root/settings/catalog; 28 modules declare Dagger runtime/compiler. KSP is applied root-wide; data-local additionally uses Room compiler. No kapt or included build was found in inspected scripts.
+
+| ID | Declaration / consumers | Disposition / safe removal | Baseline resolved evidence |
+| --- | --- | --- | --- |
+| D01 | catalog dagger 2.60.1, libs.dagger / libs.dagger.compiler; 28 module declaration pairs | Replace/remove only after last project consumer. Native pilot may retain legacy annotation dependency until shared definitions are native | App debug/release runtime contains Dagger 2.60.1; app debug processor contains dagger-compiler/spi 2.60.1 |
+| D02 | javax.inject:1 and jakarta.inject-api:2.0.1 | Native project injection APIs at completion; trace retained SDK/tooling transitive origins separately | Both appear under Dagger in baseline debug/release/unit runtime reports |
+| D03 | KSP 2.3.6, root-wide application and data-local Room processor | Retain unrelated KSP/Room; do not remove globally when deleting Dagger processor declarations | Existing build processes Room; per-module processor removal audit planned |
+| D04 | Metro plugin/runtime 1.6.1 introduced in Phase 1 common/app only | Same pinned version; other source compilations unchanged | Actual debug/test/release compilation and dependencyInsight confirm runtime/runtime-jvm 1.6.1; eleven device tests passed; see phase-1 evidence |
+| D05 | Proposed Metro interop-dagger and includeDagger | Temporary T02 through phases 4–9, removed at Phase 10 after native consumers/metadata verified | Not present at B0; tagged Gradle integration adds it when enabled |
+| D06 | Proposed class-key interop / javax Provider registries | Temporary T03 retained through feature phases 4–9; shared endpoints convert together at Phase 10 | Root/child/factory/test source sites in inventory |
+| D07 | Shared ApplicationContext/ViewModelScoped annotations | Meta-annotations stay legacy while Dagger consumers survive; native at Phase 10 | T04 explicitly owns compatibility, not an unrecorded leftover |
+
+## Revision 2 processor ownership
+
+ui-base remains mixed after Phase 4: native shared UI/containers/constructors plus three legacy assisted workers. Its Dagger processor must remain until those worker consumers convert in Phase 8. Other features remove processors only after their own actual constructor/member/module consumers are gone. Remaining interop/runtime declarations and shared registry Provider requirements persist explicitly until Phase 10. Source module contents, not a native label on the Gradle module, determine removal readiness. See [assessment](phase-4-granularity.md).
+
+## Queries actually resolved
+
+Executed `./gradlew :app:dependencies --configuration <configuration> --console=plain` separately for debugRuntimeClasspath, releaseRuntimeClasspath, debugAndroidTestRuntimeClasspath and debugUnitTestRuntimeClasspath. All exited 0 and full outputs were read; no FAILED marker observed.
+
+- Debug/release app runtime: Dagger 2.60.1 plus javax/jakarta injection transitives.
+- Debug unit runtime: same Dagger/injection artifacts.
+- Android-test runtime report contains no Dagger coordinate; this report does not independently contain the target app's runtime and must not be interpreted as proof of project removal.
+- App kspDebugKotlinProcessorClasspath resolved Dagger compiler/runtime/spi and javax/jakarta dependencies.
+
+The initial attempt repeated :app:dependencies with multiple configurations in one invocation. Gradle executed one task and emitted only the final kspDebugKotlinProcessorClasspath report. It is evidence **only for that processor configuration**, not five audits. Runtime/test reports were therefore queried separately. No unresolved configuration is treated as absence.
+
+## Remaining audit scope
+
+Discovery did not resolve every compile, release-test, plugin or all 28 module processor graph individually. These are explicit phase/final gates, not a baseline zero-artifact claim. Native cleanup must inspect app debug/release compile/runtime, unit/instrumentation compile/runtime, plugin/buildscript resolution and every remaining module's relevant debug/release processor configurations, using actual discovered names. Query tasks separately where Gradle would collapse repeated tasks.
+
+Project-owned declarations/interop must be gone. A required external SDK/tooling injection artifact, if discovered, is a separately attributed boundary; do not exclude it blindly, replace the SDK or upgrade unrelated libraries. No dependency-lock/guard regeneration is authorized by a passing source search.

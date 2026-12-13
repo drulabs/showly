@@ -1,6 +1,6 @@
 package com.michaldrabik.common.di
 
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
 
-@Module(includes = [CommonBindingModule::class])
+@BindingContainer(includes = [CommonBindingModule::class])
 object CommonModule

@@ -92,7 +92,7 @@ Other interventions were device setup (missing target package before Phase 3 tes
 
 ## Post-migration follow-up acceptance — 2026-12-13
 
-User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. The intermittent Search-widget/query crash is no longer reproducible; closed per user instruction, with no confirmed root cause or specific crash fix claimed. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
+User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. Current disposition, corrected during Metro plan revision 2 review: the intermittent Search-widget/query crash is unresolved, currently not reproducible, with further investigation deferred. This supersedes the earlier administrative closure; baseline acceptance does not establish a verified cause or fix. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
 
 See the [correction and manual acceptance record](../post-migration/network-filter-members-injection.md). Historical phase reports retain the evidence and deferrals recorded at their original acceptance boundaries. No new build or device tests were run for this status update.
 

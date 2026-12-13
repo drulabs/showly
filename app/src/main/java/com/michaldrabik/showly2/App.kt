@@ -30,7 +30,10 @@ class App :
   com.michaldrabik.ui_base.di.AndroidGraphOwner {
 
   internal val appComponent: com.michaldrabik.showly2.di.AppComponent by lazy {
-    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(this)
+    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(
+      this,
+      dev.zacsweers.metro.createGraph<com.michaldrabik.common.di.CommonGraph>(),
+    )
   }
 
   override val viewModelFactory by lazy {
