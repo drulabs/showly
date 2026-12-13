@@ -10,7 +10,7 @@ import com.michaldrabik.ui_model.Person
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter.ISO_LOCAL_DATE
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.Person as PersonDb
 
 class PersonMapper @Inject constructor() {

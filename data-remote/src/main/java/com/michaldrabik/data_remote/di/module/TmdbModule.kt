@@ -4,22 +4,23 @@ import com.michaldrabik.data_remote.tmdb.TmdbInterceptor
 import com.michaldrabik.data_remote.tmdb.TmdbRemoteDataSource
 import com.michaldrabik.data_remote.tmdb.api.TmdbApi
 import com.michaldrabik.data_remote.tmdb.api.TmdbService
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import retrofit2.Retrofit
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 object TmdbModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesTmdbApi(
     @Named("retrofitTmdb") retrofit: Retrofit,
   ): TmdbRemoteDataSource = TmdbApi(retrofit.create(TmdbService::class.java))
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesTmdbInterceptor(): TmdbInterceptor = TmdbInterceptor()
 }

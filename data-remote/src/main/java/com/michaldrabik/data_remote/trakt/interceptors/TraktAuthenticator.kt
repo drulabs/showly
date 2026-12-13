@@ -8,11 +8,12 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 import kotlin.coroutines.cancellation.CancellationException
 
-@Singleton
+@SingleIn(AppScope::class)
 class TraktAuthenticator @Inject constructor(
   private val tokenProvider: TokenProvider,
 ) : Authenticator {

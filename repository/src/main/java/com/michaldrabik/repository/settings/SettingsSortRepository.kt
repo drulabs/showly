@@ -10,13 +10,14 @@ import com.michaldrabik.ui_model.SortOrder.RECENTLY_WATCHED
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsSortRepository @Inject constructor(
-  @Named("miscPreferences") private var preferences: SharedPreferences,
+  @param:Named("miscPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

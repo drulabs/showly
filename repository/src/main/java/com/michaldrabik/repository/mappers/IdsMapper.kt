@@ -8,7 +8,7 @@ import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.IdTvRage
 import com.michaldrabik.ui_model.IdTvdb
 import com.michaldrabik.ui_model.Ids
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.Show as ShowDb
 import com.michaldrabik.data_remote.trakt.model.Ids as IdsNetwork
 

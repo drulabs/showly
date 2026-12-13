@@ -18,7 +18,7 @@ import com.michaldrabik.ui_model.Genre
 import com.michaldrabik.ui_model.Movie
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class DiscoverMoviesRepository @Inject constructor(
   private val remoteSource: RemoteDataSource,

@@ -20,14 +20,15 @@ import com.michaldrabik.ui_model.Season
 import com.michaldrabik.ui_model.SeasonTranslation
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.Translation
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 import com.michaldrabik.data_remote.trakt.model.Translation as TranslationRemote
 
-@Singleton
+@SingleIn(AppScope::class)
 class TranslationsRepository @Inject constructor(
-  @Named("miscPreferences") private var miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private var miscPreferences: SharedPreferences,
   private val remoteSource: RemoteDataSource,
   private val localSource: LocalDataSource,
   private val mappers: Mappers,

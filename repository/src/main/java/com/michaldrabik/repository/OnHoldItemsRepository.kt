@@ -3,13 +3,14 @@ package com.michaldrabik.repository
 import android.content.SharedPreferences
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Show
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class OnHoldItemsRepository @Inject constructor(
-  @Named("progressOnHoldPreferences") private val sharedPreferences: SharedPreferences,
+  @param:Named("progressOnHoldPreferences") private val sharedPreferences: SharedPreferences,
 ) {
 
   fun getAll(): List<IdTrakt> = sharedPreferences.all.keys.map { IdTrakt(it.toLong()) }

@@ -4,7 +4,7 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.ui_model.AirTime
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.ShowStatus
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.Show as ShowDb
 import com.michaldrabik.data_remote.trakt.model.AirTime as AirTimeNetwork
 import com.michaldrabik.data_remote.trakt.model.Show as ShowNetwork

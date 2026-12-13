@@ -7,7 +7,7 @@ import com.michaldrabik.ui_model.ImageFamily
 import com.michaldrabik.ui_model.ImageSource
 import com.michaldrabik.ui_model.ImageStatus.AVAILABLE
 import java.util.Locale.ROOT
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.MovieImage as MovieImageDb
 import com.michaldrabik.data_local.database.model.ShowImage as ShowImageDb
 

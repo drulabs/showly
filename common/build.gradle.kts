@@ -1,7 +1,6 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.metro)
 }
 
@@ -39,8 +38,8 @@ dependencies {
   api(libs.coroutines)
   implementation(libs.retrofit)
 
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
+  // Legacy qualifier/scope definitions remain until the last Dagger consumer converts.
+  api(libs.javax.inject)
 
   implementation(libs.coroutinesTest)
   coreLibraryDesugaring(libs.android.desugar)

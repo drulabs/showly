@@ -42,190 +42,191 @@ import com.michaldrabik.data_local.sources.TranslationsShowsSyncLogLocalDataSour
 import com.michaldrabik.data_local.sources.UserLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistMoviesLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
-import dagger.Module
-import dagger.Provides
-import javax.inject.Singleton
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 class SourcesModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesShows(database: AppDatabase): ShowsLocalDataSource = database.showsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovies(database: AppDatabase): MoviesLocalDataSource = database.moviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesArchivesShows(database: AppDatabase): ArchiveShowsLocalDataSource = database.archiveShowsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesArchivesMovies(database: AppDatabase): ArchiveMoviesLocalDataSource = database.archiveMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesCustomListsItems(database: AppDatabase): CustomListsItemsLocalDataSource =
     database.customListsItemsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesCustomLists(database: AppDatabase): CustomListsLocalDataSource = database.customListsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesDiscoverShows(database: AppDatabase): DiscoverShowsLocalDataSource = database.discoverShowsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesDiscoverMovies(database: AppDatabase): DiscoverMoviesLocalDataSource =
     database.discoverMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesEpisodes(database: AppDatabase): EpisodesLocalDataSource = database.episodesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesEpisodesSyncLog(database: AppDatabase): EpisodesSyncLogLocalDataSource =
     database.episodesSyncLogDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesEpisodesTranslations(database: AppDatabase): EpisodeTranslationsLocalDataSource =
     database.episodeTranslationsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieImages(database: AppDatabase): MovieImagesLocalDataSource = database.movieImagesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieRatings(database: AppDatabase): MovieRatingsLocalDataSource = database.movieRatingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieSyncLog(database: AppDatabase): MoviesSyncLogLocalDataSource = database.moviesSyncLogDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieStreaming(database: AppDatabase): MovieStreamingsLocalDataSource =
     database.movieStreamingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieCollections(database: AppDatabase): MovieCollectionsLocalDataSource =
     database.movieCollectionsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieCollectionsItems(database: AppDatabase): MovieCollectionsItemsLocalDataSource =
     database.movieCollectionsItemsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMovieTranslation(database: AppDatabase): MovieTranslationsLocalDataSource =
     database.movieTranslationsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMyMovies(database: AppDatabase): MyMoviesLocalDataSource = database.myMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMyShows(database: AppDatabase): MyShowsLocalDataSource = database.myShowsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesPeopleCredits(database: AppDatabase): PeopleCreditsLocalDataSource = database.peopleCreditsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesPeople(database: AppDatabase): PeopleLocalDataSource = database.peopleDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesPeopleImages(database: AppDatabase): PeopleImagesLocalDataSource = database.peopleImagesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesPeopleShowsMovies(database: AppDatabase): PeopleShowsMoviesLocalDataSource =
     database.peopleShowsMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesRatings(database: AppDatabase): RatingsLocalDataSource = database.ratingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesRecentSearch(database: AppDatabase): RecentSearchLocalDataSource = database.recentSearchDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesSeasons(database: AppDatabase): SeasonsLocalDataSource = database.seasonsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesSettings(database: AppDatabase): SettingsLocalDataSource = database.settingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesShowImages(database: AppDatabase): ShowImagesLocalDataSource = database.showImagesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesShowRatings(database: AppDatabase): ShowRatingsLocalDataSource = database.showRatingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesShowStreamings(database: AppDatabase): ShowStreamingsLocalDataSource =
     database.showStreamingsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesShowTranslations(database: AppDatabase): ShowTranslationsLocalDataSource =
     database.showTranslationsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesTraktSyncLog(database: AppDatabase): TraktSyncLogLocalDataSource = database.traktSyncLogDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesTraktSyncQueue(database: AppDatabase): TraktSyncQueueLocalDataSource =
     database.traktSyncQueueDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesTranslationsMovies(database: AppDatabase): TranslationsMoviesSyncLogLocalDataSource =
     database.translationsMoviesSyncLogDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesTranslationsShows(database: AppDatabase): TranslationsShowsSyncLogLocalDataSource =
     database.translationsSyncLogDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesUser(database: AppDatabase): UserLocalDataSource = database.userDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesWatchlistMovies(database: AppDatabase): WatchlistMoviesLocalDataSource =
     database.watchlistMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesWatchlistShows(database: AppDatabase): WatchlistShowsLocalDataSource =
     database.watchlistShowsDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesRelatedMovies(database: AppDatabase): RelatedMoviesLocalDataSource = database.relatedMoviesDao()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesRelatedShows(database: AppDatabase): RelatedShowsLocalDataSource = database.relatedShowsDao()
 }

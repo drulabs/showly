@@ -17,10 +17,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import timber.log.Timber
 import java.time.temporal.ChronoUnit.SECONDS
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class ShowsRatingsRepository @Inject constructor(
   val external: ShowsExternalRatingsRepository,
   private val remoteSource: AuthorizedTraktRemoteDataSource,

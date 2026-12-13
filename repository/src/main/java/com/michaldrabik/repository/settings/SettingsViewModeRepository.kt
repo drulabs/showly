@@ -4,13 +4,14 @@ import android.content.SharedPreferences
 import com.michaldrabik.common.Config
 import com.michaldrabik.repository.utilities.IntPreference
 import com.michaldrabik.repository.utilities.StringPreference
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsViewModeRepository @Inject constructor(
-  @Named("miscPreferences") private var preferences: SharedPreferences,
+  @param:Named("miscPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

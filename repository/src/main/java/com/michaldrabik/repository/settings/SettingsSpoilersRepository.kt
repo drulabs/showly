@@ -3,13 +3,14 @@ package com.michaldrabik.repository.settings
 import android.content.SharedPreferences
 import com.michaldrabik.repository.utilities.BooleanPreference
 import com.michaldrabik.ui_model.SpoilersSettings
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsSpoilersRepository @Inject constructor(
-  @Named("spoilersPreferences") private var preferences: SharedPreferences,
+  @param:Named("spoilersPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

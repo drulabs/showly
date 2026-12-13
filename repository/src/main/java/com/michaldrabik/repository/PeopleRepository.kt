@@ -22,7 +22,7 @@ import com.michaldrabik.ui_model.PersonCredit
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class PeopleRepository @Inject constructor(
   private val settingsRepository: SettingsRepository,

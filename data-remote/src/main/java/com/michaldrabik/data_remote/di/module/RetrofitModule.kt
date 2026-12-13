@@ -5,19 +5,20 @@ import com.michaldrabik.data_remote.Config.TMDB_BASE_URL
 import com.michaldrabik.data_remote.Config.TRAKT_BASE_URL
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 object RetrofitModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("retrofitTrakt")
   fun providesTraktRetrofit(
     @Named("okHttpTrakt") okHttpClient: OkHttpClient,
@@ -31,7 +32,7 @@ object RetrofitModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("retrofitAuthorizedTrakt")
   fun providesAuthorizedTraktRetrofit(
     @Named("okHttpAuthorizedTrakt") okHttpClient: OkHttpClient,
@@ -45,7 +46,7 @@ object RetrofitModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("retrofitTmdb")
   fun providesTmdbRetrofit(
     @Named("okHttpTmdb") okHttpClient: OkHttpClient,
@@ -59,7 +60,7 @@ object RetrofitModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("retrofitAws")
   fun providesAwsRetrofit(
     @Named("okHttpAws") okHttpClient: OkHttpClient,
@@ -73,13 +74,13 @@ object RetrofitModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesMoshiFactory(moshi: Moshi): MoshiConverterFactory =
     MoshiConverterFactory
       .create(moshi)
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesMoshi(): Moshi =
     Moshi
       .Builder()

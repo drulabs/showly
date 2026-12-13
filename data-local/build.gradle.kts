@@ -5,9 +5,9 @@ plugins {
   alias(libs.plugins.devtools.ksp)
 }
 
-// Metadata for the Phase 2 native root; legacy declarations/processors remain until their own phases.
 metro {
-  interop { includeDagger() }
+  // Shared qualifier/scope meta-annotations remain javax until Phase 10.
+  interop { includeJavax() }
 }
 
 android {
@@ -47,9 +47,6 @@ dependencies {
   ksp(libs.android.room.compiler)
 
   implementation(libs.timber)
-
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   testImplementation(libs.junit)
   androidTestImplementation(libs.truth)

@@ -1,12 +1,12 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.metro)
 }
 
 metro {
-  interop { includeDagger() }
+  // Shared qualifier/scope meta-annotations remain javax until Phase 10.
+  interop { includeJavax() }
 }
 
 android {
@@ -48,9 +48,8 @@ dependencies {
   implementation(libs.android.core)
   implementation(libs.android.appcompat)
   implementation(libs.timber)
-
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
+  // Shared preference qualifier keys still serve legacy feature/worker consumers.
+  implementation(libs.javax.inject)
 
   testImplementation(project(":common-test"))
   testImplementation(libs.bundles.testing)

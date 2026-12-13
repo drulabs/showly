@@ -5,13 +5,14 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_model.CalendarMode
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsWidgetsRepository @Inject constructor(
-  @Named("miscPreferences") private var preferences: SharedPreferences,
+  @param:Named("miscPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

@@ -2,17 +2,18 @@ package com.michaldrabik.data_remote.di.module
 
 import android.content.Context
 import android.content.SharedPreferences
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import com.michaldrabik.common.di.ApplicationContext
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 object PreferencesModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("networkPreferences")
   fun providesNetworkPreferences(
     @ApplicationContext context: Context,

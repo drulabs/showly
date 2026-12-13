@@ -9,7 +9,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.CustomList as CustomListDb
 import com.michaldrabik.data_remote.trakt.model.CustomList as CustomListNetwork
 import com.michaldrabik.data_remote.trakt.model.CustomList.Ids as IdsList

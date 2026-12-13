@@ -5,7 +5,7 @@ import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Season
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.Season as SeasonDb
 import com.michaldrabik.data_remote.trakt.model.Season as SeasonNetwork
 

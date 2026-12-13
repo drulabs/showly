@@ -35,7 +35,7 @@ Upstream generated-factory reuse initially failed in IR for qualified OkHttp/pre
 - Resolved debug runtime confirms Metro runtime and interop artifacts at 1.6.1. Pinned Kotlin/Gradle/AGP/KSP/targets unchanged. Targeted source audit finds no old root bootstrap, CommonGraph declaration or Dagger MembersInjector import. Full Dagger removal audit remains Phase 10.
 - Android CLI run/layout shows focused Showly Progress UI; crash buffer query returned empty. Existing data was retained. This is smoke evidence, not M01–M07 user acceptance.
 
-[Final implementation patch](evidence/implementation.patch) identifies the source/build/test delta relative to accepted Phase 1 commit 4360ec4cad8b3fca700dae8a99f028059c5088b7. The earlier partial patch is historical review evidence. No changes committed, staged or pushed by the agent; no migration skill modification.
+Permanent accepted Phase 2 snapshot: user commit `9adfc82f2505e0248d1faae91f16f352b608e499` (`(migration) Phase 2 implemented and validated.`), relative to accepted Phase 1 commit `4360ec4cad8b3fca700dae8a99f028059c5088b7`. The working tree was clean before this evidence cleanup. Both final and intermediate patch copies were removed after approval at the user's request; prior evidence remains in Git history. No agent commit/push or migration skill modification.
 
 Search-widget/query crash remains unresolved, currently not reproducible, with further investigation deferred. Successful tests/smoke do not resolve it. Pre-existing StrictMode debt and policies are untouched. Missing-keystore signed-release limitation, full backup restore, persisted queued backend delivery and complete process-death limits remain.
 
