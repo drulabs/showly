@@ -44,7 +44,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.ui_base.events.Event as EventSync
 
 class MyMoviesViewModel @Inject constructor(

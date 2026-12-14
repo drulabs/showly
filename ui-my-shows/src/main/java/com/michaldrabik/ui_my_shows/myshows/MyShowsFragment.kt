@@ -53,7 +53,7 @@ import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type.RECENT_SHO
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsLayoutManagerProvider
 import com.michaldrabik.ui_my_shows.utilities.MyShowsListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MyShowsFragment :
   BaseFragment<MyShowsViewModel>(R.layout.fragment_my_shows),

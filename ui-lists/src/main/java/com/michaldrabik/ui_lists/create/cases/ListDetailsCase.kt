@@ -1,10 +1,11 @@
 package com.michaldrabik.ui_lists.create.cases
 
 import com.michaldrabik.repository.ListsRepository
-import com.michaldrabik.common.di.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class ListDetailsCase @Inject constructor(
   private val listsRepository: ListsRepository,
 ) {

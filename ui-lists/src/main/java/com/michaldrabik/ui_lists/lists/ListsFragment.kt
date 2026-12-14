@@ -62,7 +62,7 @@ import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_navigation.java.NavigationArgs
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_LIST
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_CREATE_LIST
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ListsFragment :
   BaseFragment<ListsViewModel>(R.layout.fragment_lists),

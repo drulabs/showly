@@ -1,0 +1,13 @@
+com.michaldrabik.showly2.di.Phase6BrowsingGraphTest:...
+com.michaldrabik.showly2.di.Phase5DetailsGraphTest:...
+com.michaldrabik.showly2.di.Phase4MixedGraphTest:..
+com.michaldrabik.showly2.di.Phase3CoreGraphTest:..
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 5.864
+
+OK (23 tests)

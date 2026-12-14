@@ -55,7 +55,7 @@ import com.michaldrabik.ui_search.recycler.suggestions.SuggestionAdapter
 import com.michaldrabik.ui_search.utilities.SearchLayoutManagerProvider
 import com.michaldrabik.ui_search.utilities.TextWatcherAdapter
 import com.michaldrabik.ui_search.views.RecentSearchView
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SearchFragment :
   BaseFragment<SearchViewModel>(R.layout.fragment_search),

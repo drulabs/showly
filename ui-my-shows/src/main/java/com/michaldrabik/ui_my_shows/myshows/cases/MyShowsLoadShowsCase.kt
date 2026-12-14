@@ -14,11 +14,12 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.ShowStatus.RETURNING
 import com.michaldrabik.ui_my_shows.myshows.helpers.MyShowsItemSorter
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MyShowsLoadShowsCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val sorter: MyShowsItemSorter,

@@ -46,7 +46,7 @@ import com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreBottomS
 import com.michaldrabik.ui_my_movies.main.FollowedMoviesFragment
 import com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class HiddenFragment :
   BaseFragment<HiddenViewModel>(R.layout.fragment_hidden_movies),

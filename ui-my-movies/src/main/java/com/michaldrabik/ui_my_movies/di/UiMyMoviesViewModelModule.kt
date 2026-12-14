@@ -1,46 +1,36 @@
 package com.michaldrabik.ui_my_movies.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiMyMoviesViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_movies.filters.genre.CollectionFiltersGenreViewModel.bind0: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_movies.hidden.HiddenViewModel::class)
-  internal abstract fun bind1(
-    viewModel: com.michaldrabik.ui_my_movies.hidden.HiddenViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_movies.hidden.HiddenViewModel.bind1: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel::class)
-  internal abstract fun bind2(
-    viewModel: com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_movies.main.FollowedMoviesViewModel.bind2: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_movies.mymovies.MyMoviesViewModel::class)
-  internal abstract fun bind3(
-    viewModel: com.michaldrabik.ui_my_movies.mymovies.MyMoviesViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_movies.mymovies.MyMoviesViewModel.bind3: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_movies.watchlist.WatchlistViewModel::class)
-  internal abstract fun bind4(
-    viewModel: com.michaldrabik.ui_my_movies.watchlist.WatchlistViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_movies.watchlist.WatchlistViewModel.bind4: ViewModel
 }

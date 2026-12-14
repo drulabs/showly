@@ -7,10 +7,11 @@ import com.michaldrabik.ui_model.UpcomingFilter.OFF
 import com.michaldrabik.ui_model.UpcomingFilter.RELEASED
 import com.michaldrabik.ui_model.UpcomingFilter.UPCOMING
 import com.michaldrabik.ui_my_shows.common.recycler.CollectionListItem
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class WatchlistItemFilter @Inject constructor() {
 
   fun filterUpcoming(
