@@ -31,7 +31,7 @@ import com.michaldrabik.ui_progress_movies.helpers.ProgressMoviesLayoutManagerPr
 import com.michaldrabik.ui_progress_movies.main.ProgressMoviesMainFragment
 import com.michaldrabik.ui_progress_movies.main.ProgressMoviesMainViewModel
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class CalendarMoviesFragment :
   BaseFragment<CalendarMoviesViewModel>(R.layout.fragment_calendar_movies),

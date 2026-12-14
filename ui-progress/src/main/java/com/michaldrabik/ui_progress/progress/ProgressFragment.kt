@@ -68,7 +68,7 @@ import me.everything.android.ui.overscroll.IOverScrollState.STATE_BOUNCE_BACK
 import me.everything.android.ui.overscroll.IOverScrollState.STATE_DRAG_START_SIDE
 import me.everything.android.ui.overscroll.OverScrollBounceEffectDecoratorBase
 import me.everything.android.ui.overscroll.VerticalOverScrollBounceEffectDecorator
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ProgressFragment :
   BaseFragment<ProgressViewModel>(R.layout.fragment_progress),

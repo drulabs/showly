@@ -9,10 +9,11 @@ import com.michaldrabik.ui_base.dates.DateFormatProvider
 import com.michaldrabik.ui_progress_movies.calendar.helpers.filters.CalendarFutureFilter
 import com.michaldrabik.ui_progress_movies.calendar.helpers.groupers.CalendarFutureGrouper
 import com.michaldrabik.ui_progress_movies.calendar.helpers.sorter.CalendarFutureSorter
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarMoviesFutureCase @Inject constructor(
   dispatchers: CoroutineDispatchers,
   moviesRepository: MoviesRepository,

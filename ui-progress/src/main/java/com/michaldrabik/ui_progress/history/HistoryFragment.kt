@@ -37,7 +37,7 @@ import com.michaldrabik.ui_progress.history.recycler.HistoryAdapter
 import com.michaldrabik.ui_progress.main.ProgressMainFragment
 import com.michaldrabik.ui_progress.main.ProgressMainViewModel
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class HistoryFragment :
   BaseFragment<HistoryViewModel>(R.layout.fragment_history),

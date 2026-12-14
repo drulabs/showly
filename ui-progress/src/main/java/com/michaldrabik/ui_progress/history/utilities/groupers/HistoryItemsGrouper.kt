@@ -5,7 +5,7 @@ import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.ui_progress.history.entities.HistoryListItem
 import com.michaldrabik.ui_progress.history.entities.HistoryListItem.Episode
 import java.time.temporal.ChronoUnit.DAYS
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class HistoryItemsGrouper @Inject constructor() {
 
