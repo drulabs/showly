@@ -40,10 +40,10 @@ class App :
   }
 
   override fun injectAndroid(target: Any) {
-    val injector = checkNotNull(appComponent.androidInjectors()[target.javaClass]) {
+    val injector = checkNotNull(appComponent.androidInjectors()[target::class]) {
       "No Android injector for ${target.javaClass.name}"
     }
-    injector.get().inject(target)
+    injector().inject(target)
   }
 
   override val appScope = MainScope()

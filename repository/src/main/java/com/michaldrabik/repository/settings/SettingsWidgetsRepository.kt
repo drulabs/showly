@@ -6,7 +6,7 @@ import androidx.core.content.edit
 import com.michaldrabik.common.Mode
 import com.michaldrabik.ui_model.CalendarMode
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import com.michaldrabik.common.di.AppScope
 import dev.zacsweers.metro.SingleIn
 

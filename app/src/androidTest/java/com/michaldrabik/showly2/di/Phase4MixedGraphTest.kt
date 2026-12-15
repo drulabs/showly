@@ -25,7 +25,7 @@ class Phase4MixedGraphTest {
     val second = factory.create(SavedStateHandle())
     val instances = mutableListOf<ViewModel>()
     fun <T : ViewModel> resolve(graph: ViewModelComponent, type: Class<T>): T =
-      type.cast(graph.viewModels().getValue(type).get())!!.also { instances += it }
+      type.cast(graph.viewModels().getValue(type.kotlin).invoke())!!.also { instances += it }
 
     try {
       val native = resolve(first, MovieContextMenuViewModel::class.java)
@@ -58,7 +58,7 @@ class Phase4MixedGraphTest {
     val child = app.appComponent.viewModelComponentFactory().create(SavedStateHandle())
     val instances = mutableListOf<ViewModel>()
     fun resolve(name: String): ViewModel =
-      child.viewModels().getValue(Class.forName(name)).get().also { instances += it }
+      child.viewModels().getValue(Class.forName(name).kotlin).invoke().also { instances += it }
 
     try {
       val native = resolve("com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksViewModel")

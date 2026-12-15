@@ -23,3 +23,5 @@ Search-widget/query crash unresolved/currently not reproducible/investigation de
 [Watchlist inclusion follow-up](../follow-ups/watchlist-widget-inclusion/report.md) records the user's additional observation separately: unresolved, baseline attribution unknown, investigation deferred/non-blocking. No investigation, causal attribution or corrective implementation performed.
 
 Phase 9 accepted. Stop after documentation; Phase 10 needs separate authorization.
+
+Subsequent baseline provenance: user reports Phase 9 committed/pushed; clean aa18a7e1c912668db09ef0d3a591665e326a2646 matching origin verified before Phase 10 (PLAN P10). Historical acceptance-time scope/limits remain unchanged.

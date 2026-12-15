@@ -20,7 +20,7 @@ import dev.zacsweers.metro.SingleIn
 import timber.log.Timber
 import java.util.Locale
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 @SingleIn(ViewModelScope::class)
 class MainInitialsCase @Inject constructor(

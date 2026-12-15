@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Provides
 import com.michaldrabik.common.di.ApplicationContext
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import com.michaldrabik.common.di.AppScope
 import dev.zacsweers.metro.SingleIn
 

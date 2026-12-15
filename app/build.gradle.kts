@@ -10,13 +10,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-metro {
-  interop {
-    includeDagger()
-  }
-  enableKClassToClassMapKeyInterop.set(true)
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true
@@ -142,7 +135,6 @@ dependencies {
   implementation(project(":ui-premium"))
   implementation(project(":ui-widgets"))
 
-  implementation(libs.javax.inject)
 
   testImplementation(libs.bundles.testing)
   androidTestImplementation(libs.android.test.runner)

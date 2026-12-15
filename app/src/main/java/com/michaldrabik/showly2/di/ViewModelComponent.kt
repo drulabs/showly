@@ -2,13 +2,11 @@ package com.michaldrabik.showly2.di
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.michaldrabik.common.di.ViewModelScoped
 import com.michaldrabik.common.di.ViewModelScope
 import dev.zacsweers.metro.GraphExtension
 import dev.zacsweers.metro.Provides
-import javax.inject.Provider
+import kotlin.reflect.KClass
 
-@ViewModelScoped
 @GraphExtension(
   scope = ViewModelScope::class,
   bindingContainers = [
@@ -38,7 +36,7 @@ import javax.inject.Provider
 )
 interface ViewModelComponent {
 
-  fun viewModels(): Map<Class<*>, @JvmSuppressWildcards Provider<ViewModel>>
+  fun viewModels(): Map<KClass<*>, () -> ViewModel>
 
   @GraphExtension.Factory
   interface Factory {

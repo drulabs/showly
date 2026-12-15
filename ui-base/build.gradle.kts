@@ -6,11 +6,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-// Shared javax preference/registry contracts remain until Phase 10.
-metro {
-  interop { includeJavax() }
-}
-
 android {
 
   compileOptions {
@@ -78,7 +73,6 @@ dependencies {
 
   api(libs.glide)
 
-  implementation(libs.javax.inject)
 
 
   coreLibraryDesugaring(libs.android.desugar)

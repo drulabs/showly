@@ -44,9 +44,9 @@ class AppGraphTest {
     val factory = app.appComponent.viewModelComponentFactory()
     val firstGraph = factory.create(SavedStateHandle())
     val secondGraph = factory.create(SavedStateHandle())
-    val first = firstGraph.viewModels().getValue(MainViewModel::class.java).get() as MainViewModel
-    val sameGraph = firstGraph.viewModels().getValue(MainViewModel::class.java).get() as MainViewModel
-    val otherGraph = secondGraph.viewModels().getValue(MainViewModel::class.java).get() as MainViewModel
+    val first = firstGraph.viewModels().getValue(MainViewModel::class).invoke() as MainViewModel
+    val sameGraph = firstGraph.viewModels().getValue(MainViewModel::class).invoke() as MainViewModel
+    val otherGraph = secondGraph.viewModels().getValue(MainViewModel::class).invoke() as MainViewModel
     try {
       // Inspect the existing private dependency without adding production test-only graph accessors.
       val tips = MainViewModel::class.java.getDeclaredField("tipsCase").apply { isAccessible = true }

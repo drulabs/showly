@@ -23,7 +23,7 @@ import com.michaldrabik.ui_model.Settings
 import kotlinx.coroutines.withContext
 import java.util.UUID
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import com.michaldrabik.common.di.AppScope
 import dev.zacsweers.metro.SingleIn
 

@@ -6,11 +6,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-metro {
-  // Shared qualifier/scope meta-annotations remain javax until Phase 10.
-  interop { includeJavax() }
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true

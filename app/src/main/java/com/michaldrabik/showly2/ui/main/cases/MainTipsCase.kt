@@ -7,7 +7,7 @@ import com.michaldrabik.ui_model.Tip
 import com.michaldrabik.common.di.ViewModelScope
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 @SingleIn(ViewModelScope::class)
 class MainTipsCase @Inject constructor(

@@ -5,7 +5,7 @@ import com.michaldrabik.common.Config
 import com.michaldrabik.repository.utilities.IntPreference
 import com.michaldrabik.repository.utilities.StringPreference
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import com.michaldrabik.common.di.AppScope
 import dev.zacsweers.metro.SingleIn
 

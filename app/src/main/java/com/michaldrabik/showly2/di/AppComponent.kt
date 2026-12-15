@@ -6,10 +6,8 @@ import com.michaldrabik.showly2.App
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
-import javax.inject.Provider
-import javax.inject.Singleton
+import kotlin.reflect.KClass
 
-@Singleton
 @DependencyGraph(
   scope = com.michaldrabik.common.di.AppScope::class,
   bindingContainers = [
@@ -53,7 +51,7 @@ interface AppComponent {
 
   fun viewModelComponentFactory(): ViewModelComponent.Factory
 
-  fun androidInjectors(): Map<Class<*>, @JvmSuppressWildcards Provider<AndroidMembersInjector>>
+  fun androidInjectors(): Map<KClass<*>, () -> AndroidMembersInjector>
 
   @DependencyGraph.Factory
   interface Factory {

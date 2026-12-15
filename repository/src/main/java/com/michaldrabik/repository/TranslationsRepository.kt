@@ -21,7 +21,7 @@ import com.michaldrabik.ui_model.SeasonTranslation
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.Translation
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import com.michaldrabik.common.di.AppScope
 import dev.zacsweers.metro.SingleIn
 import com.michaldrabik.data_remote.trakt.model.Translation as TranslationRemote

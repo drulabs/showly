@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 class BackupExportViewModel @Inject constructor(
   @param:Named("miscPreferences") private var miscPreferences: SharedPreferences,

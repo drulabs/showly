@@ -27,7 +27,7 @@ class Phase5DetailsGraphTest {
     val second = factory.create(SavedStateHandle())
     val instances = mutableListOf<ViewModel>()
     fun resolve(graph: ViewModelComponent, name: String): ViewModel =
-      graph.viewModels().getValue(Class.forName(name)).get().also { instances += it }
+      graph.viewModels().getValue(Class.forName(name).kotlin).invoke().also { instances += it }
 
     try {
       val show = resolve(first, "com.michaldrabik.ui_show.ShowDetailsViewModel")
@@ -58,11 +58,11 @@ class Phase5DetailsGraphTest {
   fun missingRequiredEpisodeArgumentsFailOnSelectedCreatorDemandOnly() = onMain {
     val child = app.appComponent.viewModelComponentFactory().create(SavedStateHandle())
     val providers = child.viewModels()
-    val episodes = providers.getValue(Class.forName("com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesViewModel"))
-    val unrelated = providers.getValue(Class.forName("com.michaldrabik.ui_movie.MovieDetailsViewModel")).get()
+    val episodes = providers.getValue(Class.forName("com.michaldrabik.ui_show.episodes.ShowDetailsEpisodesViewModel").kotlin)
+    val unrelated = providers.getValue(Class.forName("com.michaldrabik.ui_movie.MovieDetailsViewModel").kotlin).invoke()
     try {
       // Registry/child creation and another native creator must not eagerly request this argument-dependent VM.
-      assertThrows(NullPointerException::class.java) { episodes.get() }
+      assertThrows(NullPointerException::class.java) { episodes() }
     } finally {
       unrelated.viewModelScope.cancel()
     }

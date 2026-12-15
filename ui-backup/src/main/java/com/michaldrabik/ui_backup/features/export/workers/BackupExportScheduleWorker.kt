@@ -24,7 +24,7 @@ import com.michaldrabik.ui_base.Logger
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 /**
  * Worker that creates a backup JSON file automatically on behalf of the user.

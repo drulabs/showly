@@ -9,7 +9,7 @@ interface AndroidGraphOwner {
   fun injectAndroid(target: Any)
 }
 
-/** A typed Dagger members injector adapted at a module boundary. */
+/** A typed native members injector adapted at a module boundary. */
 fun interface AndroidMembersInjector {
   fun inject(target: Any)
 }

@@ -9,7 +9,7 @@ import com.michaldrabik.ui_backup.features.export.workers.BackupExportScheduleWo
 import com.michaldrabik.common.di.ViewModelScope
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metro.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 @SingleIn(ViewModelScope::class)
 class MainBackupCase @Inject constructor(

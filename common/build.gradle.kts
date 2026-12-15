@@ -38,8 +38,6 @@ dependencies {
   api(libs.coroutines)
   implementation(libs.retrofit)
 
-  // Legacy qualifier/scope definitions remain until the last Dagger consumer converts.
-  api(libs.javax.inject)
 
   implementation(libs.coroutinesTest)
   coreLibraryDesugaring(libs.android.desugar)

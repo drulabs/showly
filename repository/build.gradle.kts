@@ -4,11 +4,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-metro {
-  // Shared qualifier/scope meta-annotations remain javax until Phase 10.
-  interop { includeJavax() }
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true
@@ -49,7 +44,6 @@ dependencies {
   implementation(libs.android.appcompat)
   implementation(libs.timber)
   // Shared preference qualifier keys still serve legacy feature/worker consumers.
-  implementation(libs.javax.inject)
 
   testImplementation(project(":common-test"))
   testImplementation(libs.bundles.testing)

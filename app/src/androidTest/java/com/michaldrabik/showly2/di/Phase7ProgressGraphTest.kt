@@ -119,7 +119,7 @@ class Phase7ProgressGraphTest {
   }
 
   private fun resolve(graph: ViewModelComponent, name: String): ViewModel =
-    graph.viewModels().getValue(Class.forName(name)).get()
+    graph.viewModels().getValue(Class.forName(name).kotlin).invoke()
 
   private fun field(instance: Any, name: String): Any =
     instance.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(instance)!!

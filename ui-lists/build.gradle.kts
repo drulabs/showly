@@ -4,11 +4,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-metro {
-  // Shared qualifier contracts remain javax until Phase 10.
-  interop { includeJavax() }
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true
@@ -52,8 +47,6 @@ dependencies {
   implementation(project(":ui-model"))
   implementation(project(":ui-navigation"))
 
-  // Shared preference qualifier remains javax until Phase 10.
-  implementation(libs.javax.inject)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

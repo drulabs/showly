@@ -11,9 +11,9 @@ class Phase2RegistryTest {
   @Test
   fun nativeGraphsRetainEveryOriginalRegistrationWithoutExtraKeys() {
     val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as App
-    assertEquals(expectedAndroid, app.appComponent.androidInjectors().keys.map { it.name }.toSet())
+    assertEquals(expectedAndroid, app.appComponent.androidInjectors().keys.map { it.java.name }.toSet())
     val child = app.appComponent.viewModelComponentFactory().create(SavedStateHandle())
-    assertEquals(expectedViewModels, child.viewModels().keys.map { it.name }.toSet())
+    assertEquals(expectedViewModels, child.viewModels().keys.map { it.java.name }.toSet())
   }
 
   @Test

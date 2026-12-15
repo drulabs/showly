@@ -4,11 +4,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-// Shared javax preference/registry contracts remain until Phase 10.
-metro {
-  interop { includeJavax() }
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true
@@ -54,7 +49,6 @@ dependencies {
   implementation(project(":ui-model"))
 
   implementation(libs.moshi)
-  implementation(libs.javax.inject)
 
   implementation(libs.android.work)
 

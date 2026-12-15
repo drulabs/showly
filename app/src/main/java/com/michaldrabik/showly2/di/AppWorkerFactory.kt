@@ -9,13 +9,12 @@ import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
 import com.michaldrabik.ui_base.trakt.TraktSyncWorker
 import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncWorker
 import dev.zacsweers.metro.Inject
-import javax.inject.Provider
 
 class AppWorkerFactory @Inject constructor(
-  private val worker0: Provider<BackupExportScheduleWorker.Factory>,
-  private val worker1: Provider<ShowsMoviesSyncWorker.Factory>,
-  private val worker2: Provider<TraktSyncWorker.Factory>,
-  private val worker3: Provider<QuickSyncWorker.Factory>,
+  private val worker0: () -> BackupExportScheduleWorker.Factory,
+  private val worker1: () -> ShowsMoviesSyncWorker.Factory,
+  private val worker2: () -> TraktSyncWorker.Factory,
+  private val worker3: () -> QuickSyncWorker.Factory,
 ) : WorkerFactory() {
 
   override fun createWorker(
@@ -24,10 +23,10 @@ class AppWorkerFactory @Inject constructor(
     workerParameters: WorkerParameters,
   ): ListenableWorker? =
     when (workerClassName) {
-      BackupExportScheduleWorker::class.java.name -> worker0.get().create(appContext, workerParameters)
-      ShowsMoviesSyncWorker::class.java.name -> worker1.get().create(appContext, workerParameters)
-      TraktSyncWorker::class.java.name -> worker2.get().create(appContext, workerParameters)
-      QuickSyncWorker::class.java.name -> worker3.get().create(appContext, workerParameters)
+      BackupExportScheduleWorker::class.java.name -> worker0().create(appContext, workerParameters)
+      ShowsMoviesSyncWorker::class.java.name -> worker1().create(appContext, workerParameters)
+      TraktSyncWorker::class.java.name -> worker2().create(appContext, workerParameters)
+      QuickSyncWorker::class.java.name -> worker3().create(appContext, workerParameters)
       else -> null
     }
 }

@@ -38,7 +38,7 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import kotlin.time.Duration.Companion.days
 
 @SuppressLint("MissingPermission")

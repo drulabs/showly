@@ -4,11 +4,6 @@ plugins {
   alias(libs.plugins.metro)
 }
 
-metro {
-  // Shared ApplicationContext meta-annotation remains javax until Phase 10.
-  interop { includeJavax() }
-}
-
 android {
   compileOptions {
     isCoreLibraryDesugaringEnabled = true
