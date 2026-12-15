@@ -15,17 +15,18 @@ import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_base.utilities.extensions.withApiAtLeast
 import com.michaldrabik.ui_settings.helpers.AppLanguage
 import com.michaldrabik.common.di.ApplicationContext
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import timber.log.Timber
 import java.util.Locale
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MainInitialsCase @Inject constructor(
-  @ApplicationContext private val context: Context,
+  @param:ApplicationContext private val context: Context,
   private val settingsRepository: SettingsRepository,
-  @Named("miscPreferences") private var miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private var miscPreferences: SharedPreferences,
 ) {
 
   suspend fun setInitialRun(value: Boolean) {

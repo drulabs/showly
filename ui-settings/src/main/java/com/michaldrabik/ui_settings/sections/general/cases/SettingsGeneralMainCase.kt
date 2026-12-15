@@ -16,11 +16,12 @@ import com.michaldrabik.ui_model.ProgressDateSelectionType
 import com.michaldrabik.ui_model.ProgressNextEpisodeType
 import com.michaldrabik.ui_model.Settings
 import com.michaldrabik.ui_settings.helpers.AppLanguage
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class SettingsGeneralMainCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val settingsRepository: SettingsRepository,

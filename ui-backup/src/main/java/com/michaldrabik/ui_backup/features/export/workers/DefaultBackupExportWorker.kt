@@ -8,10 +8,11 @@ import com.michaldrabik.ui_backup.features.export.runners.BackupExportListsRunne
 import com.michaldrabik.ui_backup.features.export.runners.BackupExportMoviesRunner
 import com.michaldrabik.ui_backup.features.export.runners.BackupExportShowsRunner
 import com.michaldrabik.ui_backup.model.BackupScheme
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class DefaultBackupExportWorker @Inject constructor(
   private val exportShowsRunner: BackupExportShowsRunner,
   private val exportMoviesRunner: BackupExportMoviesRunner,

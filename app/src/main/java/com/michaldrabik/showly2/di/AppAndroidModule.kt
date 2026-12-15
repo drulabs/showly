@@ -2,12 +2,12 @@ package com.michaldrabik.showly2.di
 
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
 import dev.zacsweers.metro.MembersInjector
-import dagger.Module
-import dagger.Provides
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 object AppAndroidModule {
 
   @Provides

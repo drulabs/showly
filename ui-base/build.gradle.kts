@@ -2,13 +2,13 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.kotlin.parcelize)
   alias(libs.plugins.metro)
 }
 
+// Shared javax preference/registry contracts remain until Phase 10.
 metro {
-  interop { includeDagger() }
+  interop { includeJavax() }
 }
 
 android {
@@ -78,8 +78,7 @@ dependencies {
 
   api(libs.glide)
 
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
+  implementation(libs.javax.inject)
 
 
   coreLibraryDesugaring(libs.android.desugar)

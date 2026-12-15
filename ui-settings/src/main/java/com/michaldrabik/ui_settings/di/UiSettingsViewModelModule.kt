@@ -1,88 +1,66 @@
 package com.michaldrabik.ui_settings.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiSettingsViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.SettingsViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_settings.SettingsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.SettingsViewModel.bind0: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.backup.SettingsBackupViewModel::class)
-  internal abstract fun bind1(
-    viewModel: com.michaldrabik.ui_settings.sections.backup.SettingsBackupViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.backup.SettingsBackupViewModel.bind1: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.general.SettingsGeneralViewModel::class)
-  internal abstract fun bind2(
-    viewModel: com.michaldrabik.ui_settings.sections.general.SettingsGeneralViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.general.SettingsGeneralViewModel.bind2: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.misc.SettingsMiscViewModel::class)
-  internal abstract fun bind3(
-    viewModel: com.michaldrabik.ui_settings.sections.misc.SettingsMiscViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.misc.SettingsMiscViewModel.bind3: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.notifications.SettingsNotificationsViewModel::class)
-  internal abstract fun bind4(
-    viewModel: com.michaldrabik.ui_settings.sections.notifications.SettingsNotificationsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.notifications.SettingsNotificationsViewModel.bind4: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.spoilers.SettingsSpoilersViewModel::class)
-  internal abstract fun bind5(
-    viewModel: com.michaldrabik.ui_settings.sections.spoilers.SettingsSpoilersViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.spoilers.SettingsSpoilersViewModel.bind5: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.spoilers.episodes.SpoilersEpisodesViewModel::class)
-  internal abstract fun bind6(
-    viewModel: com.michaldrabik.ui_settings.sections.spoilers.episodes.SpoilersEpisodesViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.spoilers.episodes.SpoilersEpisodesViewModel.bind6: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.spoilers.movies.SpoilersMoviesViewModel::class)
-  internal abstract fun bind7(
-    viewModel: com.michaldrabik.ui_settings.sections.spoilers.movies.SpoilersMoviesViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.spoilers.movies.SpoilersMoviesViewModel.bind7: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.spoilers.shows.SpoilersShowsViewModel::class)
-  internal abstract fun bind8(
-    viewModel: com.michaldrabik.ui_settings.sections.spoilers.shows.SpoilersShowsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.spoilers.shows.SpoilersShowsViewModel.bind8: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.trakt.SettingsTraktViewModel::class)
-  internal abstract fun bind9(
-    viewModel: com.michaldrabik.ui_settings.sections.trakt.SettingsTraktViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.trakt.SettingsTraktViewModel.bind9: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_settings.sections.widgets.SettingsWidgetsViewModel::class)
-  internal abstract fun bind10(
-    viewModel: com.michaldrabik.ui_settings.sections.widgets.SettingsWidgetsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_settings.sections.widgets.SettingsWidgetsViewModel.bind10: ViewModel
 }

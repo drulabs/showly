@@ -7,7 +7,6 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
-  alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.metro)
 }
 
@@ -143,8 +142,7 @@ dependencies {
   implementation(project(":ui-premium"))
   implementation(project(":ui-widgets"))
 
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
+  implementation(libs.javax.inject)
 
   testImplementation(libs.bundles.testing)
   androidTestImplementation(libs.android.test.runner)

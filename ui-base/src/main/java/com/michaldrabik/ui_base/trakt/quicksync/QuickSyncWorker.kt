@@ -34,8 +34,8 @@ import com.michaldrabik.ui_base.trakt.quicksync.runners.QuickSyncRunner
 import com.michaldrabik.ui_base.trakt.receivers.ListLimitNotificationReceiver
 import com.michaldrabik.ui_base.trakt.receivers.ListLimitNotificationReceiver.Key.CUSTOM_LIST_NOTIFICATION_SNOOZED_AT
 import com.michaldrabik.ui_base.utilities.extensions.notificationManager
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Named
@@ -49,10 +49,10 @@ class QuickSyncWorker @AssistedInject constructor(
   private val quickSyncListsRunner: QuickSyncListsRunner,
   private val userManager: UserTraktManager,
   private val eventsManager: EventsManager,
-  @Named("syncPreferences") private val syncPreferences: SharedPreferences,
+  @param:Named("syncPreferences") private val syncPreferences: SharedPreferences,
 ) : TraktNotificationWorker(context, workerParams) {
 
-  @dagger.assisted.AssistedFactory
+  @dev.zacsweers.metro.AssistedFactory
   interface Factory {
     fun create(context: Context, workerParams: WorkerParameters): QuickSyncWorker
   }

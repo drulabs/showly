@@ -30,7 +30,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class BackupImportShowsRunner @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

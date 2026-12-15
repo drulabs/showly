@@ -65,3 +65,9 @@ Phase 6 rows ui-discover-movies/ui-search/ui-my-shows/ui-my-movies/ui-lists are 
 ui-progress/ui-progress-movies/ui-statistics/ui-statistics-movies Phase 7 native conversion implemented and automated verification passed. Existing Metro retained in progress modules; pinned alias added to both statistics modules; Dagger/compiler/local KSP removed in all four. No Phase 8 workers/application/backup/settings, Phase 9 widget declarations or Phase 10 shared registry/meta-annotation cleanup performed.
 
 [Target reconciliation](../phase-7/evidence/target-reconciliation.md), [report](../phase-7/report.md), [verification](../phase-7/automated-verification.md), [completed manual checklist](../phase-7/manual-validation.md). Clean/full gates, 26 device tests, scoped audits and installed Progress/Calendar/Statistics smoke passed. All seven manual routes passed, user-reported; Phase 7 explicitly accepted (PLAN A07/P7); Phase 8 not authorized. Historical findings/deferrals and verification limits preserved.
+
+## Phase 8 checkpoint — accepted
+
+Phase 8 app consumers/three ui-base workers/ui-backup/ui-settings/ui-trakt-sync/ui-premium implemented native and verified. Six local Dagger processors/declarations removed after audit. App interop remains for Phase 9 widget declarations and Phase 10 final cleanup. No Phase 9 widget conversion or Phase 10 registry/meta-annotation API work performed.
+
+[Original reconciliation](../phase-8/evidence/target-reconciliation.md), [report](../phase-8/report.md), [verification](../phase-8/automated-verification.md), [completed checklist](../phase-8/manual-validation.md). Clean/full gates, 29 device tests, scoped audits and installed settings/premium/backup cancellation smoke passed. All eight manual routes complete, user-reported; Phase 8 explicitly accepted (PLAN A08/P8); Phase 9 not authorized. Historical findings/deferrals and limits retained.

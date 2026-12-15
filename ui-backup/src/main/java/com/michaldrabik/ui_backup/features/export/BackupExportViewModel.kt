@@ -22,11 +22,11 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
 
 class BackupExportViewModel @Inject constructor(
-  @Named("miscPreferences") private var miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private var miscPreferences: SharedPreferences,
   private val createBackupJsonUseCase: CreateBackupJsonUseCase,
   private val createBackupSchemeFromJsonUseCase: CreateBackupSchemeFromJsonUseCase,
   private val workManager: WorkManager,

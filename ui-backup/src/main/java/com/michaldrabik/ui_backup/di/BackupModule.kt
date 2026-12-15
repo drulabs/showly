@@ -1,6 +1,6 @@
 package com.michaldrabik.ui_backup.di
 
-import dagger.Module
+import dev.zacsweers.metro.BindingContainer
 
-@Module(includes = [BackupBindingModule::class])
+@BindingContainer(includes = [BackupBindingModule::class])
 object BackupModule

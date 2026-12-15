@@ -39,11 +39,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Named
 
 class TraktSyncViewModel @Inject constructor(
-  @Named("miscPreferences") private var miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private var miscPreferences: SharedPreferences,
   private val userManager: UserTraktManager,
   private val workManager: WorkManager,
   private val settingsRepository: SettingsRepository,

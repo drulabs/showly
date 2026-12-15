@@ -1,0 +1,32 @@
+com.michaldrabik.showly2.di.Phase8ConsumersGraphTest:.
+Error in allFourNativeWorkersPreserveFreshInputsAlsoBeforeApplicationOnCreate(com.michaldrabik.showly2.di.Phase8ConsumersGraphTest):
+java.lang.AssertionError: expected same:<com.michaldrabik.showly2.App@30c029c> was not:<com.michaldrabik.showly2.App@590d4a5>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at org.junit.Assert.assertSame(Assert.java:783)
+	at com.michaldrabik.showly2.di.Phase8ConsumersGraphTest.allFourNativeWorkersPreserveFreshInputsAlsoBeforeApplicationOnCreate(Phase8ConsumersGraphTest.kt:61)
+.
+com.michaldrabik.showly2.di.Phase7ProgressGraphTest:...
+com.michaldrabik.showly2.di.Phase6BrowsingGraphTest:...
+com.michaldrabik.showly2.di.Phase5DetailsGraphTest:...
+com.michaldrabik.showly2.di.Phase4MixedGraphTest:..
+com.michaldrabik.showly2.di.Phase3CoreGraphTest:..
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 9.548
+There was 1 failure:
+1) allFourNativeWorkersPreserveFreshInputsAlsoBeforeApplicationOnCreate(com.michaldrabik.showly2.di.Phase8ConsumersGraphTest)
+java.lang.AssertionError: expected same:<com.michaldrabik.showly2.App@30c029c> was not:<com.michaldrabik.showly2.App@590d4a5>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotSame(Assert.java:829)
+	at org.junit.Assert.assertSame(Assert.java:772)
+	at org.junit.Assert.assertSame(Assert.java:783)
+	at com.michaldrabik.showly2.di.Phase8ConsumersGraphTest.allFourNativeWorkersPreserveFreshInputsAlsoBeforeApplicationOnCreate(Phase8ConsumersGraphTest.kt:61)
+
+FAILURES!!!
+Tests run: 29,  Failures: 1

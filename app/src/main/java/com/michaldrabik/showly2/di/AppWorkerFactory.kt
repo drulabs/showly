@@ -8,7 +8,7 @@ import com.michaldrabik.ui_backup.features.export.workers.BackupExportScheduleWo
 import com.michaldrabik.ui_base.sync.ShowsMoviesSyncWorker
 import com.michaldrabik.ui_base.trakt.TraktSyncWorker
 import com.michaldrabik.ui_base.trakt.quicksync.QuickSyncWorker
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import javax.inject.Provider
 
 class AppWorkerFactory @Inject constructor(
