@@ -4,7 +4,7 @@ import android.content.Intent
 import android.widget.RemoteViewsService
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_progress.progress.cases.ProgressItemsCase
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ProgressWidgetService : RemoteViewsService() {
 

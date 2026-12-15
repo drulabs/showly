@@ -6,7 +6,7 @@ import android.content.Context
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.Settings
 import kotlinx.coroutines.runBlocking
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 @dev.zacsweers.metro.HasMemberInjections
 abstract class BaseWidgetProvider : AppWidgetProvider() {

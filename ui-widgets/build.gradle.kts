@@ -2,12 +2,6 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.metro)
-  alias(libs.plugins.devtools.ksp)
-}
-
-// Metadata for the Phase 2 native root; legacy declarations/processors remain until their own phases.
-metro {
-  interop { includeDagger() }
 }
 
 android {
@@ -48,9 +42,6 @@ dependencies {
   implementation(project(":ui-episodes"))
   implementation(project(":ui-progress"))
   implementation(project(":ui-progress-movies"))
-
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   coreLibraryDesugaring(libs.android.desugar)
 }
