@@ -6,10 +6,11 @@ import com.michaldrabik.ui_model.CalendarMode
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.calendar.recycler.CalendarListItem
 import java.time.temporal.ChronoUnit.DAYS
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarRecentsGrouper @Inject constructor() : CalendarGrouper {
 
   override fun groupByTime(items: List<CalendarListItem.Episode>): List<CalendarListItem> {

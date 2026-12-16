@@ -4,14 +4,15 @@ import android.content.SharedPreferences
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.Show
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class PinnedItemsRepository @Inject constructor(
-  @Named("watchlistPreferences") private val sharedPreferences: SharedPreferences,
-  @Named("progressMoviesPreferences") private val sharedPreferencesMovies: SharedPreferences,
+  @param:Named("watchlistPreferences") private val sharedPreferences: SharedPreferences,
+  @param:Named("progressMoviesPreferences") private val sharedPreferencesMovies: SharedPreferences,
 ) {
 
   fun addPinnedItem(show: Show) = addShowPinnedItem(IdTrakt(show.traktId))

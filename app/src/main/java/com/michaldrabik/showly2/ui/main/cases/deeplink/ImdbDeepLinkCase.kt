@@ -8,7 +8,7 @@ import com.michaldrabik.repository.movies.MovieDetailsRepository
 import com.michaldrabik.repository.shows.ShowDetailsRepository
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkBundle
 import com.michaldrabik.ui_model.IdImdb
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ImdbDeepLinkCase @Inject constructor(
   private val traktRemoteSource: TraktRemoteDataSource,

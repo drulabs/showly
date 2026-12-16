@@ -1,6 +1,6 @@
 # Multiline Fragment member injection regression — 2026-12-13
 
-Status: implementation corrected; automated verification passed; manual acceptance pending.
+Status: completed and manually accepted by the user on 2026-12-13; automated verification passed.
 
 ## Starting point and confirmed cause
 
@@ -92,14 +92,18 @@ Source checks found all four multiline member-injection targets registered with 
 
 No large logs are copied into the repository.
 
-## Focused manual validation — pending user results
+## Focused manual validation — accepted 2026-12-13
+
+User follow-up acceptance — 2026-12-13: the user reports the app is working and explicitly marks the four-Fragment injection correction and deferred widget validation complete. Current disposition, corrected during Metro plan revision 2 review: the intermittent Search-widget/query crash is unresolved, currently not reproducible, with further investigation deferred. This supersedes the earlier administrative closure; baseline acceptance does not establish a verified cause or fix. StrictMode disk/TLS violations are pre-existing and remain out of scope; no changes are requested.
+
+Results below record the user's overall acceptance; no additional automated checks were run for this documentation update.
 
 | ID | Route / action | Expected result | User result |
 | --- | --- | --- | --- |
-| N01 | Discover → Shows → network filters; inspect icons; select/apply, reopen, then clear | Icons/chips render without the lateinit crash; selected/cleared filters behave normally | Pending |
-| N02 | Collection → Shows → network filters in the collection tabs you normally use; inspect icons and apply/clear | Same correct icon/filter behavior; no missing-injection exception | Pending |
-| N03 | Settings → Backup → Export and Import screens; open/cancel the usual file pickers if desired | Normal screen/navigation behavior; no missing injected utility errors. Do not import over existing data solely for this check | Pending |
+| N01 | Discover → Shows → network filters; inspect icons; select/apply, reopen, then clear | Icons/chips render without the lateinit crash; selected/cleared filters behave normally | Accepted by user, 2026-12-13 |
+| N02 | Collection → Shows → network filters in the collection tabs you normally use; inspect icons and apply/clear | Same correct icon/filter behavior; no missing-injection exception | Accepted by user, 2026-12-13 |
+| N03 | Settings → Backup → Export and Import screens; open/cancel the usual file pickers if desired | Normal screen/navigation behavior; no missing injected utility errors. Do not import over existing data solely for this check | Accepted by user, 2026-12-13 |
 
 Opening backup screens and cancelling pickers does not establish full export/import behavior. Actual backup/restore remains unverified unless separately exercised with the user's normal data/workflow.
 
-The intermittent Search-widget/query crash remains unresolved and is not attributed to this network-sheet exception without a matching stack trace. Pre-existing disk/TLS StrictMode warnings are outside this fix. No preload architecture, performance optimization, Metro migration or skill modification is included. Stop for manual review after automated verification.
+The intermittent Search-widget/query crash is unresolved and currently not reproducible; further investigation is deferred under the user's latest instruction. The earlier administrative closure is superseded. Its root cause remains unconfirmed; baseline acceptance and the network-sheet correction do not establish that this separate crash was resolved. Record the route/stack/snapshot if it recurs and obtain separate investigation authorization. Pre-existing disk/TLS StrictMode violations remain out of scope and will not be changed. No preload architecture, performance optimization, Metro migration or skill modification is included.

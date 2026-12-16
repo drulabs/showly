@@ -4,12 +4,13 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.TranslationsRepository
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_movie.sections.collections.details.recycler.MovieDetailsCollectionItem
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MovieDetailsCollectionTranslationsCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val translationsRepository: TranslationsRepository,

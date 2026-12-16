@@ -5,10 +5,11 @@ import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.MyShowsSection.ALL
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
-import com.michaldrabik.common.di.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MyShowsSortingCase @Inject constructor(
   private val settingsRepository: SettingsRepository,
 ) {

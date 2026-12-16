@@ -4,7 +4,7 @@ import com.michaldrabik.common.extensions.toZonedDateTime
 import com.michaldrabik.data_local.database.model.Episode
 import com.michaldrabik.data_local.database.model.Season
 import com.michaldrabik.ui_model.Show
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class WatchlistAppender @Inject constructor() {
 

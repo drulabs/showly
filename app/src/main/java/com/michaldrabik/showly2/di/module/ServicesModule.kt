@@ -2,17 +2,18 @@ package com.michaldrabik.showly2.di.module
 
 import android.content.Context
 import android.net.ConnectivityManager
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import com.michaldrabik.common.di.ApplicationContext
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 class ServicesModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesConnectivityManager(
     @ApplicationContext context: Context,
-  ) = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+  ): ConnectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 }

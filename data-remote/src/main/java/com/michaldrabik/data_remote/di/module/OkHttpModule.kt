@@ -7,26 +7,27 @@ import com.michaldrabik.data_remote.trakt.interceptors.TraktAuthorizationInterce
 import com.michaldrabik.data_remote.trakt.interceptors.TraktHeadersInterceptor
 import com.michaldrabik.data_remote.trakt.interceptors.TraktRefreshTokenInterceptor
 import com.michaldrabik.data_remote.trakt.interceptors.TraktRetryInterceptor
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import java.time.Duration
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 object OkHttpModule {
 
   private val TIMEOUT_DURATION = Duration.ofSeconds(60)
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("okHttpBase")
   fun providesBaseOkHttp(): OkHttpClient = createBaseOkHttpClient().build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("okHttpTrakt")
   fun providesTraktOkHttp(
     httpLoggingInterceptor: HttpLoggingInterceptor,
@@ -40,7 +41,7 @@ object OkHttpModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("okHttpAuthorizedTrakt")
   fun providesAuthorizedTraktOkHttp(
     httpLoggingInterceptor: HttpLoggingInterceptor,
@@ -60,26 +61,26 @@ object OkHttpModule {
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("okHttpTmdb")
   fun providesTmdbOkHttp(
     httpLoggingInterceptor: HttpLoggingInterceptor,
     tmdbInterceptor: TmdbInterceptor,
-  ) = createBaseOkHttpClient()
+  ): OkHttpClient = createBaseOkHttpClient()
     .addInterceptor(tmdbInterceptor)
     .addInterceptor(httpLoggingInterceptor)
     .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   @Named("okHttpAws")
-  fun providesAwsOkHttp(httpLoggingInterceptor: HttpLoggingInterceptor) =
+  fun providesAwsOkHttp(httpLoggingInterceptor: HttpLoggingInterceptor): OkHttpClient =
     createBaseOkHttpClient()
       .addInterceptor(httpLoggingInterceptor)
       .build()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesHttpLoggingInterceptor(): HttpLoggingInterceptor =
     HttpLoggingInterceptor().apply {
       level = when {

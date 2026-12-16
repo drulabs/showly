@@ -1,7 +1,7 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
+  alias(libs.plugins.metro)
 }
 
 android {
@@ -38,8 +38,6 @@ dependencies {
   api(libs.coroutines)
   implementation(libs.retrofit)
 
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   implementation(libs.coroutinesTest)
   coreLibraryDesugaring(libs.android.desugar)

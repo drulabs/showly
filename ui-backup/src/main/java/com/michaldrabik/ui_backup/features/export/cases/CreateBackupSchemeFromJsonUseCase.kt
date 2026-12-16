@@ -4,7 +4,7 @@ import com.michaldrabik.ui_backup.model.BackupScheme
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 /**
  * Creates a [BackupScheme] from a JSON string.

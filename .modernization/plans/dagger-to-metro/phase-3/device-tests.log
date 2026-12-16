@@ -1,0 +1,16 @@
+Device: emulator-5554 / Pixel_10a Android 17; Phase 3 application delta over 9adfc82f2505e0248d1faae91f16f352b608e499.
+Runner: com.michaldrabik.showly2.debugoss.test/androidx.test.runner.AndroidJUnitRunner
+Selection: Phase3CoreGraphTest, CommonGraphPilotTest, Phase2RegistryTest, FragmentMembersInjectionTest, GraphViewModelFactoryTest, AppGraphTest.
+
+com.michaldrabik.showly2.di.Phase3CoreGraphTest:..
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 2.237
+OK (15 tests)
+shell-249 exit 0.
+
+Original thirteen checks unchanged. Two new assertions exercise production native core sharing/unscoped mapper instances and named preference identity through a still-legacy worker. Construction only: no worker enqueue/doWork, account changes or data clearing. Hook test is not a launcher/service journey. Manual acceptance remains pending.

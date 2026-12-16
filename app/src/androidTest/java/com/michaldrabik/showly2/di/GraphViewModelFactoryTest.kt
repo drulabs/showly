@@ -23,7 +23,6 @@ import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import javax.inject.Provider
 
 class GraphViewModelFactoryTest {
 
@@ -32,7 +31,7 @@ class GraphViewModelFactoryTest {
     var childCount = 0
     val factory = GraphViewModelFactory { handle ->
       childCount++
-      mapOf(TestViewModel::class.java to Provider<ViewModel> { TestViewModel(handle) })
+      mapOf(TestViewModel::class to { TestViewModel(handle) })
     }
     val owner = Owner()
     val otherOwner = Owner()
@@ -56,7 +55,7 @@ class GraphViewModelFactoryTest {
   @Test
   fun originalArgumentsAndSavedStateSurviveOwnerRecreation() = onMain {
     val factory = GraphViewModelFactory { handle ->
-      mapOf(TestViewModel::class.java to Provider<ViewModel> { TestViewModel(handle) })
+      mapOf(TestViewModel::class to { TestViewModel(handle) })
     }
     val original = Owner(arguments = Bundle().apply { putString("item", "show-42") })
     val saved = Bundle()

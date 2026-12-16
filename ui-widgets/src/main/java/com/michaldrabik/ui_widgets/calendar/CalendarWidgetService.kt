@@ -6,7 +6,7 @@ import android.widget.RemoteViewsService
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarFutureCase
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarRecentsCase
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class CalendarWidgetService : RemoteViewsService() {
 

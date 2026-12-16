@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class CommentsViewModel @Inject constructor(
   savedStateHandle: SavedStateHandle,

@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MovieDetailsCollectionViewModel @Inject constructor(
   private val collectionDetailsCase: MovieDetailsCollectionDetailsCase,

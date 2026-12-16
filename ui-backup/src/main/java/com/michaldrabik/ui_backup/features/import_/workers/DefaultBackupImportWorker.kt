@@ -6,10 +6,11 @@ import com.michaldrabik.ui_backup.features.import_.runners.BackupImportMoviesRun
 import com.michaldrabik.ui_backup.features.import_.runners.BackupImportShowsRunner
 import com.michaldrabik.ui_backup.model.BackupScheme
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class DefaultBackupImportWorker @Inject constructor(
   private val importShowsRunner: BackupImportShowsRunner,
   private val importMoviesRunner: BackupImportMoviesRunner,

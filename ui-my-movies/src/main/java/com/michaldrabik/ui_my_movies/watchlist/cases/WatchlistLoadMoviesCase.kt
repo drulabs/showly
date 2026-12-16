@@ -16,15 +16,16 @@ import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_my_movies.common.helpers.CollectionItemFilter
 import com.michaldrabik.ui_my_movies.common.helpers.CollectionItemSorter
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class WatchlistLoadMoviesCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val ratingsCase: WatchlistRatingsCase,

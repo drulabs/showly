@@ -22,11 +22,12 @@ import com.michaldrabik.ui_model.ProgressType
 import com.michaldrabik.ui_model.Settings
 import kotlinx.coroutines.withContext
 import java.util.UUID
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsRepository @Inject constructor(
   val sorting: SettingsSortRepository,
   val filters: SettingsFiltersRepository,
@@ -38,7 +39,7 @@ class SettingsRepository @Inject constructor(
   private val localSource: LocalDataSource,
   private val transactions: TransactionsProvider,
   private val mappers: Mappers,
-  @Named("miscPreferences") private var preferences: SharedPreferences,
+  @param:Named("miscPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

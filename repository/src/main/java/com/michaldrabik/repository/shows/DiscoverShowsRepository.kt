@@ -19,7 +19,7 @@ import com.michaldrabik.ui_model.Network
 import com.michaldrabik.ui_model.Show
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class DiscoverShowsRepository @Inject constructor(
   private val remoteSource: RemoteDataSource,

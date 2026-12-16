@@ -2,17 +2,18 @@ package com.michaldrabik.showly2.di.module
 
 import android.content.Context
 import androidx.work.WorkManager
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import com.michaldrabik.common.di.ApplicationContext
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 class WorkModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesWorkManager(
     @ApplicationContext context: Context,
-  ) = WorkManager.getInstance(context)
+  ): WorkManager = WorkManager.getInstance(context)
 }

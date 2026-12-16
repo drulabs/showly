@@ -17,7 +17,7 @@ import com.michaldrabik.ui_backup.model.BackupShows
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class BackupExportShowsRunner @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

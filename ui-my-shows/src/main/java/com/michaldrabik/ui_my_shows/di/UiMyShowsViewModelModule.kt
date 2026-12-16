@@ -1,60 +1,46 @@
 package com.michaldrabik.ui_my_shows.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiMyShowsViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.common.filters.genre.CollectionFiltersGenreViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_my_shows.common.filters.genre.CollectionFiltersGenreViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.common.filters.genre.CollectionFiltersGenreViewModel.bind0: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkViewModel::class)
-  internal abstract fun bind1(
-    viewModel: com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.common.filters.network.CollectionFiltersNetworkViewModel.bind1: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.hidden.HiddenViewModel::class)
-  internal abstract fun bind2(
-    viewModel: com.michaldrabik.ui_my_shows.hidden.HiddenViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.hidden.HiddenViewModel.bind2: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.main.FollowedShowsViewModel::class)
-  internal abstract fun bind3(
-    viewModel: com.michaldrabik.ui_my_shows.main.FollowedShowsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.main.FollowedShowsViewModel.bind3: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.myshows.MyShowsViewModel::class)
-  internal abstract fun bind4(
-    viewModel: com.michaldrabik.ui_my_shows.myshows.MyShowsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.myshows.MyShowsViewModel.bind4: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.myshows.filters.MyShowsFiltersViewModel::class)
-  internal abstract fun bind5(
-    viewModel: com.michaldrabik.ui_my_shows.myshows.filters.MyShowsFiltersViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.myshows.filters.MyShowsFiltersViewModel.bind5: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_my_shows.watchlist.WatchlistViewModel::class)
-  internal abstract fun bind6(
-    viewModel: com.michaldrabik.ui_my_shows.watchlist.WatchlistViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_my_shows.watchlist.WatchlistViewModel.bind6: ViewModel
 }

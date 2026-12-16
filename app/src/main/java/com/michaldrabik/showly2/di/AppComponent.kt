@@ -4,18 +4,17 @@ import android.content.Context
 import com.michaldrabik.common.di.ApplicationContext
 import com.michaldrabik.showly2.App
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
-import dagger.BindsInstance
-import dagger.Component
-import javax.inject.Provider
-import javax.inject.Singleton
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
+import kotlin.reflect.KClass
 
-@Singleton
-@Component(
-  modules = [
+@DependencyGraph(
+  scope = com.michaldrabik.common.di.AppScope::class,
+  bindingContainers = [
+    com.michaldrabik.common.di.CommonModule::class,
     com.michaldrabik.showly2.di.module.PreferencesModule::class,
     com.michaldrabik.showly2.di.module.ServicesModule::class,
     com.michaldrabik.showly2.di.module.WorkModule::class,
-    com.michaldrabik.common.di.CommonModule::class,
     com.michaldrabik.data_local.di.LocalDataModule::class,
     com.michaldrabik.data_local.di.SourcesModule::class,
     com.michaldrabik.data_local.di.StorageModule::class,
@@ -52,10 +51,12 @@ interface AppComponent {
 
   fun viewModelComponentFactory(): ViewModelComponent.Factory
 
-  fun androidInjectors(): Map<Class<*>, @JvmSuppressWildcards Provider<AndroidMembersInjector>>
+  fun androidInjectors(): Map<KClass<*>, () -> AndroidMembersInjector>
 
-  @Component.Factory
+  @DependencyGraph.Factory
   interface Factory {
-    fun create(@BindsInstance @ApplicationContext context: Context): AppComponent
+    fun create(
+      @Provides @ApplicationContext context: Context,
+    ): AppComponent
   }
 }

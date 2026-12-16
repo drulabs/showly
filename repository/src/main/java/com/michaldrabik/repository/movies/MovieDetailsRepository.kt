@@ -11,7 +11,7 @@ import com.michaldrabik.ui_model.IdSlug
 import com.michaldrabik.ui_model.IdTmdb
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Movie
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MovieDetailsRepository @Inject constructor(
   private val remoteSource: RemoteDataSource,

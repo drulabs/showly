@@ -13,7 +13,7 @@ import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class CollectionItemSorter @Inject constructor() {
 

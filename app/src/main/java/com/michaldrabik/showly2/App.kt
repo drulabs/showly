@@ -19,7 +19,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.ui_base.fcm.NotificationChannel as AppNotificationChannel
 
 class App :
@@ -30,7 +30,7 @@ class App :
   com.michaldrabik.ui_base.di.AndroidGraphOwner {
 
   internal val appComponent: com.michaldrabik.showly2.di.AppComponent by lazy {
-    com.michaldrabik.showly2.di.DaggerAppComponent.factory().create(this)
+    dev.zacsweers.metro.createGraphFactory<com.michaldrabik.showly2.di.AppComponent.Factory>().create(this)
   }
 
   override val viewModelFactory by lazy {
@@ -40,10 +40,10 @@ class App :
   }
 
   override fun injectAndroid(target: Any) {
-    val injector = checkNotNull(appComponent.androidInjectors()[target.javaClass]) {
+    val injector = checkNotNull(appComponent.androidInjectors()[target::class]) {
       "No Android injector for ${target.javaClass.name}"
     }
-    injector.get().inject(target)
+    injector().inject(target)
   }
 
   override val appScope = MainScope()

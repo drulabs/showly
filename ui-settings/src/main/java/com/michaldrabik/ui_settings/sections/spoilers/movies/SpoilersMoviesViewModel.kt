@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SpoilersMoviesViewModel @Inject constructor(
   private val settingsRepository: SettingsSpoilersRepository,

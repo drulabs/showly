@@ -1,39 +1,31 @@
 package com.michaldrabik.ui_discover.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiDiscoverViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_discover.DiscoverViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_discover.DiscoverViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_discover.DiscoverViewModel.bind0: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_discover.filters.feed.DiscoverFiltersFeedViewModel::class)
-  internal abstract fun bind1(
-    viewModel: com.michaldrabik.ui_discover.filters.feed.DiscoverFiltersFeedViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_discover.filters.feed.DiscoverFiltersFeedViewModel.bind1: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_discover.filters.genres.DiscoverFiltersGenresViewModel::class)
-  internal abstract fun bind2(
-    viewModel: com.michaldrabik.ui_discover.filters.genres.DiscoverFiltersGenresViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_discover.filters.genres.DiscoverFiltersGenresViewModel.bind2: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksViewModel::class)
-  internal abstract fun bind3(
-    viewModel: com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksViewModel.bind3: ViewModel
 }

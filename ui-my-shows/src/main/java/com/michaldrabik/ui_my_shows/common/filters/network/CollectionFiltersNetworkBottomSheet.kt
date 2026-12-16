@@ -26,7 +26,7 @@ import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersOrigin
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.CloseFilters
 import com.michaldrabik.ui_my_shows.databinding.ViewFiltersNetworksBinding
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class CollectionFiltersNetworkBottomSheet : BaseBottomSheetFragment(R.layout.view_filters_networks) {
 

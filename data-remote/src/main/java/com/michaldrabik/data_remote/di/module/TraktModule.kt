@@ -16,18 +16,19 @@ import com.michaldrabik.data_remote.trakt.api.service.TraktShowsService
 import com.michaldrabik.data_remote.trakt.api.service.TraktSyncService
 import com.michaldrabik.data_remote.trakt.api.service.TraktUsersService
 import com.squareup.moshi.Moshi
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 object TraktModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesTraktApi(
     @Named("retrofitTrakt") retrofit: Retrofit,
   ): TraktRemoteDataSource =
@@ -41,7 +42,7 @@ object TraktModule {
     )
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesAuthorizedTraktApi(
     @Named("retrofitAuthorizedTrakt") retrofit: Retrofit,
   ): AuthorizedTraktRemoteDataSource =
@@ -52,7 +53,7 @@ object TraktModule {
     )
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providesTraktTokenProvider(
     @Named("networkPreferences") sharedPreferences: SharedPreferences,
     @Named("okHttpBase") okHttpClient: OkHttpClient,

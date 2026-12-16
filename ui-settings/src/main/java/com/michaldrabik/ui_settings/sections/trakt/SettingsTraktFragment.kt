@@ -31,7 +31,7 @@ import com.michaldrabik.ui_settings.databinding.FragmentSettingsTraktBinding
 import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.RequestNotificationsPermission
 import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.StartAuthorization
 import com.michaldrabik.ui_settings.sections.trakt.views.TraktNotificationsRationaleView
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SettingsTraktFragment :
   BaseFragment<SettingsTraktViewModel>(R.layout.fragment_settings_trakt),

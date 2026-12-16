@@ -21,10 +21,10 @@ import com.michaldrabik.ui_backup.features.export.cases.WriteBackupJsonToFileUse
 import com.michaldrabik.ui_backup.features.export.model.BackupExportSchedule
 import com.michaldrabik.ui_backup.features.export.workers.BackupExportScheduleWorker.Companion.MAX_BACKUPS
 import com.michaldrabik.ui_base.Logger
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 /**
  * Worker that creates a backup JSON file automatically on behalf of the user.
@@ -36,12 +36,12 @@ class BackupExportScheduleWorker @AssistedInject constructor(
   private val writeBackupJsonToFileUseCase: WriteBackupJsonToFileUseCase,
   private val readBackupJsonFromFileUseCase: ReadBackupJsonFromFileUseCase,
   private val createBackupSchemeFromJsonUseCase: CreateBackupSchemeFromJsonUseCase,
-  @Named("miscPreferences") private val miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private val miscPreferences: SharedPreferences,
 ) : CoroutineWorker(appContext, workerParams) {
 
-  @dagger.assisted.AssistedFactory
+  @dev.zacsweers.metro.AssistedFactory
   interface Factory {
-    fun create(context: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
+    fun create(appContext: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
   }
 
   companion object {

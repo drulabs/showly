@@ -6,7 +6,7 @@ import com.michaldrabik.data_local.database.model.ShowRatings
 import com.michaldrabik.data_remote.trakt.model.ExternalRatings
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Ratings
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class RatingsMapper @Inject constructor() {
 

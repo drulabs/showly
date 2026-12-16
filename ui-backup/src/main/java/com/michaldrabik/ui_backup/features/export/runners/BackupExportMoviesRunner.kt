@@ -12,7 +12,7 @@ import com.michaldrabik.ui_backup.model.BackupMovies
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class BackupExportMoviesRunner @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

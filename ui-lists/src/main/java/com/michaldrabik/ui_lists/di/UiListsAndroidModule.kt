@@ -1,13 +1,13 @@
 package com.michaldrabik.ui_lists.di
 
 import com.michaldrabik.ui_base.di.AndroidMembersInjector
-import dagger.MembersInjector
-import dagger.Module
-import dagger.Provides
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.MembersInjector
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 object UiListsAndroidModule {
 
   @Provides

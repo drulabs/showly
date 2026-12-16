@@ -10,7 +10,7 @@ import com.michaldrabik.showly2.utilities.deeplink.DeepLinkBundle
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkResolver.Companion.TMDB_TYPE_MOVIE
 import com.michaldrabik.showly2.utilities.deeplink.DeepLinkResolver.Companion.TMDB_TYPE_TV
 import com.michaldrabik.ui_model.IdTmdb
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class TmdbDeepLinkCase @Inject constructor(
   private val traktRemoteSource: TraktRemoteDataSource,

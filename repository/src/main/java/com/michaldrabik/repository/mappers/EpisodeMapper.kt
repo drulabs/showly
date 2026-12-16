@@ -9,7 +9,7 @@ import com.michaldrabik.ui_model.IdTvdb
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Season
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.Episode as EpisodeDb
 import com.michaldrabik.data_remote.trakt.model.Episode as EpisodeNetwork
 

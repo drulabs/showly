@@ -8,11 +8,12 @@ import com.michaldrabik.repository.shows.ShowStreamingsRepository
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_model.StreamingService
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class ShowDetailsStreamingCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val streamingsRepository: ShowStreamingsRepository,

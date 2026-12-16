@@ -29,10 +29,10 @@ Goal: evaluate the migration skill on a repository unseen by the skill and deter
 
 Goal: evaluate the migration skill on a repository unseen by the skill and determine whether it needs fine tuning.
 
-- [ ] Start from the validated pure Dagger version and record the skill version, starting commit, prompt, and expected scope.
-- [ ] Run the pure Dagger to Metro migration skill.
-- [ ] Validate the migration with build, relevant tests, and smoke checks of DI entry points and app flows.
-- [ ] Record failures, manual interventions, scope/lifecycle issues, and missing skill instructions.
+- [x] Start from the validated pure Dagger version and record the skill version, starting commit, prompt, and expected scope. See [PLAN B0 / approval ledger](plans/dagger-to-metro/PLAN.md).
+- [x] Run the pure Dagger to Metro migration skill. All ten phases accepted; completion recorded in PLAN A10 on 2026-12-15 IST.
+- [x] Validate the migration with build, relevant tests, and smoke checks of DI entry points and app flows. Final 32 device tests/full gate/removal audits and all nine manual routes passed; [overall final report and limits](plans/dagger-to-metro/final-report.md).
+- [x] Record failures, manual interventions, scope/lifecycle issues, and missing skill instructions. Phase evidence retains failures/recovery, approved amendment and unresolved follow-ups; skill assessment/fine tuning remains separate.
 - [ ] Preserve the validated Metro reference commit for Experiment 5.
 - [ ] Assess whether the skill is good enough or needs fine tuning; document specific improvements.
 - [ ] Apply any skill improvements and validate them separately, preserving the first unseen-repo attempt's results.

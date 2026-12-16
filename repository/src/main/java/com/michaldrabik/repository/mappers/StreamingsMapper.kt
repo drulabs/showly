@@ -12,7 +12,7 @@ import com.michaldrabik.ui_model.StreamingService.Option.BUY
 import com.michaldrabik.ui_model.StreamingService.Option.FLATRATE
 import com.michaldrabik.ui_model.StreamingService.Option.FREE
 import com.michaldrabik.ui_model.StreamingService.Option.RENT
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class StreamingsMapper @Inject constructor() {
 

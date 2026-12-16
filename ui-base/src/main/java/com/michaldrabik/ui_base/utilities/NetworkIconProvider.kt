@@ -3,10 +3,11 @@ package com.michaldrabik.ui_base.utilities
 import androidx.annotation.DrawableRes
 import com.michaldrabik.ui_base.R
 import com.michaldrabik.ui_model.Network
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class NetworkIconProvider @Inject constructor() {
 
   @DrawableRes

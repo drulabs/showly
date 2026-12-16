@@ -6,13 +6,14 @@ import com.michaldrabik.data_remote.trakt.model.SyncExportRequest
 import com.michaldrabik.repository.UserTraktManager
 import com.michaldrabik.ui_base.common.sheets.remove_trakt.RemoveTraktBottomSheet.Mode
 import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.common.di.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.delay
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 private const val TRAKT_DELAY = 1500L
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class RemoveTraktHiddenCase @Inject constructor(
   private val remoteSource: AuthorizedTraktRemoteDataSource,
   private val userManager: UserTraktManager,

@@ -33,7 +33,7 @@ import com.michaldrabik.ui_trakt_sync.TraktSyncUiEvent.RequestNotificationsPermi
 import com.michaldrabik.ui_trakt_sync.TraktSyncUiEvent.StartAuthorization
 import com.michaldrabik.ui_trakt_sync.databinding.FragmentTraktSyncBinding
 import com.michaldrabik.ui_trakt_sync.views.NotificationsRationaleView
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class TraktSyncFragment :
   BaseFragment<TraktSyncViewModel>(R.layout.fragment_trakt_sync),

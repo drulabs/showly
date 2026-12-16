@@ -26,7 +26,7 @@ import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.coroutines.cancellation.CancellationException
 
 class BackupImportFragment : BaseFragment<BackupImportViewModel>(R.layout.fragment_backup_import) {

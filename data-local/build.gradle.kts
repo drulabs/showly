@@ -1,6 +1,7 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.metro)
   alias(libs.plugins.devtools.ksp)
 }
 
@@ -41,9 +42,6 @@ dependencies {
   ksp(libs.android.room.compiler)
 
   implementation(libs.timber)
-
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   testImplementation(libs.junit)
   androidTestImplementation(libs.truth)

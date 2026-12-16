@@ -1,7 +1,7 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
+  alias(libs.plugins.metro)
 }
 
 android {
@@ -47,8 +47,6 @@ dependencies {
   implementation(project(":ui-navigation"))
   implementation(project(":repository"))
 
-  implementation(libs.dagger)
-  ksp(libs.dagger.compiler)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

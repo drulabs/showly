@@ -4,7 +4,7 @@ import com.michaldrabik.ui_backup.features.export.workers.BackupExportWorker
 import com.michaldrabik.ui_backup.model.BackupScheme
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 /**
  * Creates a JSON backup string.

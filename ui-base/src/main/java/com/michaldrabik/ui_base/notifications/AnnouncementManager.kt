@@ -19,10 +19,11 @@ import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class AnnouncementManager @Inject constructor(
   @ApplicationContext private val context: Context,
   private val mappers: Mappers,

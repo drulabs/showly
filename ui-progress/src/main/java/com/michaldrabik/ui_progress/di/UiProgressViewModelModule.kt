@@ -1,39 +1,31 @@
 package com.michaldrabik.ui_progress.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiProgressViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_progress.calendar.CalendarViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_progress.calendar.CalendarViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_progress.calendar.CalendarViewModel.bind0: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_progress.history.HistoryViewModel::class)
-  internal abstract fun bind1(
-    viewModel: com.michaldrabik.ui_progress.history.HistoryViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_progress.history.HistoryViewModel.bind1: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_progress.main.ProgressMainViewModel::class)
-  internal abstract fun bind2(
-    viewModel: com.michaldrabik.ui_progress.main.ProgressMainViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_progress.main.ProgressMainViewModel.bind2: ViewModel
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_progress.progress.ProgressViewModel::class)
-  internal abstract fun bind3(
-    viewModel: com.michaldrabik.ui_progress.progress.ProgressViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_progress.progress.ProgressViewModel.bind3: ViewModel
 }

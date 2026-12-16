@@ -13,10 +13,11 @@ import com.michaldrabik.ui_base.dates.DateFormatProvider
 import com.michaldrabik.ui_progress.calendar.helpers.WatchlistAppender
 import com.michaldrabik.ui_progress.calendar.helpers.filters.CalendarFutureFilter
 import com.michaldrabik.ui_progress.calendar.helpers.groupers.CalendarFutureGrouper
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarFutureCase @Inject constructor(
   dispatchers: CoroutineDispatchers,
   localSource: LocalDataSource,

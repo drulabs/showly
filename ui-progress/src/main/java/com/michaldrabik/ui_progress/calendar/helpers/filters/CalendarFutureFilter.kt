@@ -5,10 +5,11 @@ import com.michaldrabik.common.extensions.toLocalZone
 import com.michaldrabik.data_local.database.model.Episode
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit.DAYS
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarFutureFilter @Inject constructor() : CalendarFilter {
 
   override fun filter(

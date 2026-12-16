@@ -48,7 +48,7 @@ import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem.Type.RECENT_
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesLayoutManagerProvider
 import com.michaldrabik.ui_my_movies.mymovies.utilities.MyMoviesListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MyMoviesFragment :
   BaseFragment<MyMoviesViewModel>(R.layout.fragment_my_movies),

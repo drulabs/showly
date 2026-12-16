@@ -13,8 +13,8 @@ import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
 import com.michaldrabik.ui_base.sync.runners.MoviesSyncRunner
 import com.michaldrabik.ui_base.sync.runners.ShowsSyncRunner
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
@@ -29,7 +29,7 @@ class ShowsMoviesSyncWorker @AssistedInject constructor(
   private val dispatchers: CoroutineDispatchers,
 ) : CoroutineWorker(context, workerParams) {
 
-  @dagger.assisted.AssistedFactory
+  @dev.zacsweers.metro.AssistedFactory
   interface Factory {
     fun create(context: Context, workerParams: WorkerParameters): ShowsMoviesSyncWorker
   }

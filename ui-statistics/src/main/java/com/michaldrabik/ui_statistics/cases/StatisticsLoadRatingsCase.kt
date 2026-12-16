@@ -5,10 +5,11 @@ import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_statistics.views.ratings.recycler.StatisticsRatingItem
-import com.michaldrabik.common.di.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class StatisticsLoadRatingsCase @Inject constructor(
   private val showsRepository: ShowsRepository,
   private val ratingsRepository: RatingsRepository,

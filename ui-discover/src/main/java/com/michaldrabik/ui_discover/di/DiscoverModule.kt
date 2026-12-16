@@ -5,11 +5,11 @@ import com.michaldrabik.ui_base.utilities.extensions.isTablet
 import com.michaldrabik.ui_discover.helpers.itemtype.ImageTypeProvider
 import com.michaldrabik.ui_discover.helpers.itemtype.PhoneImageTypeProvider
 import com.michaldrabik.ui_discover.helpers.itemtype.TabletImageTypeProvider
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import com.michaldrabik.common.di.ApplicationContext
 
-@Module
+@BindingContainer
 class DiscoverModule {
 
   @Provides

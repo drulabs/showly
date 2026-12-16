@@ -5,10 +5,11 @@ import com.michaldrabik.data_local.sources.MyShowsLocalDataSource
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.IdTrakt
-import com.michaldrabik.common.di.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class EpisodeDetailsSeasonCase @Inject constructor(
   private val myShowsDataSource: MyShowsLocalDataSource,
   private val episodesDataSource: EpisodesLocalDataSource,

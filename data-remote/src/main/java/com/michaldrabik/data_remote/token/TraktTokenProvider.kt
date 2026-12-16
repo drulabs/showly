@@ -17,18 +17,19 @@ import okhttp3.internal.closeQuietly
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.IOException
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration.Companion.seconds
 
 @SuppressLint("ApplySharedPref")
-@Singleton
+@SingleIn(AppScope::class)
 internal class TraktTokenProvider(
   private val sharedPreferences: SharedPreferences,
   private val moshi: Moshi,
-  @Named("okHttpBase") private val okHttpClient: OkHttpClient,
+  @param:Named("okHttpBase") private val okHttpClient: OkHttpClient,
 ) : TokenProvider {
 
   companion object {

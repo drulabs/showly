@@ -1,18 +1,16 @@
 package com.michaldrabik.ui_episodes.di
 
 import androidx.lifecycle.ViewModel
-import dagger.Binds
-import dagger.Module
-import dagger.multibindings.ClassKey
-import dagger.multibindings.IntoMap
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ClassKey
+import dev.zacsweers.metro.IntoMap
 
-@Module
+@BindingContainer
 abstract class UiEpisodesViewModelModule {
 
   @Binds
   @IntoMap
   @ClassKey(com.michaldrabik.ui_episodes.details.EpisodeDetailsViewModel::class)
-  internal abstract fun bind0(
-    viewModel: com.michaldrabik.ui_episodes.details.EpisodeDetailsViewModel,
-  ): ViewModel
+  internal abstract val com.michaldrabik.ui_episodes.details.EpisodeDetailsViewModel.bind0: ViewModel
 }

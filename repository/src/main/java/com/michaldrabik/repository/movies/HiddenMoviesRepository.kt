@@ -6,7 +6,7 @@ import com.michaldrabik.data_local.database.model.ArchiveMovie
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.IdTrakt
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class HiddenMoviesRepository @Inject constructor(
   private val localSource: LocalDataSource,
