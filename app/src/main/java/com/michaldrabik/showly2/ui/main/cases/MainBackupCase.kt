@@ -6,7 +6,7 @@ import androidx.core.net.toUri
 import androidx.work.WorkManager
 import com.michaldrabik.ui_backup.features.export.model.BackupExportSchedule
 import com.michaldrabik.ui_backup.features.export.workers.BackupExportScheduleWorker
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 import javax.inject.Named
 

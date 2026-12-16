@@ -5,7 +5,7 @@ import com.michaldrabik.data_local.sources.MyShowsLocalDataSource
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.IdTrakt
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

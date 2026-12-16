@@ -30,13 +30,16 @@ import com.michaldrabik.ui_base.utilities.extensions.showErrorSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
-import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
-@AndroidEntryPoint
 class BackupExportFragment : BaseFragment<BackupExportViewModel>(R.layout.fragment_backup_export) {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject
   lateinit var writeBackupJsonToFileUseCase: WriteBackupJsonToFileUseCase

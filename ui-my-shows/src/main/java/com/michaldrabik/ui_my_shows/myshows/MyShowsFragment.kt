@@ -53,14 +53,17 @@ import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type.RECENT_SHO
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsLayoutManagerProvider
 import com.michaldrabik.ui_my_shows.utilities.MyShowsListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class MyShowsFragment :
   BaseFragment<MyShowsViewModel>(R.layout.fragment_my_shows),
   OnScrollResetListener,
   OnSearchClickListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject lateinit var settings: SettingsViewModeRepository
 

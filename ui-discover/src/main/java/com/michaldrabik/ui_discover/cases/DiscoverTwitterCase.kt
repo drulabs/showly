@@ -1,7 +1,7 @@
 package com.michaldrabik.ui_discover.cases
 
 import com.michaldrabik.repository.settings.SettingsRepository
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

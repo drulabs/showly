@@ -2,7 +2,6 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -45,8 +44,8 @@ dependencies {
   implementation(libs.android.appcompat)
   implementation(libs.timber)
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   testImplementation(project(":common-test"))
   testImplementation(libs.bundles.testing)

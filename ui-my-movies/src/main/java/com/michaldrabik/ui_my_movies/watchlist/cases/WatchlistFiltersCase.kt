@@ -2,7 +2,7 @@ package com.michaldrabik.ui_my_movies.watchlist.cases
 
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.UpcomingFilter
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

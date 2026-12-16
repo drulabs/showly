@@ -26,11 +26,14 @@ import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersOrigin
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_shows.common.filters.CollectionFiltersUiEvent.CloseFilters
 import com.michaldrabik.ui_my_shows.databinding.ViewFiltersNetworksBinding
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 internal class CollectionFiltersNetworkBottomSheet : BaseBottomSheetFragment(R.layout.view_filters_networks) {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   companion object {
     private const val ARG_ORIGIN = "ARG_ORIGIN"

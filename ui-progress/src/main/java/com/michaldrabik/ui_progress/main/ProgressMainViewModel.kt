@@ -20,7 +20,6 @@ import com.michaldrabik.ui_model.EpisodeBundle
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.main.cases.ProgressMainEpisodesCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -30,7 +29,6 @@ import java.time.ZonedDateTime
 import javax.inject.Inject
 import com.michaldrabik.ui_base.events.Event as EventSync
 
-@HiltViewModel
 class ProgressMainViewModel @Inject constructor(
   private val episodesCase: ProgressMainEpisodesCase,
   private val eventsManager: EventsManager,

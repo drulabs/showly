@@ -15,7 +15,7 @@ import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.Translation
 import com.michaldrabik.ui_my_movies.mymovies.helpers.MyMoviesSorter
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

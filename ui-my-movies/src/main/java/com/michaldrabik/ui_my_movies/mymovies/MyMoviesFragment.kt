@@ -48,14 +48,17 @@ import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesItem.Type.RECENT_
 import com.michaldrabik.ui_my_movies.mymovies.recycler.MyMoviesLayoutManagerProvider
 import com.michaldrabik.ui_my_movies.mymovies.utilities.MyMoviesListItemDecoration
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-@AndroidEntryPoint
 class MyMoviesFragment :
   BaseFragment<MyMoviesViewModel>(R.layout.fragment_my_movies),
   OnScrollResetListener,
   OnSearchClickListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject lateinit var settings: SettingsViewModeRepository
 

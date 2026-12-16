@@ -25,9 +25,7 @@ import com.michaldrabik.ui_my_movies.databinding.ViewFiltersGenresBinding
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersOrigin
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersUiEvent.CloseFilters
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class CollectionFiltersGenreBottomSheet : BaseBottomSheetFragment(R.layout.view_filters_genres) {
 
   companion object {

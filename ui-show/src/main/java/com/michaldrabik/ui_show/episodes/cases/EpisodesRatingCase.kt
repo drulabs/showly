@@ -4,7 +4,7 @@ import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.RatingsRepository
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.Season
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

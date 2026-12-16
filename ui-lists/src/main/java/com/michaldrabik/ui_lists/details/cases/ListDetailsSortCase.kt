@@ -8,7 +8,7 @@ import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_model.SortOrder
 import com.michaldrabik.ui_model.SortType
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

@@ -20,10 +20,8 @@ import com.michaldrabik.ui_show.ShowDetailsFragment
 import com.michaldrabik.ui_show.ShowDetailsViewModel
 import com.michaldrabik.ui_show.databinding.FragmentShowDetailsNextEpisodeBinding
 import com.michaldrabik.ui_show.sections.nextepisode.helpers.NextEpisodeBundle
-import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 
-@AndroidEntryPoint
 class ShowDetailsNextEpisodeFragment :
   BaseFragment<ShowDetailsNextEpisodeViewModel>(
     R.layout.fragment_show_details_next_episode,

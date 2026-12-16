@@ -5,7 +5,7 @@ import com.michaldrabik.common.extensions.nowUtcMillis
 import com.michaldrabik.common.extensions.toMillis
 import com.michaldrabik.repository.CommentsRepository
 import com.michaldrabik.ui_model.Comment
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody.Companion.EMPTY
 import retrofit2.HttpException

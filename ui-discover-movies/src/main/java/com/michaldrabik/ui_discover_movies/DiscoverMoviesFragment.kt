@@ -36,10 +36,8 @@ import com.michaldrabik.ui_discover_movies.recycler.DiscoverMovieListItem
 import com.michaldrabik.ui_discover_movies.recycler.DiscoverMoviesAdapter
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import kotlin.random.Random
 
-@AndroidEntryPoint
 internal class DiscoverMoviesFragment :
   BaseFragment<DiscoverMoviesViewModel>(R.layout.fragment_discover_movies),
   OnTabReselectedListener {

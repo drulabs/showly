@@ -22,10 +22,8 @@ import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsNotificationsBinding
 import com.michaldrabik.ui_settings.sections.notifications.SettingsNotificationsUiEvent.RequestNotificationsPermission
 import com.michaldrabik.ui_settings.sections.notifications.views.NotificationsRationaleView
-import dagger.hilt.android.AndroidEntryPoint
 
 @SuppressLint("InlinedApi")
-@AndroidEntryPoint
 class SettingsNotificationsFragment :
   BaseFragment<SettingsNotificationsViewModel>(R.layout.fragment_settings_notifications) {
 

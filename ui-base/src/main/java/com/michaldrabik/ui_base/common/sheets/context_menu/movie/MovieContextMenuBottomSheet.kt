@@ -27,11 +27,9 @@ import com.michaldrabik.ui_base.utilities.extensions.requireParcelable
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import java.time.ZoneOffset.UTC
 import java.util.Locale
 
-@AndroidEntryPoint
 class MovieContextMenuBottomSheet : ContextMenuBottomSheet() {
 
   private val viewModel by viewModels<MovieContextMenuViewModel>()

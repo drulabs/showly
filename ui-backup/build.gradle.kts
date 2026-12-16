@@ -2,7 +2,6 @@ plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -50,12 +49,10 @@ dependencies {
   implementation(project(":ui-model"))
 
   implementation(libs.moshi)
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   implementation(libs.android.work)
-  implementation(libs.hilt.work)
-  ksp(libs.hilt.work.compiler)
 
   api(libs.phoenix)
 

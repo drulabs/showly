@@ -15,7 +15,6 @@ import com.michaldrabik.ui_model.Image
 import com.michaldrabik.ui_progress.history.entities.HistoryListItem
 import com.michaldrabik.ui_progress.history.usecases.GetHistoryItemsCase
 import com.michaldrabik.ui_progress.main.ProgressMainUiState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +26,6 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
 
-@HiltViewModel
 internal class HistoryViewModel @Inject constructor(
   private val getHistoryItemsCase: GetHistoryItemsCase,
   private val settingsRepository: SettingsRepository,

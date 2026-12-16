@@ -8,7 +8,6 @@ plugins {
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.kotlin.compose)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -92,10 +91,6 @@ android {
   namespace = "com.michaldrabik.showly2"
 }
 
-hilt {
-  enableExperimentalClasspathAggregation = true
-}
-
 kotlin {
   compilerOptions {
     jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
@@ -135,16 +130,17 @@ dependencies {
   implementation(project(":ui-settings"))
   implementation(project(":ui-progress"))
   implementation(project(":ui-progress-movies"))
+  implementation(project(":ui-people"))
+  implementation(project(":ui-streamings"))
   implementation(project(":ui-premium"))
   implementation(project(":ui-widgets"))
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
-  implementation(libs.hilt.work)
-  ksp(libs.hilt.work.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   testImplementation(libs.bundles.testing)
   androidTestImplementation(libs.android.test.runner)
+  androidTestImplementation(libs.android.work.testing)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

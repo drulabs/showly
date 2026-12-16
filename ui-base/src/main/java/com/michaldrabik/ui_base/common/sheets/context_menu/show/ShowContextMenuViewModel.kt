@@ -25,7 +25,6 @@ import com.michaldrabik.ui_base.viewmodel.ChannelsDelegate
 import com.michaldrabik.ui_base.viewmodel.DefaultChannelsDelegate
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.ImageType
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -36,7 +35,6 @@ import javax.inject.Inject
 import kotlin.properties.Delegates.notNull
 
 @SuppressLint("StaticFieldLeak")
-@HiltViewModel
 class ShowContextMenuViewModel @Inject constructor(
   private val loadItemCase: ShowContextMenuLoadItemCase,
   private val myShowsCase: ShowContextMenuMyShowsCase,

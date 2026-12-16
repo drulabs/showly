@@ -3,7 +3,7 @@ package com.michaldrabik.ui_settings.sections.trakt.cases
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.Settings
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 

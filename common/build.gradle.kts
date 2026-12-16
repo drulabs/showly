@@ -38,8 +38,8 @@ dependencies {
   api(libs.coroutines)
   implementation(libs.retrofit)
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   implementation(libs.coroutinesTest)
   coreLibraryDesugaring(libs.android.desugar)

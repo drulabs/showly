@@ -28,9 +28,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_REPLY_USER
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_COMMENT
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class PostCommentBottomSheet : BaseBottomSheetFragment(R.layout.view_post_comment) {
 
   private val showTraktId by lazy { IdTrakt(requireLong(ARG_SHOW_ID)) }

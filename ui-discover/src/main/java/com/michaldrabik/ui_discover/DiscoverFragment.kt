@@ -41,10 +41,8 @@ import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_ITEM_MENU
-import dagger.hilt.android.AndroidEntryPoint
 import kotlin.random.Random
 
-@AndroidEntryPoint
 internal class DiscoverFragment :
   BaseFragment<DiscoverViewModel>(R.layout.fragment_discover),
   OnTabReselectedListener {

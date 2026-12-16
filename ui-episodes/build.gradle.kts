@@ -3,7 +3,6 @@ plugins {
   alias(libs.plugins.kotlin.android)
   alias(libs.plugins.devtools.ksp)
   alias(libs.plugins.kotlin.parcelize)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -50,8 +49,8 @@ dependencies {
   implementation(project(":ui-model"))
   implementation(project(":ui-comments"))
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  implementation(libs.dagger)
+  ksp(libs.dagger.compiler)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

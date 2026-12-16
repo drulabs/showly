@@ -1,7 +1,7 @@
 package com.michaldrabik.ui_lists.create.cases
 
 import com.michaldrabik.repository.ListsRepository
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

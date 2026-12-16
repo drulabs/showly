@@ -28,13 +28,11 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_model.Tip.DATE_SELECTION_DEFAULTS
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_OPTIONS
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.parcelize.Parcelize
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 
-@AndroidEntryPoint
 class DateSelectionBottomSheet : BaseBottomSheetFragment(R.layout.view_date_selection) {
 
   companion object {

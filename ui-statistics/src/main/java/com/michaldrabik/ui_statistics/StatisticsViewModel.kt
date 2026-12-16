@@ -19,7 +19,6 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_statistics.cases.StatisticsLoadRatingsCase
 import com.michaldrabik.ui_statistics.views.mostWatched.StatisticsMostWatchedItem
 import com.michaldrabik.ui_statistics.views.ratings.recycler.StatisticsRatingItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,7 +27,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
 class StatisticsViewModel @Inject constructor(
   private val ratingsCase: StatisticsLoadRatingsCase,
   private val showsRepository: ShowsRepository,

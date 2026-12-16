@@ -11,9 +11,7 @@ import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.databinding.FragmentSettingsSpoilersBinding
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class SettingsSpoilersFragment : BaseFragment<SettingsSpoilersViewModel>(R.layout.fragment_settings_spoilers) {
 
   override val navigationId = R.id.settingsFragment

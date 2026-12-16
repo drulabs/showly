@@ -5,7 +5,7 @@ import com.michaldrabik.repository.images.ShowImagesProvider
 import com.michaldrabik.repository.shows.ShowsRepository
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_statistics.views.ratings.recycler.StatisticsRatingItem
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScoped
 import javax.inject.Inject
 
 @ViewModelScoped

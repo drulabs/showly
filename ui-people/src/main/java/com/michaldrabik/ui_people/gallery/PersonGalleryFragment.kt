@@ -22,9 +22,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_people.R
 import com.michaldrabik.ui_people.databinding.FragmentPersonGalleryBinding
 import com.michaldrabik.ui_people.gallery.recycler.PersonGalleryAdapter
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class PersonGalleryFragment : BaseFragment<PersonGalleryViewModel>(R.layout.fragment_person_gallery) {
 
   companion object {
