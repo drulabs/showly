@@ -42,7 +42,6 @@ import com.michaldrabik.ui_movie.cases.MovieDetailsTranslationCase
 import com.michaldrabik.ui_movie.cases.MovieDetailsWatchlistCase
 import com.michaldrabik.ui_movie.helpers.MovieDetailsMeta
 import com.michaldrabik.ui_movie.sections.ratings.cases.MovieDetailsRatingCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -51,10 +50,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.properties.Delegates.notNull
 
-@HiltViewModel
 class MovieDetailsViewModel @Inject constructor(
   private val mainCase: MovieDetailsMainCase,
   private val translationCase: MovieDetailsTranslationCase,

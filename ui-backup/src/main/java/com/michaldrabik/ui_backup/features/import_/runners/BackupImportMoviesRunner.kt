@@ -21,7 +21,7 @@ import com.michaldrabik.ui_model.IdTrakt
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class BackupImportMoviesRunner @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

@@ -32,7 +32,6 @@ import com.michaldrabik.ui_show.episodes.cases.EpisodesTranslationCase
 import com.michaldrabik.ui_show.episodes.recycler.EpisodeListItem
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -44,10 +43,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.properties.Delegates.notNull
 
-@HiltViewModel
 class ShowDetailsEpisodesViewModel @Inject constructor(
   savedStateHandle: SavedStateHandle,
   private val loadShowCase: EpisodesLoadShowCase,

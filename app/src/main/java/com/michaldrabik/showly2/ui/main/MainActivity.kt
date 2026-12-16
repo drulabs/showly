@@ -60,15 +60,13 @@ import com.michaldrabik.ui_base.utilities.extensions.showInfoSnackbar
 import com.michaldrabik.ui_base.utilities.extensions.visible
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_settings.helpers.AppLanguage
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.time.Duration.Companion.seconds
 
-@AndroidEntryPoint
 class MainActivity :
   BaseActivity(),
   SnackbarHost,
@@ -76,6 +74,9 @@ class MainActivity :
   ModeHost,
   MoviesStatusHost,
   TipsDelegate by MainTipsDelegate() {
+
+  override val defaultViewModelProviderFactory
+    get() = (application as com.michaldrabik.ui_base.di.AndroidGraphOwner).viewModelFactory
 
   companion object {
     private const val NAVIGATION_TRANSITION_DURATION_MS = 250L
@@ -96,6 +97,7 @@ class MainActivity :
   @Inject lateinit var networkStatusProvider: NetworkStatusProvider
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    (application as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
     super.onCreate(savedInstanceState)
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.dark(TRANSPARENT),

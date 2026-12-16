@@ -24,11 +24,14 @@ import com.michaldrabik.ui_discover.databinding.ViewDiscoverFiltersNetworksBindi
 import com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksUiEvent.ApplyFilters
 import com.michaldrabik.ui_discover.filters.networks.DiscoverFiltersNetworksUiEvent.CloseFilters
 import com.michaldrabik.ui_model.Network
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 internal class DiscoverFiltersNetworksBottomSheet : BaseBottomSheetFragment(R.layout.view_discover_filters_networks) {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   private val viewModel by viewModels<DiscoverFiltersNetworksViewModel>()
   private val binding by viewBinding(ViewDiscoverFiltersNetworksBinding::bind)

@@ -22,16 +22,14 @@ import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsWatchedSeasonC
 import com.michaldrabik.ui_show.sections.seasons.cases.ShowDetailsWatchedSeasonCase.Result
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class ShowDetailsSeasonsViewModel @Inject constructor(
   private val loadSeasonsCase: ShowDetailsLoadSeasonsCase,
   private val quickProgressCase: ShowDetailsQuickProgressCase,

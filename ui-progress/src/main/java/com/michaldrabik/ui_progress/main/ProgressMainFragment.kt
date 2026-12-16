@@ -52,10 +52,8 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_ITEM_MENU
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.databinding.FragmentProgressMainBinding
 import com.michaldrabik.ui_progress.main.adapters.ProgressMainAdapter
-import dagger.hilt.android.AndroidEntryPoint
 import java.time.ZonedDateTime
 
-@AndroidEntryPoint
 class ProgressMainFragment :
   BaseFragment<ProgressMainViewModel>(R.layout.fragment_progress_main),
   OnShowsMoviesSyncedListener,

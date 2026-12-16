@@ -6,20 +6,18 @@ import com.michaldrabik.data_local.database.AppDatabase
 import com.michaldrabik.data_local.database.migrations.DATABASE_NAME
 import com.michaldrabik.data_local.database.migrations.Migrations
 import com.michaldrabik.data_local.utilities.TransactionsProvider
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
-import javax.inject.Singleton
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
 class StorageModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesDatabase(
     @ApplicationContext context: Context,
     migrations: Migrations,
@@ -36,12 +34,12 @@ class StorageModule {
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesMigrations(
     @ApplicationContext context: Context,
   ): Migrations = Migrations(context)
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   internal fun providesTransactions(database: AppDatabase): TransactionsProvider = TransactionsProvider(database)
 }

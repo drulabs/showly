@@ -33,9 +33,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_DETAILS
 import com.michaldrabik.ui_people.details.PersonDetailsArgs
 import com.michaldrabik.ui_people.details.PersonDetailsBottomSheet
 import com.michaldrabik.ui_people.list.PeopleListBottomSheet
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsPeopleFragment : BaseFragment<MovieDetailsPeopleViewModel>(R.layout.fragment_movie_details_people) {
 
   override val navigationId = R.id.movieDetailsFragment

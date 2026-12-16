@@ -6,13 +6,14 @@ import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.AppScopeProvider
 import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_model.DiscoverFilters
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ApplicationContext
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class DiscoverFiltersCase @Inject constructor(
   @ApplicationContext private val context: Context,
   private val dispatchers: CoroutineDispatchers,

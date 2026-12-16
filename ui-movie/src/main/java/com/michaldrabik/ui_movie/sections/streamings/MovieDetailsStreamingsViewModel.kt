@@ -7,15 +7,13 @@ import com.michaldrabik.ui_base.utilities.extensions.rethrowCancellation
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_movie.sections.streamings.MovieDetailsStreamingsUiState.StreamingsState
 import com.michaldrabik.ui_movie.sections.streamings.cases.MovieDetailsStreamingCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class MovieDetailsStreamingsViewModel @Inject constructor(
   private val streamingCase: MovieDetailsStreamingCase,
 ) : ViewModel() {

@@ -6,9 +6,15 @@ import android.content.Context
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.Settings
 import kotlinx.coroutines.runBlocking
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
+@dev.zacsweers.metro.HasMemberInjections
 abstract class BaseWidgetProvider : AppWidgetProvider() {
+
+  override fun onReceive(context: Context, intent: android.content.Intent) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onReceive(context, intent)
+  }
 
   companion object {
     const val ACTION_CLICK = "ACTION_CLICK"

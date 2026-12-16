@@ -39,8 +39,9 @@ import com.michaldrabik.data_local.sources.TranslationsShowsSyncLogLocalDataSour
 import com.michaldrabik.data_local.sources.UserLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistMoviesLocalDataSource
 import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 // TODO Refactor. Split or remove this wrapper at all. Clients do not need to be exposed to everything.
 
@@ -89,7 +90,7 @@ interface LocalDataSource {
   val watchlistShows: WatchlistShowsLocalDataSource
 }
 
-@Singleton
+@SingleIn(AppScope::class)
 internal class MainLocalDataSource @Inject constructor(
   override val archiveMovies: ArchiveMoviesLocalDataSource,
   override val archiveShows: ArchiveShowsLocalDataSource,

@@ -38,12 +38,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 private const val CHANNEL_CAPACITY = 10
 
-@Singleton
+@SingleIn(AppScope::class)
 class TraktImportWatchedRunner @Inject constructor(
   private val remoteAuthSource: AuthorizedTraktRemoteDataSource,
   private val remoteSource: TraktRemoteDataSource,

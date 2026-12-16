@@ -6,7 +6,6 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import androidx.core.content.edit
 import androidx.core.net.toUri
-import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.Data
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -22,15 +21,14 @@ import com.michaldrabik.ui_backup.features.export.cases.WriteBackupJsonToFileUse
 import com.michaldrabik.ui_backup.features.export.model.BackupExportSchedule
 import com.michaldrabik.ui_backup.features.export.workers.BackupExportScheduleWorker.Companion.MAX_BACKUPS
 import com.michaldrabik.ui_base.Logger
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 /**
  * Worker that creates a backup JSON file automatically on behalf of the user.
  */
-@HiltWorker
 class BackupExportScheduleWorker @AssistedInject constructor(
   @Assisted appContext: Context,
   @Assisted workerParams: WorkerParameters,
@@ -38,8 +36,13 @@ class BackupExportScheduleWorker @AssistedInject constructor(
   private val writeBackupJsonToFileUseCase: WriteBackupJsonToFileUseCase,
   private val readBackupJsonFromFileUseCase: ReadBackupJsonFromFileUseCase,
   private val createBackupSchemeFromJsonUseCase: CreateBackupSchemeFromJsonUseCase,
-  @Named("miscPreferences") private val miscPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private val miscPreferences: SharedPreferences,
 ) : CoroutineWorker(appContext, workerParams) {
+
+  @dev.zacsweers.metro.AssistedFactory
+  interface Factory {
+    fun create(appContext: Context, workerParams: WorkerParameters): BackupExportScheduleWorker
+  }
 
   companion object {
     private const val TAG = "BACKUP_EXPORT_WORK"

@@ -25,9 +25,7 @@ import com.michaldrabik.ui_my_shows.main.FollowedShowsFragment.Companion.REQUEST
 import com.michaldrabik.ui_my_shows.myshows.filters.MyShowsFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_shows.myshows.filters.MyShowsFiltersUiEvent.CloseFilters
 import com.michaldrabik.ui_my_shows.myshows.filters.views.MyShowsFilterItemView
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class MyShowsFiltersBottomSheet : BaseBottomSheetFragment(R.layout.view_my_shows_type_filters) {
 
   private val viewModel by viewModels<MyShowsFiltersViewModel>()

@@ -1,8 +1,8 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
+  alias(libs.plugins.metro)
   alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -36,14 +36,12 @@ android {
 }
 
 dependencies {
+  implementation(project(":common"))
   api(libs.android.room.ktx)
   api(libs.android.room.runtime)
   ksp(libs.android.room.compiler)
 
   implementation(libs.timber)
-
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
 
   testImplementation(libs.junit)
   androidTestImplementation(libs.truth)

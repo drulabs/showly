@@ -39,9 +39,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_COLLECTION_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_MOVIE_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_DETAILS
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class MovieDetailsCollectionBottomSheet : BaseBottomSheetFragment(R.layout.view_movie_collection_details) {
 
   companion object {

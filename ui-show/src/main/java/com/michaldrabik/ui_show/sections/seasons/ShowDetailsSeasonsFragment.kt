@@ -44,12 +44,15 @@ import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonListItem
 import com.michaldrabik.ui_show.sections.seasons.recycler.SeasonsAdapter
 import com.michaldrabik.ui_show.sections.seasons.recycler.helpers.SeasonsGridItemDecoration
 import com.michaldrabik.ui_show.sections.seasons.recycler.helpers.SeasonsLayoutManagerProvider
-import dagger.hilt.android.AndroidEntryPoint
 import java.time.Duration
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class ShowDetailsSeasonsFragment : BaseFragment<ShowDetailsSeasonsViewModel>(R.layout.fragment_show_details_seasons) {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject lateinit var settings: SettingsViewModeRepository
 

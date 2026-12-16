@@ -10,13 +10,14 @@ import com.michaldrabik.ui_model.HistoryPeriod
 import com.michaldrabik.ui_model.MyShowsSection
 import com.michaldrabik.ui_model.Network
 import com.michaldrabik.ui_model.UpcomingFilter
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsFiltersRepository @Inject constructor(
-  @Named("miscPreferences") private var preferences: SharedPreferences,
+  @param:Named("miscPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

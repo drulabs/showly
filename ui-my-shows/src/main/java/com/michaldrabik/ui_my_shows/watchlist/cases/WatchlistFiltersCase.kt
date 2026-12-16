@@ -2,10 +2,11 @@ package com.michaldrabik.ui_my_shows.watchlist.cases
 
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_model.UpcomingFilter
-import dagger.hilt.android.scopes.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class WatchlistFiltersCase @Inject constructor(
   private val settingsRepository: SettingsRepository,
 ) {

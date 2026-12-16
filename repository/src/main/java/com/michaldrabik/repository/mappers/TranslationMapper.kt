@@ -5,7 +5,7 @@ import com.michaldrabik.data_local.database.model.MovieTranslation
 import com.michaldrabik.data_local.database.model.ShowTranslation
 import com.michaldrabik.ui_model.SeasonTranslation
 import com.michaldrabik.ui_model.Translation
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_remote.trakt.model.SeasonTranslation as SeasonTranslationNetwork
 import com.michaldrabik.data_remote.trakt.model.Translation as TranslationNetwork
 

@@ -33,7 +33,6 @@ import com.michaldrabik.ui_my_shows.myshows.cases.MyShowsSortingCase
 import com.michaldrabik.ui_my_shows.myshows.cases.MyShowsTranslationsCase
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem
 import com.michaldrabik.ui_my_shows.myshows.recycler.MyShowsItem.Type
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -44,10 +43,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.ui_base.events.Event as EventSync
 
-@HiltViewModel
 class MyShowsViewModel @Inject constructor(
   private val loadShowsCase: MyShowsLoadShowsCase,
   private val sortingCase: MyShowsSortingCase,

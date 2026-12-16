@@ -26,9 +26,7 @@ import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SELECTED_SORT_ORDE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SELECTED_SORT_TYPE
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SORT_ORDERS
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_SORT_ORDER
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class SortOrderBottomSheet : BaseBottomSheetFragment(R.layout.view_sort_order) {
 
   companion object {

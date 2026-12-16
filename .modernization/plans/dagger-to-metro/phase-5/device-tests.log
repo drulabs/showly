@@ -1,0 +1,17 @@
+Device: emulator-5554 / Pixel_10a(AVD), Android 17. Phase 5 over Phase 4 user commit 0192f6e003f659d2a8b0263287650e8b6b8fc56a.
+Command: adb -s emulator-5554 shell am instrument -w -e class com.michaldrabik.showly2.di.Phase5DetailsGraphTest,com.michaldrabik.showly2.di.Phase4MixedGraphTest,com.michaldrabik.showly2.di.Phase3CoreGraphTest,com.michaldrabik.showly2.di.CommonGraphPilotTest,com.michaldrabik.showly2.di.Phase2RegistryTest,com.michaldrabik.showly2.di.FragmentMembersInjectionTest,com.michaldrabik.showly2.di.GraphViewModelFactoryTest,com.michaldrabik.showly2.di.AppGraphTest com.michaldrabik.showly2.debugoss.test/androidx.test.runner.AndroidJUnitRunner
+
+com.michaldrabik.showly2.di.Phase5DetailsGraphTest:...
+com.michaldrabik.showly2.di.Phase4MixedGraphTest:..
+com.michaldrabik.showly2.di.Phase3CoreGraphTest:..
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 4.05
+
+OK (20 tests)
+
+shell-309 exit 0. Actual 20-test runner selection, no failures/skips reported. Original seventeen unchanged; three added production detail cases: cross-creator child case identity/isolation and parent cache identity, deferred missing required episode argument failure, real seasons Fragment onAttach/onCreate without manual pre-injection. No worker enqueue/doWork/backend delivery, no valid-argument full process-death guarantee; full manual journeys pending.

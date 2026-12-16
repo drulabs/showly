@@ -5,14 +5,11 @@ import com.michaldrabik.ui_base.utilities.extensions.isTablet
 import com.michaldrabik.ui_discover.helpers.itemtype.ImageTypeProvider
 import com.michaldrabik.ui_discover.helpers.itemtype.PhoneImageTypeProvider
 import com.michaldrabik.ui_discover.helpers.itemtype.TabletImageTypeProvider
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
+import com.michaldrabik.common.di.ApplicationContext
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
 class DiscoverModule {
 
   @Provides

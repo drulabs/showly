@@ -7,7 +7,7 @@ import com.michaldrabik.data_remote.trakt.AuthorizedTraktRemoteDataSource
 import com.michaldrabik.data_remote.trakt.model.SyncItem
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class QuickSyncDuplicateEpisodesCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

@@ -38,7 +38,6 @@ import com.michaldrabik.ui_show.cases.ShowDetailsWatchlistCase
 import com.michaldrabik.ui_show.helpers.ShowDetailsMeta
 import com.michaldrabik.ui_show.sections.ratings.cases.ShowDetailsRatingCase
 import com.michaldrabik.ui_show.sections.seasons.helpers.SeasonsCache
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,10 +47,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 @SuppressLint("StaticFieldLeak")
-@HiltViewModel
 class ShowDetailsViewModel @Inject constructor(
   private val mainCase: ShowDetailsMainCase,
   private val translationCase: ShowDetailsTranslationCase,

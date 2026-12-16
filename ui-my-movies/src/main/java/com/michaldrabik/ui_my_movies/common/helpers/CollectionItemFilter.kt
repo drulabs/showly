@@ -4,10 +4,11 @@ import com.michaldrabik.common.extensions.nowUtcDay
 import com.michaldrabik.ui_base.utilities.extensions.removeDiacritics
 import com.michaldrabik.ui_model.UpcomingFilter
 import com.michaldrabik.ui_my_movies.common.recycler.CollectionListItem
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CollectionItemFilter @Inject constructor() {
 
   fun filterUpcoming(

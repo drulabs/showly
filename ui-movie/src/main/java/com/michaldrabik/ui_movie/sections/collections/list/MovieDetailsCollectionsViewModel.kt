@@ -12,16 +12,14 @@ import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.MovieCollection
 import com.michaldrabik.ui_movie.MovieDetailsEvent.OpenCollectionSheet
 import com.michaldrabik.ui_movie.sections.collections.list.cases.MovieDetailsCollectionsCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class MovieDetailsCollectionsViewModel @Inject constructor(
   private val collectionsCase: MovieDetailsCollectionsCase,
 ) : ViewModel(),

@@ -39,9 +39,7 @@ import com.michaldrabik.ui_my_shows.databinding.FragmentFollowedShowsBinding
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_ITEM
 import com.michaldrabik.ui_navigation.java.NavigationArgs.ARG_SHOW_ID
 import com.michaldrabik.ui_navigation.java.NavigationArgs.REQUEST_ITEM_MENU
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class FollowedShowsFragment :
   BaseFragment<FollowedShowsViewModel>(R.layout.fragment_followed_shows),
   OnTabReselectedListener {

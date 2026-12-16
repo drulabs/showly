@@ -30,15 +30,18 @@ import com.michaldrabik.ui_progress_movies.databinding.FragmentCalendarMoviesBin
 import com.michaldrabik.ui_progress_movies.helpers.ProgressMoviesLayoutManagerProvider
 import com.michaldrabik.ui_progress_movies.main.ProgressMoviesMainFragment
 import com.michaldrabik.ui_progress_movies.main.ProgressMoviesMainViewModel
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class CalendarMoviesFragment :
   BaseFragment<CalendarMoviesViewModel>(R.layout.fragment_calendar_movies),
   OnSearchClickListener,
   OnScrollResetListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   @Inject lateinit var settings: SettingsViewModeRepository
 

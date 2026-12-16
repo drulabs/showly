@@ -3,10 +3,11 @@ package com.michaldrabik.repository.shows
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class ShowsRepository @Inject constructor(
   val discoverShows: DiscoverShowsRepository,
   val myShows: MyShowsRepository,

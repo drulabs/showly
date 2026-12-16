@@ -13,7 +13,7 @@ import com.michaldrabik.ui_model.SortOrder.USER_RATING
 import com.michaldrabik.ui_model.SortType
 import com.michaldrabik.ui_model.SortType.ASCENDING
 import com.michaldrabik.ui_model.SortType.DESCENDING
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ListDetailsSorter @Inject constructor() {
 

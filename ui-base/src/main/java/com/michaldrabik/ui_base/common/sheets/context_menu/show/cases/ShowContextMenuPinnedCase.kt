@@ -5,10 +5,11 @@ import com.michaldrabik.repository.PinnedItemsRepository
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_model.Show
-import dagger.hilt.android.scopes.ViewModelScoped
-import javax.inject.Inject
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class ShowContextMenuPinnedCase @Inject constructor(
   private val pinnedItemsRepository: PinnedItemsRepository,
   private val onHoldItemsRepository: OnHoldItemsRepository,

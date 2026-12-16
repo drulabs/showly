@@ -12,16 +12,14 @@ import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_people.details.PersonDetailsArgs
 import com.michaldrabik.ui_show.ShowDetailsEvent
 import com.michaldrabik.ui_show.sections.people.cases.ShowDetailsPeopleCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class ShowDetailsPeopleViewModel @Inject constructor(
   private val actorsCase: ShowDetailsPeopleCase,
 ) : ViewModel(),

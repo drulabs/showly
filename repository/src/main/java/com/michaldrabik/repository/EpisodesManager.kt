@@ -22,12 +22,13 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import timber.log.Timber
 import java.time.ZonedDateTime
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 import com.michaldrabik.data_local.database.model.Episode as EpisodeDb
 import com.michaldrabik.data_local.database.model.Season as SeasonDb
 
-@Singleton
+@SingleIn(AppScope::class)
 class EpisodesManager @Inject constructor(
   private val showsRepository: ShowsRepository,
   private val episodesLocalSource: EpisodesLocalDataSource,

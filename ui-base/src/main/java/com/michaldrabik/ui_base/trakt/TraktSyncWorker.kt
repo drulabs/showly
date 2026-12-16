@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import androidx.core.app.NotificationCompat
-import androidx.hilt.work.HiltWorker
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
@@ -47,14 +46,13 @@ import com.michaldrabik.ui_base.trakt.receivers.WatchlistLimitNotificationReceiv
 import com.michaldrabik.ui_base.trakt.receivers.WatchlistLimitNotificationReceiver.Key.WATCHLIST_NOTIFICATION_SNOOZED_AT
 import com.michaldrabik.ui_base.utilities.extensions.notificationManager
 import com.michaldrabik.ui_model.TraktSyncSchedule
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import timber.log.Timber
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import kotlin.time.Duration.Companion.days
 
 @SuppressLint("MissingPermission")
-@HiltWorker
 class TraktSyncWorker @AssistedInject constructor(
   @Assisted context: Context,
   @Assisted workerParams: WorkerParameters,
@@ -68,9 +66,14 @@ class TraktSyncWorker @AssistedInject constructor(
   private val exportRatingsRunner: TraktExportRatingsRunner,
   private val eventsManager: EventsManager,
   private val userManager: UserTraktManager,
-  @Named("syncPreferences") private val syncPreferences: SharedPreferences,
-  @Named("miscPreferences") private val miscPreferences: SharedPreferences,
+  @param:Named("syncPreferences") private val syncPreferences: SharedPreferences,
+  @param:Named("miscPreferences") private val miscPreferences: SharedPreferences,
 ) : TraktNotificationWorker(context, workerParams) {
+
+  @dev.zacsweers.metro.AssistedFactory
+  interface Factory {
+    fun create(context: Context, workerParams: WorkerParameters): TraktSyncWorker
+  }
 
   companion object {
     const val TAG_ID = "TRAKT_SYNC_WORK_ID"

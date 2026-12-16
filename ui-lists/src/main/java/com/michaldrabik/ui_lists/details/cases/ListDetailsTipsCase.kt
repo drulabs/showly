@@ -2,13 +2,14 @@ package com.michaldrabik.ui_lists.details.cases
 
 import android.content.SharedPreferences
 import com.michaldrabik.ui_model.Tip
-import dagger.hilt.android.scopes.ViewModelScoped
-import javax.inject.Inject
-import javax.inject.Named
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class ListDetailsTipsCase @Inject constructor(
-  @Named("tipsPreferences") private val sharedPreferences: SharedPreferences,
+  @param:Named("tipsPreferences") private val sharedPreferences: SharedPreferences,
 ) {
 
   fun isTipShown(tip: Tip) = sharedPreferences.getBoolean(tip.name, false)

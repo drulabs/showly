@@ -14,16 +14,14 @@ import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_movie.cases.MovieDetailsMyMoviesCase
 import com.michaldrabik.ui_movie.sections.related.cases.MovieDetailsRelatedCase
 import com.michaldrabik.ui_movie.sections.related.recycler.RelatedListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class MovieDetailsRelatedViewModel @Inject constructor(
   private val relatedCase: MovieDetailsRelatedCase,
   private val myMoviesCase: MovieDetailsMyMoviesCase,

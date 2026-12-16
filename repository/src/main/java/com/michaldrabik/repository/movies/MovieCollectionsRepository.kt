@@ -17,10 +17,11 @@ import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.MovieCollection
 import kotlinx.coroutines.withContext
 import java.time.ZonedDateTime
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class MovieCollectionsRepository @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val remoteSource: TraktRemoteDataSource,

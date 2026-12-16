@@ -14,9 +14,7 @@ import com.michaldrabik.ui_model.HistoryPeriod.ALL_TIME
 import com.michaldrabik.ui_progress.R
 import com.michaldrabik.ui_progress.databinding.FragmentHistoryPeriodFilterBinding
 import com.michaldrabik.ui_progress.history.filters.views.HistoryPeriodItemView
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class HistoryPeriodFilterBottomSheet : BaseBottomSheetFragment(R.layout.fragment_history_period_filter) {
 
   companion object {

@@ -6,11 +6,14 @@ import android.widget.RemoteViewsService
 import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarFutureCase
 import com.michaldrabik.ui_progress.calendar.cases.items.CalendarRecentsCase
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class CalendarWidgetService : RemoteViewsService() {
+
+  override fun onCreate() {
+    (application as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onCreate()
+  }
 
   @Inject lateinit var calendarFutureCase: CalendarFutureCase
   @Inject lateinit var calendarRecentsCase: CalendarRecentsCase

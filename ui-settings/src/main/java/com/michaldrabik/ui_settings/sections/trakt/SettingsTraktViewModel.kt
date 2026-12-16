@@ -21,15 +21,13 @@ import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.RequestN
 import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.StartAuthorization
 import com.michaldrabik.ui_settings.sections.trakt.cases.SettingsTraktCase
 import com.michaldrabik.ui_settings.sections.trakt.cases.SettingsTraktMainCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class SettingsTraktViewModel @Inject constructor(
   private val mainCase: SettingsTraktMainCase,
   private val traktCase: SettingsTraktCase,

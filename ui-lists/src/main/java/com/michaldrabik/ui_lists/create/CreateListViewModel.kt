@@ -13,15 +13,13 @@ import com.michaldrabik.ui_lists.R
 import com.michaldrabik.ui_lists.create.cases.CreateListCase
 import com.michaldrabik.ui_lists.create.cases.ListDetailsCase
 import com.michaldrabik.ui_model.CustomList
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class CreateListViewModel @Inject constructor(
   private val createListCase: CreateListCase,
   private val listDetailsCase: ListDetailsCase,

@@ -1,7 +1,7 @@
 package com.michaldrabik.ui_settings.sections.spoilers.helpers
 
 import com.michaldrabik.ui_model.SpoilersSettings
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class SettingsSpoilersHelper @Inject constructor() {
 

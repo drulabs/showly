@@ -3,11 +3,12 @@ package com.michaldrabik.ui_settings.sections.general.cases
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.repository.movies.MovieStreamingsRepository
 import com.michaldrabik.repository.shows.ShowStreamingsRepository
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class SettingsGeneralStreamingsCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val showStreamingsRepository: ShowStreamingsRepository,

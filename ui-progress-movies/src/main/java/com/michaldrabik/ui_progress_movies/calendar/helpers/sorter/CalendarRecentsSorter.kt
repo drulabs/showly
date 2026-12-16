@@ -1,10 +1,11 @@
 package com.michaldrabik.ui_progress_movies.calendar.helpers.sorter
 
 import com.michaldrabik.ui_model.Movie
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarRecentsSorter @Inject constructor() : CalendarSorter {
   override fun sort() = compareByDescending<Movie> { it.released }.thenByDescending { it.year }
 }

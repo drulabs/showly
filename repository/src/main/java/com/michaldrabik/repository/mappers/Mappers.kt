@@ -1,9 +1,10 @@
 package com.michaldrabik.repository.mappers
 
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class Mappers @Inject constructor(
   val ids: IdsMapper,
   val image: ImageMapper,

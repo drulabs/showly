@@ -8,7 +8,7 @@ import com.michaldrabik.data_local.sources.WatchlistShowsLocalDataSource
 import com.michaldrabik.data_local.utilities.TransactionsProvider
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.IdTrakt
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MyShowsRepository @Inject constructor(
   private val myShowsLocalSource: MyShowsLocalDataSource,

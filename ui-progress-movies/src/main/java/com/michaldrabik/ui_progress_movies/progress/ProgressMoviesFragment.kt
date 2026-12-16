@@ -58,7 +58,6 @@ import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListIt
 import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListItem.HeaderItem
 import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMovieListItem.MovieItem
 import com.michaldrabik.ui_progress_movies.progress.recycler.ProgressMoviesAdapter
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -67,13 +66,17 @@ import me.everything.android.ui.overscroll.IOverScrollState.STATE_BOUNCE_BACK
 import me.everything.android.ui.overscroll.IOverScrollState.STATE_DRAG_START_SIDE
 import me.everything.android.ui.overscroll.OverScrollBounceEffectDecoratorBase
 import me.everything.android.ui.overscroll.VerticalOverScrollBounceEffectDecorator
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class ProgressMoviesFragment :
   BaseFragment<ProgressMoviesViewModel>(R.layout.fragment_progress_movies),
   OnSearchClickListener,
   OnScrollResetListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   private companion object {
     const val OVERSCROLL_OFFSET = 225F

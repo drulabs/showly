@@ -6,11 +6,12 @@ import com.michaldrabik.repository.CommentsRepository
 import com.michaldrabik.repository.UserTraktManager
 import com.michaldrabik.ui_model.Comment
 import com.michaldrabik.ui_model.IdTrakt
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class LoadCommentsCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val commentsRepository: CommentsRepository,

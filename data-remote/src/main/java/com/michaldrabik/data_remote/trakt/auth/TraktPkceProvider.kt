@@ -6,14 +6,15 @@ import android.util.Base64
 import com.michaldrabik.data_remote.Config
 import java.security.MessageDigest
 import java.security.SecureRandom
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 @SuppressLint("ApplySharedPref")
-@Singleton
+@SingleIn(AppScope::class)
 class TraktPkceProvider @Inject constructor(
-  @Named("networkPreferences") private val sharedPreferences: SharedPreferences,
+  @param:Named("networkPreferences") private val sharedPreferences: SharedPreferences,
 ) {
 
   companion object {

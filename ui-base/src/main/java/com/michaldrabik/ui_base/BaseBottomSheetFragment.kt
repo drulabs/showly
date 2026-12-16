@@ -16,6 +16,9 @@ abstract class BaseBottomSheetFragment(
   @LayoutRes val layoutResId: Int,
 ) : BottomSheetDialogFragment() {
 
+  override val defaultViewModelProviderFactory
+    get() = (requireContext().applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).viewModelFactory
+
   override fun onCreateView(
     inflater: LayoutInflater,
     container: ViewGroup?,

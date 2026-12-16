@@ -19,12 +19,12 @@ import com.michaldrabik.ui_model.ImageStatus
 import com.michaldrabik.ui_model.ImageType
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.Translation
-import dagger.hilt.android.qualifiers.ApplicationContext
+import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MovieAnnouncementScheduler @Inject constructor(
   @ApplicationContext private val context: Context,

@@ -8,11 +8,12 @@ import com.michaldrabik.repository.settings.SettingsRepository
 import com.michaldrabik.ui_base.common.AppCountry
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.StreamingService
-import dagger.hilt.android.scopes.ViewModelScoped
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.withContext
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MovieDetailsStreamingCase @Inject constructor(
   private val dispatchers: CoroutineDispatchers,
   private val streamingsRepository: MovieStreamingsRepository,

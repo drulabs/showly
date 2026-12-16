@@ -11,10 +11,11 @@ import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.TraktRating
 import java.time.temporal.ChronoUnit.SECONDS
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class MoviesRatingsRepository @Inject constructor(
   val external: MoviesExternalRatingsRepository,
   private val remoteSource: AuthorizedTraktRemoteDataSource,

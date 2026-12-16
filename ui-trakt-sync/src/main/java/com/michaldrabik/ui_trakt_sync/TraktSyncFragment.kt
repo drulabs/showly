@@ -33,13 +33,16 @@ import com.michaldrabik.ui_trakt_sync.TraktSyncUiEvent.RequestNotificationsPermi
 import com.michaldrabik.ui_trakt_sync.TraktSyncUiEvent.StartAuthorization
 import com.michaldrabik.ui_trakt_sync.databinding.FragmentTraktSyncBinding
 import com.michaldrabik.ui_trakt_sync.views.NotificationsRationaleView
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class TraktSyncFragment :
   BaseFragment<TraktSyncViewModel>(R.layout.fragment_trakt_sync),
   OnTraktAuthorizeListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   override val viewModel by viewModels<TraktSyncViewModel>()
   private val binding by viewBinding(FragmentTraktSyncBinding::bind)

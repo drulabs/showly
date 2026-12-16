@@ -4,7 +4,7 @@ import com.michaldrabik.common.extensions.nowUtc
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.MovieCollection
 import java.time.ZonedDateTime
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import com.michaldrabik.data_local.database.model.MovieCollection as MovieCollectionEntity
 import com.michaldrabik.data_remote.trakt.model.MovieCollection as MovieCollectionNetwork
 

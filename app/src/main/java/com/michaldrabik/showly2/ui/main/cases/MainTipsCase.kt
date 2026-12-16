@@ -4,13 +4,14 @@ import android.content.SharedPreferences
 import com.michaldrabik.common.Config
 import com.michaldrabik.showly2.BuildConfig
 import com.michaldrabik.ui_model.Tip
-import dagger.hilt.android.scopes.ViewModelScoped
-import javax.inject.Inject
-import javax.inject.Named
+import com.michaldrabik.common.di.ViewModelScope
+import dev.zacsweers.metro.SingleIn
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
-@ViewModelScoped
+@SingleIn(ViewModelScope::class)
 class MainTipsCase @Inject constructor(
-  @Named("tipsPreferences") private val sharedPreferences: SharedPreferences,
+  @param:Named("tipsPreferences") private val sharedPreferences: SharedPreferences,
 ) {
 
   fun isTipShown(tip: Tip) =

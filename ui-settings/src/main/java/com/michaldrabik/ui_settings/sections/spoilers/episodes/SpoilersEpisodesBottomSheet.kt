@@ -13,9 +13,7 @@ import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_settings.R
 import com.michaldrabik.ui_settings.SettingsFragment.Companion.REQUEST_SETTINGS
 import com.michaldrabik.ui_settings.databinding.SheetSpoilersEpisodesBinding
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class SpoilersEpisodesBottomSheet : BaseBottomSheetFragment(R.layout.sheet_spoilers_episodes) {
 
   private val viewModel by viewModels<SpoilersEpisodesViewModel>()

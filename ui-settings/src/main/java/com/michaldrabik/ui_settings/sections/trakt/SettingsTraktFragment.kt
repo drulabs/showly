@@ -31,13 +31,16 @@ import com.michaldrabik.ui_settings.databinding.FragmentSettingsTraktBinding
 import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.RequestNotificationsPermission
 import com.michaldrabik.ui_settings.sections.trakt.SettingsTraktUiEvent.StartAuthorization
 import com.michaldrabik.ui_settings.sections.trakt.views.TraktNotificationsRationaleView
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@AndroidEntryPoint
 class SettingsTraktFragment :
   BaseFragment<SettingsTraktViewModel>(R.layout.fragment_settings_trakt),
   OnTraktAuthorizeListener {
+
+  override fun onAttach(context: android.content.Context) {
+    (context.applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).injectAndroid(this)
+    super.onAttach(context)
+  }
 
   override val viewModel by viewModels<SettingsTraktViewModel>()
   private val binding by viewBinding(FragmentSettingsTraktBinding::bind)

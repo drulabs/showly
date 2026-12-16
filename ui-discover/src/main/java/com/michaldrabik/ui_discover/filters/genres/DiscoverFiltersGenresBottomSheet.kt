@@ -23,9 +23,7 @@ import com.michaldrabik.ui_discover.databinding.ViewDiscoverFiltersGenresBinding
 import com.michaldrabik.ui_discover.filters.genres.DiscoverFiltersGenresUiEvent.ApplyFilters
 import com.michaldrabik.ui_discover.filters.genres.DiscoverFiltersGenresUiEvent.CloseFilters
 import com.michaldrabik.ui_model.Genre
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class DiscoverFiltersGenresBottomSheet : BaseBottomSheetFragment(R.layout.view_discover_filters_genres) {
 
   private val viewModel by viewModels<DiscoverFiltersGenresViewModel>()

@@ -1,9 +1,8 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
+  alias(libs.plugins.metro)
   alias(libs.plugins.kotlin.parcelize)
-  alias(libs.plugins.hilt)
 }
 
 android {
@@ -53,8 +52,6 @@ dependencies {
   implementation(project(":ui-streamings"))
   implementation(project(":ui-people"))
 
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
 
   coreLibraryDesugaring(libs.android.desugar)
 }

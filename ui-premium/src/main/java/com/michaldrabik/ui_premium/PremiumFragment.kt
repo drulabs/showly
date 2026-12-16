@@ -11,9 +11,7 @@ import com.michaldrabik.ui_base.utilities.extensions.launchAndRepeatStarted
 import com.michaldrabik.ui_base.utilities.extensions.visibleIf
 import com.michaldrabik.ui_base.utilities.viewBinding
 import com.michaldrabik.ui_premium.databinding.FragmentPremiumBinding
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class PremiumFragment : BaseFragment<PremiumViewModel>(R.layout.fragment_premium) {
 
   override val viewModel by viewModels<PremiumViewModel>()

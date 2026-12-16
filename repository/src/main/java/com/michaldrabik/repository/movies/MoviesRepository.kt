@@ -3,10 +3,11 @@ package com.michaldrabik.repository.movies
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class MoviesRepository @Inject constructor(
   val discoverMovies: DiscoverMoviesRepository,
   val relatedMovies: RelatedMoviesRepository,

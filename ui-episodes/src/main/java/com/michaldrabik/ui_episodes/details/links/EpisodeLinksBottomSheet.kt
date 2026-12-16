@@ -17,10 +17,8 @@ import com.michaldrabik.ui_episodes.databinding.ViewEpisodeLinksBinding
 import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.Ids
 import com.michaldrabik.ui_navigation.java.NavigationArgs
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.parcelize.Parcelize
 
-@AndroidEntryPoint
 class EpisodeLinksBottomSheet : BaseBottomSheetFragment(R.layout.view_episode_links) {
 
   @Parcelize

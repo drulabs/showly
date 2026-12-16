@@ -23,9 +23,7 @@ import com.michaldrabik.ui_model.DiscoverFeed.ANTICIPATED
 import com.michaldrabik.ui_model.DiscoverFeed.POPULAR
 import com.michaldrabik.ui_model.DiscoverFeed.RECENT
 import com.michaldrabik.ui_model.DiscoverFeed.TRENDING
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 internal class DiscoverFiltersFeedBottomSheet : BaseBottomSheetFragment(R.layout.view_discover_filters_feed) {
 
   private val viewModel by viewModels<DiscoverFiltersFeedViewModel>()

@@ -13,15 +13,13 @@ import com.michaldrabik.ui_my_movies.filters.CollectionFiltersOrigin.MY_MOVIES
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersOrigin.WATCHLIST_MOVIES
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersUiEvent.ApplyFilters
 import com.michaldrabik.ui_my_movies.filters.CollectionFiltersUiEvent.CloseFilters
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 internal class CollectionFiltersGenreViewModel @Inject constructor(
   private val settingsRepository: SettingsRepository,
 ) : ViewModel(),

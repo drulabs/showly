@@ -8,16 +8,14 @@ import com.michaldrabik.ui_model.Ratings
 import com.michaldrabik.ui_model.Show
 import com.michaldrabik.ui_show.sections.ratings.cases.ShowDetailsRatingCase
 import com.michaldrabik.ui_show.sections.ratings.cases.ShowDetailsRatingSpoilersCase
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.util.Locale
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class ShowDetailsRatingsViewModel @Inject constructor(
   private val ratingsCase: ShowDetailsRatingCase,
   private val ratingsSpoilersCase: ShowDetailsRatingSpoilersCase,

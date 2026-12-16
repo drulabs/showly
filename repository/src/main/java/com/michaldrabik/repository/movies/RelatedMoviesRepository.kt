@@ -9,7 +9,7 @@ import com.michaldrabik.data_remote.RemoteDataSource
 import com.michaldrabik.repository.mappers.Mappers
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Movie
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.math.min
 
 class RelatedMoviesRepository @Inject constructor(

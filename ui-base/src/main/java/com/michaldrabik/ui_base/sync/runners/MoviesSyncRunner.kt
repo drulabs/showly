@@ -11,13 +11,14 @@ import com.michaldrabik.ui_model.MovieStatus.POST_PRODUCTION
 import com.michaldrabik.ui_model.MovieStatus.RUMORED
 import kotlinx.coroutines.delay
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 /**
  * This class is responsible for fetching and syncing missing/updated movies data.
  */
-@Singleton
+@SingleIn(AppScope::class)
 class MoviesSyncRunner @Inject constructor(
   private val localSource: LocalDataSource,
   private val moviesRepository: MoviesRepository,

@@ -8,15 +8,13 @@ import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Person
 import com.michaldrabik.ui_people.list.cases.PeopleListItemsCase
 import com.michaldrabik.ui_people.list.recycler.PeopleListItem
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class PeopleListViewModel @Inject constructor(
   private val itemsCase: PeopleListItemsCase,
 ) : ViewModel() {

@@ -3,8 +3,7 @@ import java.util.Properties
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
+  alias(libs.plugins.metro)
 }
 
 android {
@@ -62,6 +61,7 @@ android {
 }
 
 dependencies {
+  implementation(project(":common"))
   api(libs.retrofit)
   api(libs.retrofit.moshi)
   api(libs.loggingInterceptor)
@@ -69,9 +69,6 @@ dependencies {
   implementation(libs.moshi)
   implementation(libs.coroutines)
   implementation(libs.timber)
-
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
 
   testImplementation(libs.junit)
 

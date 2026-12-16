@@ -10,10 +10,11 @@ import com.michaldrabik.ui_model.Episode
 import com.michaldrabik.ui_model.IdTrakt
 import com.michaldrabik.ui_model.Movie
 import com.michaldrabik.ui_model.Show
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CommentsRepository @Inject constructor(
   private val remoteSource: TraktRemoteDataSource,
   private val authorizedRemoteSource: AuthorizedTraktRemoteDataSource,

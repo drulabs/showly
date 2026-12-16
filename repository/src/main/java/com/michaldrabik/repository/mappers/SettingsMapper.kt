@@ -6,7 +6,7 @@ import com.michaldrabik.ui_model.Genre
 import com.michaldrabik.ui_model.Network
 import com.michaldrabik.ui_model.NotificationDelay
 import com.michaldrabik.ui_model.Settings
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.enums.enumEntries
 import com.michaldrabik.data_local.database.model.Settings as SettingsDb
 

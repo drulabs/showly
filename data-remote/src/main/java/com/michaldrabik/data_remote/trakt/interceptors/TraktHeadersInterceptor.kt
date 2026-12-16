@@ -5,10 +5,11 @@ import com.michaldrabik.data_remote.BuildConfig
 import com.michaldrabik.data_remote.Config
 import okhttp3.Interceptor
 import okhttp3.Response
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class TraktHeadersInterceptor @Inject constructor() : Interceptor {
 
   override fun intercept(chain: Interceptor.Chain): Response {

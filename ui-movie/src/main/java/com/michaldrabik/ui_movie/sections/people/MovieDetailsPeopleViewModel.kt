@@ -13,16 +13,14 @@ import com.michaldrabik.ui_movie.MovieDetailsEvent.OpenPeopleSheet
 import com.michaldrabik.ui_movie.MovieDetailsEvent.OpenPersonSheet
 import com.michaldrabik.ui_movie.sections.people.cases.MovieDetailsPeopleCase
 import com.michaldrabik.ui_people.details.PersonDetailsArgs
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@HiltViewModel
 class MovieDetailsPeopleViewModel @Inject constructor(
   private val actorsCase: MovieDetailsPeopleCase,
 ) : ViewModel(),

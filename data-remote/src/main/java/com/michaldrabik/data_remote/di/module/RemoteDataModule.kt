@@ -2,17 +2,13 @@ package com.michaldrabik.data_remote.di.module
 
 import com.michaldrabik.data_remote.MainRemoteDataSource
 import com.michaldrabik.data_remote.RemoteDataSource
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
+import dev.zacsweers.metro.Binds
+import dev.zacsweers.metro.BindingContainer
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
 abstract class RemoteDataModule {
 
+  // MainRemoteDataSource owns the singleton lifetime; the alias inherits it.
   @Binds
-  @Singleton
-  internal abstract fun providesRemoteDataSource(source: MainRemoteDataSource): RemoteDataSource
+  internal abstract val MainRemoteDataSource.bind: RemoteDataSource
 }

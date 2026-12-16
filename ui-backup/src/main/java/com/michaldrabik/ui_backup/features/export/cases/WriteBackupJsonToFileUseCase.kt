@@ -4,7 +4,7 @@ import android.content.Context
 import android.net.Uri
 import timber.log.Timber
 import java.io.IOException
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 /**
  * Writes a backup JSON to a file.

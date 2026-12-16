@@ -15,14 +15,15 @@ import com.michaldrabik.ui_base.notifications.schedulers.MovieAnnouncementSchedu
 import com.michaldrabik.ui_base.notifications.schedulers.MovieAnnouncementScheduler.Companion.ANNOUNCEMENT_MOVIE_WORK_TAG
 import com.michaldrabik.ui_base.notifications.schedulers.ShowAnnouncementScheduler
 import com.michaldrabik.ui_base.notifications.schedulers.ShowAnnouncementScheduler.Companion.ANNOUNCEMENT_WORK_TAG
-import dagger.hilt.android.qualifiers.ApplicationContext
+import com.michaldrabik.common.di.ApplicationContext
 import timber.log.Timber
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class AnnouncementManager @Inject constructor(
   @ApplicationContext private val context: Context,
   private val mappers: Mappers,

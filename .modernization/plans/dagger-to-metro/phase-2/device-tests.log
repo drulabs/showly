@@ -1,0 +1,14 @@
+Device: emulator-5554, Pixel_10a(AVD), Android 17; bridge-free Phase 2 snapshot relative to 4360ec4cad8b3fca700dae8a99f028059c5088b7.
+Runner: com.michaldrabik.showly2.debugoss.test/androidx.test.runner.AndroidJUnitRunner
+Selection: CommonGraphPilotTest, Phase2RegistryTest, FragmentMembersInjectionTest, GraphViewModelFactoryTest, AppGraphTest
+
+com.michaldrabik.showly2.di.CommonGraphPilotTest:..
+com.michaldrabik.showly2.di.Phase2RegistryTest:..
+com.michaldrabik.showly2.di.FragmentMembersInjectionTest:.
+com.michaldrabik.showly2.di.GraphViewModelFactoryTest:...
+com.michaldrabik.showly2.di.AppGraphTest:.....
+
+Time: 2.538
+OK (13 tests)
+Shell exit: 0 (shell-226).
+No work enqueued/doWork executed by construction tests; data not cleared. Widget test invokes production receive hooks with an unknown action, not a real launcher/service execution. No manual acceptance inferred.

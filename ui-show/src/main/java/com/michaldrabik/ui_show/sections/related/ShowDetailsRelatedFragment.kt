@@ -23,9 +23,7 @@ import com.michaldrabik.ui_show.ShowDetailsViewModel
 import com.michaldrabik.ui_show.databinding.FragmentShowDetailsRelatedBinding
 import com.michaldrabik.ui_show.sections.related.recycler.RelatedListItem
 import com.michaldrabik.ui_show.sections.related.recycler.RelatedShowAdapter
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class ShowDetailsRelatedFragment : BaseFragment<ShowDetailsRelatedViewModel>(R.layout.fragment_show_details_related) {
 
   override val navigationId = R.id.showDetailsFragment

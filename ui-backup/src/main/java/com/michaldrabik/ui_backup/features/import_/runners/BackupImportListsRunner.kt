@@ -17,7 +17,7 @@ import com.michaldrabik.ui_model.CustomList
 import com.michaldrabik.ui_model.IdTrakt
 import kotlinx.coroutines.withContext
 import timber.log.Timber
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 internal class BackupImportListsRunner @Inject constructor(
   private val dispatchers: CoroutineDispatchers,

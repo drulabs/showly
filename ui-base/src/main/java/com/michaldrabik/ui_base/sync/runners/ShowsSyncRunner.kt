@@ -13,13 +13,14 @@ import com.michaldrabik.ui_model.ShowStatus.ENDED
 import com.michaldrabik.ui_model.ShowStatus.UNKNOWN
 import kotlinx.coroutines.delay
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
 /**
  * This class is responsible for fetching and syncing missing/updated episodes data for current progress shows.
  */
-@Singleton
+@SingleIn(AppScope::class)
 class ShowsSyncRunner @Inject constructor(
   private val remoteSource: RemoteDataSource,
   private val localSource: LocalDataSource,

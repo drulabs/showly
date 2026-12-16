@@ -2,13 +2,14 @@ package com.michaldrabik.repository.settings
 
 import android.content.SharedPreferences
 import com.michaldrabik.repository.utilities.StringPreference
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class SettingsSyncRepository @Inject constructor(
-  @Named("syncPreferences") private var preferences: SharedPreferences,
+  @param:Named("syncPreferences") private var preferences: SharedPreferences,
 ) {
 
   companion object Key {

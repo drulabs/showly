@@ -9,11 +9,12 @@ import com.michaldrabik.data_remote.trakt.AuthorizedTraktRemoteDataSource
 import com.michaldrabik.data_remote.trakt.TraktRemoteDataSource
 import com.michaldrabik.data_remote.trakt.auth.TraktPkceProvider
 import timber.log.Timber
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 import com.michaldrabik.data_remote.trakt.model.User as UserModel
 
-@Singleton
+@SingleIn(AppScope::class)
 class UserTraktManager @Inject constructor(
   private val remoteSource: TraktRemoteDataSource,
   private val authorizedRemoteSource: AuthorizedTraktRemoteDataSource,

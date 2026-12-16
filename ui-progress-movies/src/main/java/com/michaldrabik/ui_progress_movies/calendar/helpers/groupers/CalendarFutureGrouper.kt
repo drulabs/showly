@@ -8,10 +8,11 @@ import java.time.DayOfWeek
 import java.time.Month
 import java.time.ZonedDateTime
 import java.time.temporal.TemporalAdjusters.next
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import com.michaldrabik.common.di.AppScope
+import dev.zacsweers.metro.SingleIn
 
-@Singleton
+@SingleIn(AppScope::class)
 class CalendarFutureGrouper @Inject constructor() : CalendarGrouper {
 
   override fun groupByTime(

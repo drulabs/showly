@@ -1,8 +1,7 @@
 plugins {
   alias(libs.plugins.android.library)
   alias(libs.plugins.kotlin.android)
-  alias(libs.plugins.devtools.ksp)
-  alias(libs.plugins.hilt)
+  alias(libs.plugins.metro)
 }
 
 android {
@@ -44,9 +43,7 @@ dependencies {
   implementation(libs.android.core)
   implementation(libs.android.appcompat)
   implementation(libs.timber)
-
-  implementation(libs.hilt.android)
-  ksp(libs.hilt.compiler)
+  // Shared preference qualifier keys still serve legacy feature/worker consumers.
 
   testImplementation(project(":common-test"))
   testImplementation(libs.bundles.testing)

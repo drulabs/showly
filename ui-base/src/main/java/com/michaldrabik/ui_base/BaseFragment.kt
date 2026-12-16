@@ -27,6 +27,9 @@ abstract class BaseFragment<T : ViewModel>(
 ) : Fragment(contentLayoutId),
   TipsHost {
 
+  override val defaultViewModelProviderFactory
+    get() = (requireContext().applicationContext as com.michaldrabik.ui_base.di.AndroidGraphOwner).viewModelFactory
+
   protected abstract val viewModel: T
   open val navigationId: Int = 0
 

@@ -24,9 +24,7 @@ import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.NOT
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.SPOILERS
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.TRAKT
 import com.michaldrabik.ui_settings.views.SettingsFiltersView.SettingsFilter.WIDGETS
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class SettingsFragment :
   BaseFragment<SettingsViewModel>(R.layout.fragment_settings),
   OnTraktAuthorizeListener {

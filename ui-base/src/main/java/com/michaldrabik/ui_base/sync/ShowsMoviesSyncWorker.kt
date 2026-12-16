@@ -1,7 +1,6 @@
 package com.michaldrabik.ui_base.sync
 
 import android.content.Context
-import androidx.hilt.work.HiltWorker
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy.KEEP
@@ -14,14 +13,13 @@ import com.michaldrabik.ui_base.events.EventsManager
 import com.michaldrabik.ui_base.events.ShowsMoviesSyncComplete
 import com.michaldrabik.ui_base.sync.runners.MoviesSyncRunner
 import com.michaldrabik.ui_base.sync.runners.ShowsSyncRunner
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedInject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
-@HiltWorker
 class ShowsMoviesSyncWorker @AssistedInject constructor(
   @Assisted val context: Context,
   @Assisted workerParams: WorkerParameters,
@@ -30,6 +28,11 @@ class ShowsMoviesSyncWorker @AssistedInject constructor(
   private val eventsManager: EventsManager,
   private val dispatchers: CoroutineDispatchers,
 ) : CoroutineWorker(context, workerParams) {
+
+  @dev.zacsweers.metro.AssistedFactory
+  interface Factory {
+    fun create(context: Context, workerParams: WorkerParameters): ShowsMoviesSyncWorker
+  }
 
   companion object {
     private const val TAG = "ShowsMoviesSyncWorker"

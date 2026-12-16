@@ -43,9 +43,7 @@ import com.michaldrabik.ui_people.details.links.PersonLinksBottomSheet
 import com.michaldrabik.ui_people.details.recycler.PersonDetailsAdapter
 import com.michaldrabik.ui_people.details.recycler.PersonDetailsItem
 import com.michaldrabik.ui_people.gallery.PersonGalleryFragment
-import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint
 class PersonDetailsBottomSheet : BaseBottomSheetFragment(R.layout.view_person_details) {
 
   companion object {

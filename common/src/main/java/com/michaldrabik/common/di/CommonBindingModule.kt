@@ -2,15 +2,12 @@ package com.michaldrabik.common.di
 
 import com.michaldrabik.common.dispatchers.CoroutineDispatchers
 import com.michaldrabik.common.dispatchers.DefaultCoroutineDispatchers
-import dagger.Binds
-import dagger.Module
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Binds
 
-@Module
-@InstallIn(SingletonComponent::class)
+@BindingContainer
 internal abstract class CommonBindingModule {
 
   @Binds
-  abstract fun bindCoroutineDispatchers(dispatchers: DefaultCoroutineDispatchers): CoroutineDispatchers
+  abstract val DefaultCoroutineDispatchers.bind: CoroutineDispatchers
 }
